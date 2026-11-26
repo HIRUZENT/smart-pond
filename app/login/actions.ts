@@ -15,7 +15,11 @@ export async function loginAction(_state: LoginState, formData: FormData): Promi
 
   if (!result.ok) return { error: result.error };
   await createSession(result.user.id);
-  redirect(landingPageForRole(result.user.role));
+  redirect(
+    result.user.mustChangePassword
+      ? "/change-password"
+      : landingPageForRole(result.user.role)
+  );
 }
 
 export async function logoutAction() {

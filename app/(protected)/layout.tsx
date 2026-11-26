@@ -1,9 +1,7 @@
-
 import { Suspense, type ReactNode } from "react";
-import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
-import { getCurrentUser } from "@/src/lib/auth";
+import { getSessionUser } from "@/src/lib/auth";
 import { AppShell } from "@/components/layout/app-shell";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 
@@ -12,10 +10,14 @@ async function Authenticated({
 }: {
   children: ReactNode;
 }) {
-  const user = await getCurrentUser();
+  const user = await getSessionUser();
 
   if (!user) {
     redirect("/login");
+  }
+
+  if (user.mustChangePassword) {
+    redirect("/change-password");
   }
 
   return (
@@ -23,10 +25,9 @@ async function Authenticated({
       user={{
         name: user.name,
         role: user.role,
-        email:
-          "email" in user && typeof user.email === "string"
-            ? user.email
-            : null,
+        email: "email" in user && typeof user.email === "string"
+          ? user.email
+          : null,
       }}
     >
       {children}
@@ -34,15 +35,13 @@ async function Authenticated({
   );
 }
 
-export default async function ProtectedLayout({
+export default function ProtectedLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  // Memastikan proses berikutnya berjalan
-  // ketika request pengguna berlangsung.
-  await connection();
-
+  // Cookie/session access occurs inside the Suspense boundary.
+  // No connection() call is needed because getSessionUser() reads cookies().
   return (
     <Suspense fallback={<LoadingScreen />}>
       <Authenticated>{children}</Authenticated>

@@ -3,19 +3,28 @@ import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
-import { prisma } from "@/lib/prisma";
+import { prisma } from "./prisma";
 import type { UserRole } from "../generated/prisma/client";
 
 const SESSION_COOKIE = "smartpond_session";
 const SESSION_AGE_SECONDS = 7 * 24 * 60 * 60;
 
-function hashToken(token: string) {
-  return createHash("sha256").update(token).digest("hex");
+/**
+ * Hash token session menggunakan SHA-256.
+ * Database hanya menyimpan hash, bukan token asli.
+ */
+function hashToken(token: string): string {
+  return createHash("sha256")
+    .update(token)
+    .digest("hex");
 }
 
-// Membuat session setelah login berhasil.
+/**
+ * Membuat session setelah autentikasi berhasil.
+ */
 export async function createSession(userId: string) {
   const token = randomBytes(32).toString("hex");
 
@@ -31,7 +40,9 @@ export async function createSession(userId: string) {
     },
   });
 
-  (await cookies()).set(SESSION_COOKIE, token, {
+  const cookieStore = await cookies();
+
+  cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -40,10 +51,13 @@ export async function createSession(userId: string) {
   });
 }
 
-// Menghapus session ketika logout.
+/**
+ * Menghapus session ketika pengguna logout.
+ */
 export async function destroySession() {
-  const jar = await cookies();
-  const token = jar.get(SESSION_COOKIE)?.value;
+  const cookieStore = await cookies();
+
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
 
   if (token) {
     await prisma.session.deleteMany({
@@ -53,15 +67,22 @@ export async function destroySession() {
     });
   }
 
-  jar.delete(SESSION_COOKIE);
+  cookieStore.delete(SESSION_COOKIE);
 }
 
-// Mengambil pengguna yang sedang login.
-export async function getCurrentUser() {
+/**
+ * Mengambil informasi pengguna dari session aktif.
+ *
+ * connection() digunakan agar pembacaan cookie,
+ * waktu session, dan query database dilakukan
+ * berdasarkan request, bukan saat prerendering.
+ */
+export async function getSessionUser() {
+  await connection();
+
   const cookieStore = await cookies();
 
-  const token = cookieStore
-    .get("smartpond_session")?.value;
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
 
   if (!token) {
     return null;
@@ -72,36 +93,91 @@ export async function getCurrentUser() {
       tokenHash: hashToken(token),
     },
     select: {
+      id: true,
       expiresAt: true,
+
       user: {
         select: {
           id: true,
           name: true,
           loginId: true,
+          email: true,
           role: true,
           isActive: true,
+          mustChangePassword: true,
         },
       },
     },
   });
 
-  if (
-    !session ||
-    session.expiresAt <= new Date() ||
-    !session.user.isActive
-  ) {
+  // Session tidak ditemukan.
+  if (!session) {
+    return null;
+  }
+
+  // Session sudah kedaluwarsa.
+  if (session.expiresAt <= new Date()) {
+    await prisma.session.deleteMany({
+      where: {
+        id: session.id,
+      },
+    });
+
+    cookieStore.delete(SESSION_COOKIE);
+
+    return null;
+  }
+
+  // Akun sudah dinonaktifkan.
+  if (!session.user.isActive) {
+    await prisma.session.deleteMany({
+      where: {
+        userId: session.user.id,
+      },
+    });
+
+    cookieStore.delete(SESSION_COOKIE);
+
     return null;
   }
 
   return {
+    sessionId: session.id,
     id: session.user.id,
     name: session.user.name,
     loginId: session.user.loginId,
+    email: session.user.email,
     role: session.user.role,
+    mustChangePassword: session.user.mustChangePassword,
   };
 }
 
-// Memastikan pengguna sudah login.
+/**
+ * Mengambil pengguna yang sudah memiliki akses aplikasi.
+ *
+ * Pengguna yang masih wajib mengganti password
+ * tidak boleh dianggap sebagai pengguna aktif.
+ */
+export async function getCurrentUser() {
+  const user = await getSessionUser();
+
+  if (!user || user.mustChangePassword) {
+    return null;
+  }
+
+  return {
+    id: user.id,
+    name: user.name,
+    loginId: user.loginId,
+    email: user.email,
+    role: user.role,
+  };
+}
+
+/**
+ * Memastikan pengguna sudah login dan
+ * sudah menyelesaikan penggantian password.
+ */
 export async function requireUser() {
   const user = await getCurrentUser();
 
@@ -112,7 +188,9 @@ export async function requireUser() {
   return user;
 }
 
-// Memastikan role pengguna sesuai.
+/**
+ * Memastikan role pengguna sesuai.
+ */
 export async function requireRole(...roles: UserRole[]) {
   const user = await requireUser();
 
@@ -123,7 +201,13 @@ export async function requireRole(...roles: UserRole[]) {
   return user;
 }
 
-// Menentukan halaman berdasarkan role.
-export function landingPageForRole(role: UserRole) {
-  return role === "ADMIN" ? "/users" : "/dashboard";
+/**
+ * Menentukan halaman awal berdasarkan role.
+ */
+export function landingPageForRole(role: UserRole): string {
+  if (role === "ADMIN") {
+    return "/users";
+  }
+
+  return "/dashboard";
 }

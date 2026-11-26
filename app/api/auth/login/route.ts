@@ -6,7 +6,7 @@ import { authenticateCredentials } from "@/src/lib/login-service";
 export async function POST(request: NextRequest) {
   // Hanya request dari origin aplikasi; mencegah request lintas origin langsung.
   const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) {
+  if (origin !== request.nextUrl.origin) {
     return NextResponse.json({ ok: false, error: "Origin tidak diizinkan." }, { status: 403 });
   }
 
@@ -24,7 +24,9 @@ export async function POST(request: NextRequest) {
     {
       ok: true,
       message: "Login berhasil.",
-      redirectTo: landingPageForRole(result.user.role),
+      redirectTo: result.user.mustChangePassword
+        ? "/change-password"
+        : landingPageForRole(result.user.role),
       user: result.user,
     },
     { status: 200, headers: { "Cache-Control": "no-store" } },

@@ -64,7 +64,9 @@ export const ModelName = {
   Notification: 'Notification',
   PushDevice: 'PushDevice',
   OperationalActivity: 'OperationalActivity',
-  Expense: 'Expense'
+  Expense: 'Expense',
+  InventoryItem: 'InventoryItem',
+  InventoryMovement: 'InventoryMovement'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -92,6 +94,7 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   role: 'role',
   isActive: 'isActive',
+  mustChangePassword: 'mustChangePassword',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -267,6 +270,7 @@ export const OperationalActivityScalarFieldEnum = {
   phSnapshot: 'phSnapshot',
   temperatureSnapshot: 'temperatureSnapshot',
   tdsSnapshot: 'tdsSnapshot',
+  inventoryDraftData: 'inventoryDraftData',
   telemetryAt: 'telemetryAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -291,12 +295,53 @@ export const ExpenseScalarFieldEnum = {
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
 
 
+export const InventoryItemScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  unit: 'unit',
+  currentStock: 'currentStock',
+  minimumStock: 'minimumStock',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
+
+
+export const InventoryMovementScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  activityId: 'activityId',
+  actorId: 'actorId',
+  pondId: 'pondId',
+  type: 'type',
+  source: 'source',
+  quantity: 'quantity',
+  unitSnapshot: 'unitSnapshot',
+  note: 'note',
+  externalExecutionId: 'externalExecutionId',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type InventoryMovementScalarFieldEnum = (typeof InventoryMovementScalarFieldEnum)[keyof typeof InventoryMovementScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -425,6 +470,23 @@ export const PushDeviceOrderByRelevanceFieldEnum = {
 export type PushDeviceOrderByRelevanceFieldEnum = (typeof PushDeviceOrderByRelevanceFieldEnum)[keyof typeof PushDeviceOrderByRelevanceFieldEnum]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const OperationalActivityOrderByRelevanceFieldEnum = {
   id: 'id',
   pondId: 'pondId',
@@ -450,4 +512,27 @@ export const ExpenseOrderByRelevanceFieldEnum = {
 } as const
 
 export type ExpenseOrderByRelevanceFieldEnum = (typeof ExpenseOrderByRelevanceFieldEnum)[keyof typeof ExpenseOrderByRelevanceFieldEnum]
+
+
+export const InventoryItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  unit: 'unit'
+} as const
+
+export type InventoryItemOrderByRelevanceFieldEnum = (typeof InventoryItemOrderByRelevanceFieldEnum)[keyof typeof InventoryItemOrderByRelevanceFieldEnum]
+
+
+export const InventoryMovementOrderByRelevanceFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  activityId: 'activityId',
+  actorId: 'actorId',
+  pondId: 'pondId',
+  unitSnapshot: 'unitSnapshot',
+  note: 'note',
+  externalExecutionId: 'externalExecutionId'
+} as const
+
+export type InventoryMovementOrderByRelevanceFieldEnum = (typeof InventoryMovementOrderByRelevanceFieldEnum)[keyof typeof InventoryMovementOrderByRelevanceFieldEnum]
 

@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 
-type UserRole = "ADMIN" | "MANAGER" | "OPERATOR";
+type UserRole = "ADMIN" | "MANAGER";
 
 export type UserTableItem = {
   id: string;
@@ -53,7 +53,6 @@ const PAGE_SIZE = 6;
 const roleLabels: Record<UserRole, string> = {
   ADMIN: "Admin",
   MANAGER: "Pengelola Tambak",
-  OPERATOR: "Petugas Tambak",
 };
 
 const sortOptions: {
@@ -641,7 +640,7 @@ export function UsersTable({
               {paginatedUsers.length === 0 && (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={5}
                     className="px-5 py-16 text-center"
                   >
                     <div className="flex flex-col items-center gap-3">

@@ -1,36 +1,82 @@
 
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+
+import { getCurrentUser } from "@/src/lib/auth";
+import { prisma } from "@/src/lib/prisma";
+
+const headers = {
+  "Cache-Control": "no-store, max-age=0",
+};
 
 export async function GET() {
-  try {
-    const result = await prisma.$queryRaw<
-      { db_name: string | null }[]
-    >`SELECT DATABASE() AS db_name`;
+  // 1. Authentication
+  const user = await getCurrentUser();
 
-    const users = await prisma.user.count();
-    const ponds = await prisma.pond.count();
-    const readings = await prisma.waterReading.count();
-
-    return NextResponse.json({
-      success: true,
-      message: "Koneksi MariaDB berhasil!",
-      database: result[0]?.db_name,
-      tables: {
-        users,
-        ponds,
-        water_readings: readings,
+  if (!user) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Autentikasi diperlukan.",
       },
-    });
+      {
+        status: 401,
+        headers,
+      }
+    );
+  }
+
+  // 2. Authorization
+  if (user.role !== "ADMIN") {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Kamu tidak memiliki izin mengakses endpoint ini.",
+      },
+      {
+        status: 403,
+        headers,
+      }
+    );
+  }
+
+  // 3. Database connection test
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+
+    const [users, ponds, readings] =
+      await Promise.all([
+        prisma.user.count(),
+        prisma.pond.count(),
+        prisma.waterReading.count(),
+      ]);
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Koneksi MariaDB berhasil.",
+        tables: {
+          users,
+          ponds,
+          water_readings: readings,
+        },
+      },
+      {
+        status: 200,
+        headers,
+      }
+    );
   } catch (error) {
-    console.error("Database test error:", error);
+    console.error("DATABASE TEST ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message: "Pengujian database gagal. Periksa terminal.",
+        message: "Pengujian database gagal.",
       },
-      { status: 500 }
+      {
+        status: 500,
+        headers,
+      }
     );
   }
 }

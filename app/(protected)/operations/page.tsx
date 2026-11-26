@@ -10,23 +10,17 @@ import {
 } from "@/components/operations/operations-overview";
 
 export default async function OperationsPage() {
-  // =========================================
-  // 1. AUTENTIKASI
-  // =========================================
-
+  // 1. AUTHENTICATION
   const user = await getCurrentUser();
 
   if (!user) {
     redirect("/login");
   }
 
-  // =========================================
-  // 2. BATASAN AKSES BERDASARKAN ROLE
-  // =========================================
-
-  // ADMIN melihat semua kolam.
-  // MANAGER dan OPERATOR hanya melihat kolam
-  // yang ditugaskan melalui PondMember.
+  // 2. POND ACCESS SCOPE
+  // Admin dapat melihat semua kolam.
+  // Pengelola hanya dapat melihat
+  // kolam yang ditugaskan melalui PondMember.
 
   const pondScope =
     user.role === "ADMIN"
@@ -39,11 +33,16 @@ export default async function OperationsPage() {
         },
       };
 
-  // =========================================
-  // 3. AMBIL DAFTAR KOLAM
-  // =========================================
+  // 3. AMBIL PILIHAN KOLAM
+  // Hanya kolam aktif yang boleh digunakan
+  // untuk pencatatan aktivitas baru.
 
   const ponds = await prisma.pond.findMany({
+    where: {
+      isActive: true,
+      ...pondScope,
+    },
+
     select: {
       id: true,
       code: true,
@@ -52,126 +51,107 @@ export default async function OperationsPage() {
       fishSpecies: true,
       isActive: true,
     },
+
     orderBy: [
-      {
-        createdAt: "asc",
-      },
-      {
-        code: "asc",
-      },
+      { createdAt: "asc" },
+      { code: "asc" },
     ],
   });
 
-  // =========================================
-  // 4. AMBIL RIWAYAT AKTIVITAS
-  // =========================================
+  // 4. AMBIL AKTIVITAS
+  // Histori aktivitas tetap dapat dilihat
+  // meskipun kolam sudah dinonaktifkan,
+  // selama kolam masih berada dalam scope akses.
 
-  const activities = await prisma.operationalActivity.findMany({
-    where: {
-      pond: pondScope,
-    },
-
-    include: {
-      // Identitas kolam
-      pond: {
-        select: {
-          id: true,
-          code: true,
-          name: true,
-          fishSpecies: true,
-        },
+  const activities =
+    await prisma.operationalActivity.findMany({
+      where: {
+        pond: pondScope,
       },
 
-      // Konteks pengingat
-      alert: {
-        select: {
-          id: true,
-          trigger: true,
-          parameter: true,
-          measuredValue: true,
-          minValueSnapshot: true,
-          maxValueSnapshot: true,
-          message: true,
-          occurredAt: true,
-
-          // Jadwal jika alert berasal dari jadwal.
-          schedule: {
-            select: {
-              title: true,
-              nextRunAt: true,
-              intervalMinutes: true,
-            },
-          },
-
-          // Pembacaan sensor jika alert berasal
-          // dari kondisi kualitas air.
-          reading: {
-            select: {
-              parameter: true,
-              value: true,
-              unit: true,
-              observedAt: true,
-            },
+      include: {
+        pond: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
+            fishSpecies: true,
           },
         },
-      },
 
-      // Pengguna yang mencatat
-      recordedBy: {
-        select: {
-          id: true,
-          name: true,
+        alert: {
+          select: {
+            id: true,
+            trigger: true,
+            parameter: true,
+            measuredValue: true,
+            minValueSnapshot: true,
+            maxValueSnapshot: true,
+            message: true,
+            occurredAt: true,
+
+            schedule: {
+              select: {
+                title: true,
+                nextRunAt: true,
+                intervalMinutes: true,
+              },
+            },
+
+            reading: {
+              select: {
+                parameter: true,
+                value: true,
+                unit: true,
+                observedAt: true,
+              },
+            },
+          },
+        },
+
+        recordedBy: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+
+        assignedTo: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+
+        performedBy: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+
+        expenses: {
+          select: {
+            id: true,
+            category: true,
+            amount: true,
+            occurredAt: true,
+            description: true,
+          },
+
+          orderBy: {
+            occurredAt: "desc",
+          },
         },
       },
 
-      // Pengguna yang ditugaskan
-      assignedTo: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
+      orderBy: [
+        { activityAt: "desc" },
+        { createdAt: "desc" },
+      ],
+    });
 
-      // Pengguna yang melaksanakan
-      performedBy: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-
-      // Pengeluaran aktivitas
-      expenses: {
-        select: {
-          id: true,
-          category: true,
-          amount: true,
-          occurredAt: true,
-          description: true,
-        },
-
-        orderBy: {
-          occurredAt: "desc",
-        },
-      },
-    },
-
-    orderBy: [
-      {
-        activityAt: "desc",
-      },
-      {
-        createdAt: "desc",
-      },
-    ],
-  });
-
-  // =========================================
-  // 5. KONVERSI DATA PRISMA
-  // =========================================
-
-  // Decimal dan Date perlu dikonversi menjadi
-  // tipe sederhana sebelum dikirim ke Client Component.
+  // 5. KONVERSI PILIHAN KOLAM
 
   const pondOptions = ponds.map((pond) => ({
     id: pond.id,
@@ -180,19 +160,23 @@ export default async function OperationsPage() {
     isActive: pond.isActive,
   }));
 
-  const operationRows: OperationRow[] = activities.map(
-    (activity) => {
+  // 6. KONVERSI DATA AKTIVITAS
 
-      const expenses = activity.expenses.map((expense) => ({
-        id: expense.id,
-        category: expense.category,
-        amount: Number(expense.amount.toString()),
-        occurredAt: expense.occurredAt.toISOString(),
-        description: expense.description,
-      }));
+  const operationRows: OperationRow[] =
+    activities.map((activity) => {
+      const expenses = activity.expenses.map(
+        (expense) => ({
+          id: expense.id,
+          category: expense.category,
+          amount: Number(expense.amount.toString()),
+          occurredAt: expense.occurredAt.toISOString(),
+          description: expense.description,
+        })
+      );
 
       const expenseTotal = expenses.reduce(
-        (total, expense) => total + expense.amount,
+        (total, expense) =>
+          total + expense.amount,
         0
       );
 
@@ -207,7 +191,9 @@ export default async function OperationsPage() {
         },
 
         type: activity.type,
-        activityAt: activity.activityAt.toISOString(),
+
+        activityAt:
+          activity.activityAt.toISOString(),
 
         description: activity.description,
         instruction: activity.instruction,
@@ -243,6 +229,7 @@ export default async function OperationsPage() {
             id: activity.alert.id,
             trigger: activity.alert.trigger,
             parameter: activity.alert.parameter,
+
             measuredValue:
               activity.alert.measuredValue !== null
                 ? Number(
@@ -265,16 +252,21 @@ export default async function OperationsPage() {
                 : null,
 
             message: activity.alert.message,
+
             occurredAt:
               activity.alert.occurredAt.toISOString(),
 
             reading: activity.alert.reading
               ? {
-                parameter: activity.alert.reading.parameter,
+                parameter:
+                  activity.alert.reading.parameter,
+
                 value: Number(
                   activity.alert.reading.value.toString()
                 ),
+
                 unit: activity.alert.reading.unit,
+
                 observedAt:
                   activity.alert.reading.observedAt.toISOString(),
               }
@@ -283,8 +275,10 @@ export default async function OperationsPage() {
             schedule: activity.alert.schedule
               ? {
                 title: activity.alert.schedule.title,
+
                 nextRunAt:
                   activity.alert.schedule.nextRunAt.toISOString(),
+
                 intervalMinutes:
                   activity.alert.schedule.intervalMinutes,
               }
@@ -298,18 +292,23 @@ export default async function OperationsPage() {
         createdAt: activity.createdAt.toISOString(),
         updatedAt: activity.updatedAt.toISOString(),
       };
-    }
-  );
+    });
 
-  // =========================================
-  // 6. RENDER
-  // =========================================
+  // 7. ROLE-BASED PERMISSION
+  // Admin dan Pengelola dapat mencatat aktivitas.
+  // Pembatasan kolam tetap dilakukan melalui pondScope.
+
+  const canCreateActivity =
+    user.role === "ADMIN" ||
+    user.role === "MANAGER";
+
+  // 8. RENDER
 
   return (
     <OperationsOverview
       activities={operationRows}
       ponds={pondOptions}
-      canCreateActivity={true}
+      canCreateActivity={canCreateActivity}
     />
   );
 }

@@ -18,9 +18,10 @@ import {
   X,
   Database,
   History,
+  Package,
 } from "lucide-react";
 
-type UserRole = "ADMIN" | "MANAGER" | "OPERATOR";
+type UserRole = "ADMIN" | "MANAGER";
 
 type SidebarProps = {
   user: {
@@ -37,7 +38,7 @@ const navigation = [
     title: "Monitoring Kualitas Air",
     href: "/dashboard",
     icon: Waves,
-    roles: ["MANAGER", "OPERATOR"],
+    roles: ["MANAGER"],
   },
   {
     title: "Jadwal & Pengingat",
@@ -49,19 +50,25 @@ const navigation = [
     title: "Catat Aktivitas Operasional",
     href: "/operations",
     icon: ClipboardList,
-    roles: ["MANAGER", "OPERATOR"],
+    roles: ["MANAGER"],
   },
   {
     title: "Riwayat Aktivitas",
     href: "/operations/history",
     icon: History,
-    roles: ["ADMIN", "MANAGER", "OPERATOR"],
+    roles: ["ADMIN", "MANAGER"],
   },
   {
     title: "Aktivitas & Biaya",
     href: "/expenses",
     icon: CircleDollarSign,
-    roles: ["MANAGER", "OPERATOR"],
+    roles: ["MANAGER"],
+  },
+  {
+    title: "Daftar Persediaan",
+    href: "/inventory",
+    icon: Package,
+    roles: ["ADMIN", "MANAGER"],
   },
   {
     title: "Kelola Pengguna",
@@ -95,10 +102,8 @@ export function Sidebar({
 
   const roleLabel =
     user.role === "ADMIN"
-      ? "Admin/Owner"
-      : user.role === "MANAGER"
-        ? "Pengelola Tambak"
-        : "Petugas Operasional";
+      ? "Admin"
+      : "Pengelola";
 
   const items = navigation.filter((item) =>
     item.roles.includes(user.role as UserRole)
@@ -121,15 +126,13 @@ export function Sidebar({
           flex w-[240px] flex-col
           border-r border-slate-200 bg-white
           transition-all duration-300
-          ${
-            collapsed
-              ? "lg:w-[76px]"
-              : "lg:w-[240px]"
+          ${collapsed
+            ? "lg:w-[76px]"
+            : "lg:w-[240px]"
           }
-          ${
-            mobileOpen
-              ? "translate-x-0"
-              : "-translate-x-full lg:translate-x-0"
+          ${mobileOpen
+            ? "translate-x-0"
+            : "-translate-x-full lg:translate-x-0"
           }
         `}
       >
@@ -180,9 +183,8 @@ export function Sidebar({
         {/* NAVIGATION */}
         <div className="flex-1 overflow-y-auto px-3 py-5">
           <p
-            className={`mb-3 px-1 text-[12px] font-medium text-slate-500 ${
-              collapsed ? "lg:hidden" : ""
-            }`}
+            className={`mb-3 px-1 text-[12px] font-medium text-slate-500 ${collapsed ? "lg:hidden" : ""
+              }`}
           >
             Navigasi
           </p>
@@ -198,7 +200,7 @@ export function Sidebar({
                 item.href === "/operations"
                   ? pathname === "/operations"
                   : pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
+                  pathname.startsWith(`${item.href}/`);
 
               return (
                 <Link
@@ -213,10 +215,9 @@ export function Sidebar({
                     flex min-h-[44px] items-center
                     gap-3 rounded-lg px-3 py-2.5
                     text-[13px] transition-colors
-                    ${
-                      active
-                        ? "bg-[#F2F6FF] font-semibold text-[#0754CC]"
-                        : "text-[#5A5A5A] hover:bg-slate-50"
+                    ${active
+                      ? "bg-[#F2F6FF] font-semibold text-[#0754CC]"
+                      : "text-[#5A5A5A] hover:bg-slate-50"
                     }
                   `}
                 >
@@ -227,9 +228,8 @@ export function Sidebar({
                   />
 
                   <span
-                    className={`whitespace-nowrap ${
-                      collapsed ? "lg:hidden" : ""
-                    }`}
+                    className={`whitespace-nowrap ${collapsed ? "lg:hidden" : ""
+                      }`}
                   >
                     {item.title}
                   </span>
@@ -247,9 +247,8 @@ export function Sidebar({
             </div>
 
             <div
-              className={`min-w-0 flex-1 ${
-                collapsed ? "lg:hidden" : ""
-              }`}
+              className={`min-w-0 flex-1 ${collapsed ? "lg:hidden" : ""
+                }`}
             >
               <p className="truncate text-[13px] font-semibold text-slate-800">
                 {user.name}
@@ -262,9 +261,8 @@ export function Sidebar({
 
             <MoreVertical
               size={17}
-              className={`text-slate-500 ${
-                collapsed ? "lg:hidden" : ""
-              }`}
+              className={`text-slate-500 ${collapsed ? "lg:hidden" : ""
+                }`}
             />
           </div>
         </div>

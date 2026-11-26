@@ -12,6 +12,12 @@ import { useFormStatus } from "react-dom";
 import Link from "next/link";
 
 import {
+    InventoryAllocationFields,
+    type InventoryItemOption,
+    type InventoryAllocationValue,
+} from "@/components/operations/inventory-allocation-fields";
+
+import {
     ArrowLeft,
     CalendarDays,
     Clock3,
@@ -27,6 +33,7 @@ import {
     FileCheck,
     Save,
     Loader2,
+    Package,
 } from "lucide-react";
 
 import {
@@ -61,13 +68,29 @@ type AlertContext = {
     occurredAt: string;
 } | null;
 
+// =============================================
+// COMPONENT PROPS
+// =============================================
+
 type Props = {
     ponds: PondOption[];
     staff: StaffOption[];
     telemetryByPond: TelemetryByPond;
+
+    // Data persediaan dari Prisma
+    inventoryItems: InventoryItemOption[];
+
     initialPondId: string;
     alert: AlertContext;
+
+    // Identitas pengguna
+    role: "ADMIN" | "MANAGER";
+    currentUserId: string;
 };
+
+// =============================================
+// ACTIVITY TYPES
+// =============================================
 
 type ActivityType =
     | "FEEDING"
@@ -77,6 +100,10 @@ type ActivityType =
     | "CLEANING"
     | "FOLLOW_UP"
     | "OTHER";
+
+// =============================================
+// FOLLOW UP STATUS
+// =============================================
 
 type FollowUpStatus =
     | "PENDING"
@@ -132,8 +159,6 @@ const activityOptions: {
 
 // =============================================
 // WIB DATE HELPER
-// Tanggal dibuat di browser agar tidak
-// menyebabkan error Date.now() saat prerender.
 // =============================================
 
 function getWibNow() {
@@ -316,7 +341,9 @@ function TelemetryCard({
         <div className="min-w-0 rounded-lg border border-[#CBD3E7] bg-[#F8FAFC] p-3">
             <div className="flex items-center justify-center gap-1.5 text-[#64748B]">
                 {icon}
-                <span className="text-xs font-medium">{title}</span>
+                <span className="text-xs font-medium">
+                    {title}
+                </span>
             </div>
 
             <div className="mt-2 text-center">
@@ -338,7 +365,9 @@ function TelemetryCard({
             </div>
 
             {config && (
-                <div className={`mt-2 rounded-md px-2 py-1 text-center text-[10px] font-semibold ${config.color} ${config.background}`}>
+                <div
+                    className={`mt-2 rounded-md px-2 py-1 text-center text-[10px] font-semibold ${config.color} ${config.background}`}
+                >
                     {config.label}
                 </div>
             )}
@@ -364,15 +393,24 @@ export function ActivityEntryForm({
     ponds,
     staff,
     telemetryByPond,
+    inventoryItems,
     initialPondId,
     alert,
+    role,
+    currentUserId,
 }: Props) {
-    const [state, formAction] = useActionState(
+    const isAdmin = role === "ADMIN";
+
+    const [state, formAction, isPending] = useActionState(
         saveActivityAction,
         initialState
     );
 
     const formRef = useRef<HTMLFormElement>(null);
+
+    // ===========================================
+    // FORM STATES
+    // ===========================================
 
     const [selectedPondId, setSelectedPondId] =
         useState(initialPondId);
@@ -403,6 +441,13 @@ export function ActivityEntryForm({
 
     const [receiptName, setReceiptName] =
         useState("");
+
+    // ===========================================
+    // INVENTORY ALLOCATION STATE
+    // ===========================================
+
+    const [inventoryAllocations, setInventoryAllocations] =
+        useState<InventoryAllocationValue[]>([]);
 
     // ===========================================
     // DATE INITIALIZATION
@@ -448,13 +493,20 @@ export function ActivityEntryForm({
             setSelectedPondId(initialPondId);
             setActivityType("FOLLOW_UP");
             setStatus("PENDING");
+
             setAssignedToId("");
             setPerformedById("");
+
             setActivityDate(now.date);
             setActivityTime(now.time);
+
             setPerformedDate("");
             setPerformedTime("");
+
             setReceiptName("");
+
+            // Reset inventory allocation
+            setInventoryAllocations([]);
         }
     }, [state, initialPondId]);
 
@@ -503,7 +555,10 @@ export function ActivityEntryForm({
     if (ponds.length === 0) {
         return (
             <div className="mx-auto max-w-[1100px] rounded-xl border border-[#CBD3E7] bg-white p-10 text-center">
-                <Waves size={36} className="mx-auto text-blue-500" />
+                <Waves
+                    size={36}
+                    className="mx-auto text-blue-500"
+                />
 
                 <h2 className="mt-4 font-bold text-[#1F2937]">
                     Belum Ada Kolam Aktif
@@ -533,12 +588,14 @@ export function ActivityEntryForm({
             action={formAction}
             className="mx-auto w-full max-w-[1100px] space-y-5 pb-24"
         >
+            {/* Hidden inventory allocations */}
             <input
                 type="hidden"
-                name="alertId"
-                value={alert?.id ?? ""}
+                name="inventoryAllocations"
+                value={JSON.stringify(inventoryAllocations)}
             />
 
+            {/* Hidden status */}
             <input
                 type="hidden"
                 name="status"
@@ -606,12 +663,12 @@ export function ActivityEntryForm({
                 />
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
                     {/* POND */}
 
                     <div className="sm:col-span-2">
                         <label className={labelClass}>
-                            Pilih Kolam Sasaran <span className="text-red-500">*</span>
+                            Pilih Kolam Sasaran{" "}
+                            <span className="text-red-500">*</span>
                         </label>
 
                         <select
@@ -644,7 +701,8 @@ export function ActivityEntryForm({
 
                     <div className="sm:col-span-2">
                         <label className={labelClass}>
-                            Jenis Aktivitas <span className="text-red-500">*</span>
+                            Jenis Aktivitas{" "}
+                            <span className="text-red-500">*</span>
                         </label>
 
                         <select
@@ -670,7 +728,8 @@ export function ActivityEntryForm({
 
                     <div>
                         <label className={labelClass}>
-                            Tanggal Pelaksanaan <span className="text-red-500">*</span>
+                            Tanggal Pelaksanaan{" "}
+                            <span className="text-red-500">*</span>
                         </label>
 
                         <div className="relative">
@@ -694,7 +753,8 @@ export function ActivityEntryForm({
 
                     <div>
                         <label className={labelClass}>
-                            Waktu / Jam Mulai <span className="text-red-500">*</span>
+                            Waktu / Jam Mulai{" "}
+                            <span className="text-red-500">*</span>
                         </label>
 
                         <div className="relative">
@@ -729,7 +789,6 @@ export function ActivityEntryForm({
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-
                         <TelemetryCard
                             title="Derajat pH"
                             value={selectedTelemetry.PH?.value}
@@ -756,7 +815,6 @@ export function ActivityEntryForm({
                             status={selectedTelemetry.TDS?.status}
                             observedAt={selectedTelemetry.TDS?.observedAt}
                         />
-
                     </div>
 
                     <p className="mt-3 text-[11px] leading-relaxed text-[#64748B]">
@@ -781,12 +839,13 @@ export function ActivityEntryForm({
 
                 <div className="mb-5">
                     <label className={labelClass}>
-                        Keterangan Aktivitas <span className="text-red-500">*</span>
+                        Keterangan Aktivitas{" "}
+                        <span className="text-red-500">*</span>
                     </label>
 
                     <textarea
                         name="description"
-                        required
+                        required={!isFollowUp}
                         minLength={2}
                         maxLength={5000}
                         placeholder="Jelaskan aktivitas atau kondisi kolam yang dicatat..."
@@ -819,29 +878,46 @@ export function ActivityEntryForm({
                             Petugas Pelaksana Lapangan
                         </label>
 
-                        <select
-                            name="assignedToId"
-                            value={assignedToId}
-                            onChange={(e) => setAssignedToId(e.target.value)}
-                            className={inputClass}
-                        >
-                            <option value="">
-                                Pilih Pengelola / Petugas...
-                            </option>
-
-                            {availableStaff.map((member) => (
-                                <option key={member.id} value={member.id}>
-                                    {member.name} (
-                                    {member.role === "MANAGER"
-                                        ? "Pengelola"
-                                        : "Petugas"}
-                                    )
+                        {isAdmin ? (
+                            <select
+                                name="assignedToId"
+                                value={assignedToId}
+                                onChange={(e) =>
+                                    setAssignedToId(e.target.value)
+                                }
+                                className={inputClass}
+                            >
+                                <option value="">
+                                    Pilih Pengelola...
                                 </option>
-                            ))}
-                        </select>
+
+                                {availableStaff.map((member) => (
+                                    <option
+                                        key={member.id}
+                                        value={member.id}
+                                    >
+                                        {member.name}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : (
+                            <>
+                                <div className="rounded-lg border border-[#CBD3E7] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#475569]">
+                                    Aktivitas ditugaskan kepada Anda.
+                                </div>
+
+                                <input
+                                    type="hidden"
+                                    name="assignedToId"
+                                    value={currentUserId}
+                                />
+                            </>
+                        )}
 
                         <p className="mt-1.5 text-xs text-[#64748B]">
-                            Pilih petugas yang bertanggung jawab menangani tindakan.
+                            {isAdmin
+                                ? "Admin dapat menentukan Pengelola yang bertanggung jawab."
+                                : "Pengelola otomatis menjadi penanggung jawab aktivitas."}
                         </p>
                     </div>
                 )}
@@ -873,17 +949,19 @@ export function ActivityEntryForm({
 
                                             if (option.value !== "PENDING") {
                                                 setPerformedDate(
-                                                    (previous) => previous || activityDate
+                                                    (previous) =>
+                                                        previous || activityDate
                                                 );
 
                                                 setPerformedTime(
-                                                    (previous) => previous || activityTime
+                                                    (previous) =>
+                                                        previous || activityTime
                                                 );
                                             }
                                         }}
                                         className={`min-h-[48px] rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${active
-                                                ? option.active
-                                                : "border-[#CBD3E7] bg-white text-[#475569] hover:border-blue-300 hover:bg-blue-50"
+                                            ? option.active
+                                            : "border-[#CBD3E7] bg-white text-[#475569] hover:border-blue-300 hover:bg-blue-50"
                                             }`}
                                     >
                                         {option.label}
@@ -898,36 +976,57 @@ export function ActivityEntryForm({
 
                 {needsPerformance && (
                     <div className="mt-5 space-y-4 rounded-lg border border-[#DCE5F2] bg-[#F8FAFC] p-4">
-
                         <h3 className="text-sm font-bold text-[#1F2937]">
                             Informasi Pelaksanaan Tindakan
                         </h3>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            {/* PERFORMED BY */}
 
                             <div className="sm:col-span-1">
                                 <label className={labelClass}>
                                     Petugas Pelaksana
                                 </label>
 
-                                <select
-                                    name="performedById"
-                                    value={performedById}
-                                    onChange={(e) => setPerformedById(e.target.value)}
-                                    required
-                                    className={inputClass}
-                                >
-                                    <option value="">
-                                        Pilih petugas...
-                                    </option>
-
-                                    {availableStaff.map((member) => (
-                                        <option key={member.id} value={member.id}>
-                                            {member.name}
+                                {isAdmin ? (
+                                    <select
+                                        name="performedById"
+                                        value={performedById}
+                                        onChange={(e) =>
+                                            setPerformedById(e.target.value)
+                                        }
+                                        required
+                                        className={inputClass}
+                                    >
+                                        <option value="">
+                                            Pilih Pengelola...
                                         </option>
-                                    ))}
-                                </select>
+
+                                        {availableStaff.map((member) => (
+                                            <option
+                                                key={member.id}
+                                                value={member.id}
+                                            >
+                                                {member.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                ) : (
+                                    <>
+                                        <div className="rounded-lg border border-[#CBD3E7] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#475569]">
+                                            Anda (Pengelola yang sedang login)
+                                        </div>
+
+                                        <input
+                                            type="hidden"
+                                            name="performedById"
+                                            value={currentUserId}
+                                        />
+                                    </>
+                                )}
                             </div>
+
+                            {/* PERFORMED DATE */}
 
                             <div>
                                 <label className={labelClass}>
@@ -938,11 +1037,15 @@ export function ActivityEntryForm({
                                     type="date"
                                     name="performedDate"
                                     value={performedDate}
-                                    onChange={(e) => setPerformedDate(e.target.value)}
+                                    onChange={(e) =>
+                                        setPerformedDate(e.target.value)
+                                    }
                                     required
                                     className={inputClass}
                                 />
                             </div>
+
+                            {/* PERFORMED TIME */}
 
                             <div>
                                 <label className={labelClass}>
@@ -953,18 +1056,22 @@ export function ActivityEntryForm({
                                     type="time"
                                     name="performedTime"
                                     value={performedTime}
-                                    onChange={(e) => setPerformedTime(e.target.value)}
+                                    onChange={(e) =>
+                                        setPerformedTime(e.target.value)
+                                    }
                                     required
                                     className={inputClass}
                                 />
                             </div>
-
                         </div>
+
+                        {/* RESULT */}
 
                         {isFollowUp && status === "COMPLETED" && (
                             <div>
                                 <label className={labelClass}>
-                                    Hasil Tindakan <span className="text-red-500">*</span>
+                                    Hasil Tindakan{" "}
+                                    <span className="text-red-500">*</span>
                                 </label>
 
                                 <textarea
@@ -994,7 +1101,6 @@ export function ActivityEntryForm({
                 />
 
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-
                     {/* CATEGORY */}
 
                     <div className="lg:col-span-4">
@@ -1071,10 +1177,14 @@ export function ActivityEntryForm({
                         </label>
 
                         <label className="flex min-h-[80px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#CBD3E7] bg-[#F8FAFC] px-4 py-3 text-center transition hover:border-blue-400 hover:bg-blue-50">
-                            <Upload size={20} className="text-blue-600" />
+                            <Upload
+                                size={20}
+                                className="text-blue-600"
+                            />
 
                             <span className="text-xs font-semibold text-[#334155]">
-                                {receiptName || "Pilih foto atau PDF bukti transaksi"}
+                                {receiptName ||
+                                    "Pilih foto atau PDF bukti transaksi"}
                             </span>
 
                             <span className="text-[10px] text-[#64748B]">
@@ -1101,8 +1211,27 @@ export function ActivityEntryForm({
                             </div>
                         )}
                     </div>
-
                 </div>
+            </section>
+
+            {/* =======================================
+          SECTION 4 - INVENTORY ALLOCATION
+      ======================================= */}
+
+            <section className={sectionClass}>
+                <SectionHeader
+                    number={4}
+                    title="Pengeluaran & Pemasukan Barang Operasional"
+                    description="Catat barang yang digunakan maupun barang yang masuk ke persediaan tambak."
+                    icon={<Package size={18} />}
+                />
+
+                <InventoryAllocationFields
+                    inventoryItems={inventoryItems}
+                    value={inventoryAllocations}
+                    onChange={setInventoryAllocations}
+                    disabled={isPending}
+                />
             </section>
 
             {/* =======================================
@@ -1110,9 +1239,7 @@ export function ActivityEntryForm({
       ======================================= */}
 
             <div className="sticky bottom-0 z-20 -mx-2 rounded-xl border border-[#CBD3E7] bg-white/95 p-3 shadow-[0_-5px_20px_rgba(15,23,42,0.06)] backdrop-blur sm:mx-0 sm:p-4">
-
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-
                     <Link
                         href="/operations"
                         className="inline-flex items-center gap-2 text-sm font-medium text-[#64748B] transition hover:text-blue-600"
@@ -1122,10 +1249,8 @@ export function ActivityEntryForm({
                     </Link>
 
                     <SubmitButtons />
-
                 </div>
             </div>
-
         </form>
     );
 }

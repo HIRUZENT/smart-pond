@@ -6,14 +6,18 @@ import { connection } from "next/server";
 
 import { LoginForm } from "@/components/auth/login-form";
 import {
-  getCurrentUser,
+  getSessionUser,
   landingPageForRole,
 } from "@/src/lib/auth";
 
 async function LoginContent() {
   await connection();
 
-  const user = await getCurrentUser();
+  const user = await getSessionUser();
+
+  if (user?.mustChangePassword) {
+    redirect("/change-password");
+  }
 
   if (user) {
     redirect(landingPageForRole(user.role));

@@ -51,7 +51,7 @@ type PondOption = {
 
 type ActivityFormProps = {
   ponds: PondOption[];
-  role: "MANAGER" | "OPERATOR";
+  role: "ADMIN" | "MANAGER";
   currentUserId: string;
   initialDate: string;
   initialTime: string;
@@ -194,10 +194,10 @@ function SensorCard({
 
       <p
         className={`mt-0.5 text-[15px] font-bold ${warning
-            ? "text-red-600"
-            : normal
-              ? "text-green-700"
-              : "text-slate-700"
+          ? "text-red-600"
+          : normal
+            ? "text-green-700"
+            : "text-slate-700"
           }`}
       >
         {displayValue}
@@ -208,10 +208,10 @@ function SensorCard({
 
       <p
         className={`mt-1 text-[10px] ${warning
-            ? "text-red-600"
-            : normal
-              ? "text-green-700"
-              : "text-slate-500"
+          ? "text-red-600"
+          : normal
+            ? "text-green-700"
+            : "text-slate-500"
           }`}
       >
         {displayStatus}
@@ -257,7 +257,7 @@ export function ActivityForm({
 
   const telemetry = pond?.telemetry ?? [];
 
-  const isManager = role === "MANAGER";
+  const isAdmin = role === "ADMIN";
 
   return (
     <div className="mx-auto w-full max-w-[1100px]">
@@ -477,8 +477,7 @@ export function ActivityForm({
                 >
                   Petugas Pelaksana Lapangan
                 </label>
-
-                {isManager ? (
+                {isAdmin ? (
                   <select
                     id="assignedToId"
                     name="assignedToId"
@@ -490,21 +489,20 @@ export function ActivityForm({
                       Belum ditugaskan
                     </option>
 
-                    {(pond?.operators ?? []).map(
-                      (operator) => (
-                        <option
-                          key={operator.id}
-                          value={operator.id}
-                        >
-                          {operator.name}
-                        </option>
-                      )
-                    )}
+                    {(pond?.operators ?? []).map((manager) => (
+                      <option
+                        key={manager.id}
+                        value={manager.id}
+                      >
+                        {manager.name}
+                      </option>
+                    ))}
                   </select>
                 ) : (
                   <div className="rounded-md border border-[#C8D0E5] bg-slate-50 px-3 py-2 text-[13px] text-slate-600">
-                    Aktivitas dicatat oleh petugas
+                    Aktivitas dicatat oleh Pengelola
                     yang sedang login.
+
                     <input
                       type="hidden"
                       name="assignedToId"
@@ -512,6 +510,7 @@ export function ActivityForm({
                     />
                   </div>
                 )}
+
               </div>
 
               <div>
@@ -529,10 +528,10 @@ export function ActivityForm({
                       <label
                         key={item.value}
                         className={`flex min-h-[49px] w-[112px] cursor-pointer items-center justify-center rounded-md border px-3 text-center text-[11px] font-medium transition ${selected
-                            ? item.value === "PENDING"
-                              ? "border-amber-500 bg-[#FFF7E8] text-amber-900"
-                              : "border-blue-600 bg-blue-50 text-blue-700"
-                            : "border-[#C8D0E5] bg-white text-slate-600 hover:bg-slate-50"
+                          ? item.value === "PENDING"
+                            ? "border-amber-500 bg-[#FFF7E8] text-amber-900"
+                            : "border-blue-600 bg-blue-50 text-blue-700"
+                          : "border-[#C8D0E5] bg-white text-slate-600 hover:bg-slate-50"
                           }`}
                       >
                         <input

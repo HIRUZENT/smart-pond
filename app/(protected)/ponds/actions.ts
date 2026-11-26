@@ -175,7 +175,7 @@ const assignmentSchema = z.object({
 
 // =============================================
 // ASSIGN POND
-// Menugaskan MANAGER / OPERATOR ke kolam
+// Menugaskan MANAGER (Pengelola) ke kolam.
 // =============================================
 
 export async function assignPondAction(
@@ -217,10 +217,10 @@ export async function assignPondAction(
 
   if (
     !user?.isActive ||
-    !["MANAGER", "OPERATOR"].includes(user.role)
+    user.role !== "MANAGER"
   ) {
     return initialError(
-      "Pengguna harus Pengelola atau Petugas aktif."
+      "Pengguna harus Pengelola aktif."
     );
   }
 

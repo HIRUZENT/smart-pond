@@ -29,11 +29,11 @@ type EditableUser = {
   name: string;
   email: string | null;
   phone: string | null;
-  role: "MANAGER" | "OPERATOR";
+  role: "MANAGER";
   isActive: boolean;
 };
 
-type UserRole = "MANAGER" | "OPERATOR";
+type UserRole = "MANAGER";
 
 const inputClass =
   "h-10 w-full rounded-md border border-[#cbd3e7] " +
@@ -49,19 +49,10 @@ const roleOptions = [
     value: "MANAGER",
     title: "Pengelola Tambak",
     tags: [
-      "Akses Telemetri Real-Time",
-      "Konfigurasi Ambang Batas",
-      "Disposisi Tindak Lanjut",
-      "Rekap Kas Operasional",
-    ],
-  },
-  {
-    value: "OPERATOR",
-    title: "Petugas Operasional Lapangan",
-    tags: [
-      "Pencatatan Aktivitas Lapangan",
-      "Eksekusi Peringatan",
-      "Input Nota Belanja",
+      "Monitoring Kualitas Air",
+      "Jadwal & Pengingat",
+      "Pencatatan Aktivitas",
+      "Pengelolaan Operasional Kolam Tugas",
     ],
   },
 ] as const;
@@ -276,10 +267,9 @@ export function UserForm({
                   className={`
                     cursor-pointer rounded-xl border p-4
                     transition
-                    ${
-                      selected
-                        ? "border-2 border-blue-600 bg-[#f7f9ff]"
-                        : "border-[#cbd3e7] bg-white hover:border-blue-300"
+                    ${selected
+                      ? "border-2 border-blue-600 bg-[#f7f9ff]"
+                      : "border-[#cbd3e7] bg-white hover:border-blue-300"
                     }
                   `}
                 >
@@ -483,10 +473,9 @@ export function UserForm({
                 <p
                   className={`
                     mt-1 flex items-center gap-1 text-[11px]
-                    ${
-                      passwordsMatch
-                        ? "text-green-700"
-                        : "text-red-600"
+                    ${passwordsMatch
+                      ? "text-green-700"
+                      : "text-red-600"
                     }
                   `}
                 >
@@ -525,12 +514,11 @@ export function UserForm({
                     key={n}
                     className={`
                       h-1.5 rounded
-                      ${
-                        strength >= n
-                          ? strength >= 3
-                            ? "bg-green-600"
-                            : "bg-amber-500"
-                          : "bg-slate-200"
+                      ${strength >= n
+                        ? strength >= 3
+                          ? "bg-green-600"
+                          : "bg-amber-500"
+                        : "bg-slate-200"
                       }
                     `}
                   />
@@ -548,11 +536,9 @@ export function UserForm({
 
             <span>
               <strong>Kebijakan Sandi Baru:</strong>{" "}
-              Admin memberikan kata sandi awal secara
-              aman. Fitur wajib mengganti sandi saat
-              login pertama memerlukan alur
-              change-password tersendiri dan belum
-              diaktifkan oleh form ini.
+              Pengguna wajib mengganti kata sandi
+              saat login pertama sebelum dapat
+              mengakses fitur utama aplikasi.
             </span>
           </div>
         </section>

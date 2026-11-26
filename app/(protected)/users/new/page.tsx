@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -7,8 +6,6 @@ import { UserForm } from "@/src/components/users/user-form";
 import { getCurrentUser } from "@/src/lib/auth";
 
 async function NewUserContent() {
-  // Pastikan halaman diproses saat request,
-  // bukan ketika prerender.
   await connection();
 
   const user = await getCurrentUser();

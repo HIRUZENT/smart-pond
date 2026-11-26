@@ -111,3 +111,13 @@ export type OperationalActivity = Prisma.OperationalActivityModel
  * 
  */
 export type Expense = Prisma.ExpenseModel
+/**
+ * Model InventoryItem
+ * 
+ */
+export type InventoryItem = Prisma.InventoryItemModel
+/**
+ * Model InventoryMovement
+ * 
+ */
+export type InventoryMovement = Prisma.InventoryMovementModel

@@ -11,8 +11,7 @@
 
 export const UserRole = {
   ADMIN: 'ADMIN',
-  MANAGER: 'MANAGER',
-  OPERATOR: 'OPERATOR'
+  MANAGER: 'MANAGER'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
@@ -72,3 +71,19 @@ export const ActivityRecordState = {
 } as const
 
 export type ActivityRecordState = (typeof ActivityRecordState)[keyof typeof ActivityRecordState]
+
+
+export const StockMovementType = {
+  IN: 'IN',
+  OUT: 'OUT'
+} as const
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const StockMovementSource = {
+  MANUAL: 'MANUAL',
+  FEEDER: 'FEEDER'
+} as const
+
+export type StockMovementSource = (typeof StockMovementSource)[keyof typeof StockMovementSource]

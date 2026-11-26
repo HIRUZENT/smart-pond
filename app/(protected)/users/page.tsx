@@ -1,37 +1,14 @@
 
-import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { connection } from "next/server";
-
-import { getCurrentUser } from "@/src/lib/auth";
+import { requireRole } from "@/src/lib/auth";
 import { prisma } from "@/src/lib/prisma";
+import { UsersTable } from "@/src/components/users/users-table";
 
-import {
-  UsersTable,
-  type UserTableItem,
-} from "@/src/components/users/users-table";
+export default async function UsersPage() {
+  // Hanya Admin yang dapat mengakses halaman ini.
+  await requireRole("ADMIN");
 
-import { RegistrationAlert } from "@/src/components/users/registration-alert";
-
-async function UsersContent() {
-  // Next.js 16 Cache Components:
-  // tunggu request aktual sebelum membaca session.
-  await connection();
-
-  const currentUser = await getCurrentUser();
-
-  if (!currentUser) {
-    redirect("/login");
-  }
-
-  if (currentUser.role !== "ADMIN") {
-    redirect("/dashboard");
-  }
-
-  const records = await prisma.user.findMany({
-    orderBy: {
-      createdAt: "desc",
-    },
+  // Ambil seluruh akun pengguna dari database.
+  const users = await prisma.user.findMany({
     select: {
       id: true,
       name: true,
@@ -42,9 +19,14 @@ async function UsersContent() {
       isActive: true,
       createdAt: true,
     },
+    orderBy: {
+      createdAt: "desc",
+    },
   });
 
-  const users: UserTableItem[] = records.map((user) => ({
+  // Serialisasi Date menjadi string
+  // agar aman dikirim ke Client Component.
+  const userOptions = users.map((user) => ({
     id: user.id,
     name: user.name,
     loginId: user.loginId,
@@ -56,30 +38,8 @@ async function UsersContent() {
   }));
 
   return (
-    <div className="mx-auto w-full max-w-[1400px]">
-      <Suspense fallback={null}>
-        <RegistrationAlert />
-      </Suspense>
-
-      <UsersTable users={users} />
+    <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8">
+      <UsersTable users={userOptions} />
     </div>
-  );
-}
-
-export default function UsersPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-[400px] items-center justify-center">
-          <div
-            role="status"
-            aria-label="Memuat daftar pengguna"
-            className="h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600"
-          />
-        </div>
-      }
-    >
-      <UsersContent />
-    </Suspense>
   );
 }

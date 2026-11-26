@@ -40,7 +40,7 @@ async function PondAdminContent() {
       where: {
         isActive: true,
         role: {
-          in: ["MANAGER", "OPERATOR"],
+          in: ["MANAGER"],
         },
       },
       orderBy: {

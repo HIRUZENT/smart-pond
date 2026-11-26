@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { logoutAction } from "@/app/login/actions";
-import type { ReactNode } from "react";
+
 type TopbarProps = {
   user: {
     name: string;
@@ -32,25 +32,29 @@ export function Topbar({
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const pageTitle = pathname.startsWith("/ponds")
-    ? "Tambah Kolam" :
-    pathname === "/operations"
-      ? "Pencatatan Aktivitas & Tindak Lanjut Operasional"
-      : pathname === "/operations/history"
-        ? "Riwayat Aktivitas Operasional"
-        : pathname === "/ponds"
-          ? "Kelola Kolam"
-          : pathname === "/users"
-            ? "Daftar Akun Pengguna"
-            : pathname.startsWith("/users/")
-              ? "Detail Akun Pengguna"
-              : pathname.startsWith("/dashboard")
-                ? "Monitoring Kualitas Air Kolam"
-                : pathname.startsWith("/schedules")
-                  ? "Jadwal & Pengingat"
-                  : pathname.startsWith("/expenses")
-                    ? "Aktivitas & Biaya"
-                    : "SMART-POND";
+  // PAGE TITLE
+  const pageTitle =
+    pathname === "/ponds"
+      ? "Kelola Kolam"
+      : pathname === "/ponds/new"
+        ? "Tambah Kolam"
+        : pathname.startsWith("/ponds/")
+          ? "Detail Kolam"
+          : pathname === "/operations"
+            ? "Pencatatan Aktivitas & Tindak Lanjut Operasional"
+            : pathname === "/operations/history"
+              ? "Riwayat Aktivitas Operasional"
+              : pathname === "/users"
+                ? "Daftar Akun Pengguna"
+                : pathname.startsWith("/users/")
+                  ? "Detail Akun Pengguna"
+                  : pathname.startsWith("/dashboard")
+                    ? "Monitoring Kualitas Air Kolam"
+                    : pathname.startsWith("/schedules")
+                      ? "Jadwal & Pengingat"
+                      : pathname.startsWith("/expenses")
+                        ? "Aktivitas & Biaya"
+                        : "SMART-POND";
 
   const initials = user.name
     .split(" ")
@@ -63,11 +67,9 @@ export function Topbar({
   const roleLabel =
     user.role === "ADMIN"
       ? "Admin"
-      : user.role === "MANAGER"
-        ? "Pengelola"
-        : "Petugas";
+      : "Pengelola";
 
-  // Tutup dropdown saat klik di luar profil
+  // CLOSE DROPDOWN WHEN CLICKING OUTSIDE
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -109,7 +111,7 @@ export function Topbar({
     };
   }, []);
 
-  // Tutup dropdown ketika berpindah halaman
+  // CLOSE DROPDOWN WHEN NAVIGATING
   useEffect(() => {
     setIsDropdownOpen(false);
   }, [pathname]);
@@ -142,7 +144,6 @@ export function Topbar({
           {roleLabel}
         </span>
 
-        {/* DIVIDER */}
         <div className="hidden h-8 w-px bg-slate-200 sm:block" />
 
         {/* NOTIFICATION */}
@@ -162,7 +163,6 @@ export function Topbar({
           onMouseEnter={() => setIsDropdownOpen(true)}
           onMouseLeave={() => setIsDropdownOpen(false)}
         >
-          {/* PROFILE TRIGGER */}
           <button
             type="button"
             aria-label="Menu akun pengguna"
@@ -189,11 +189,11 @@ export function Topbar({
               </p>
             </div>
 
-            {/* DROPDOWN ARROW */}
             <ChevronDown
               size={16}
-              className={`text-slate-600 transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : ""
-                }`}
+              className={`text-slate-600 transition-transform duration-200 ${
+                isDropdownOpen ? "rotate-180" : ""
+              }`}
             />
           </button>
 
@@ -202,7 +202,6 @@ export function Topbar({
             <div className="absolute right-0 top-full z-50 w-[240px] pt-2">
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-[0_10px_35px_rgba(0,0,0,0.12)]">
 
-                {/* ACCOUNT INFORMATION */}
                 <div className="border-b border-slate-100 px-3 py-3">
                   <p className="truncate text-sm font-semibold text-slate-800">
                     {user.name}
@@ -213,7 +212,7 @@ export function Topbar({
                   </p>
                 </div>
 
-                {/* LOGOUT BUTTON */}
+                {/* LOGOUT */}
                 <form action={logoutAction}>
                   <button
                     type="submit"

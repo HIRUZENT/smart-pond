@@ -112,10 +112,6 @@ async function DashboardContent() {
     redirect("/login");
   }
 
-  // OPERATOR tidak memiliki akses dashboard monitoring.
-  if (user.role === "OPERATOR") {
-    redirect("/operations");
-  }
 
   // -------------------------------------------
   // 2. PEMBATASAN AKSES KOLAM

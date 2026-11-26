@@ -9,6 +9,11 @@ import { prisma } from "@/src/lib/prisma";
 import { getCurrentUser } from "@/src/lib/auth";
 import { canAccessPond } from "@/lib/pond-access";
 
+import {
+  parseActivityInventoryAllocations,
+  applyActivityInventoryAllocations,
+} from "@/src/lib/activity-inventory";
+
 // =============================================
 // FORM STATE
 // =============================================
@@ -18,7 +23,6 @@ export type ActivityFormState = {
   success: string | null;
 };
 
-// Alias agar kompatibel dengan komponen form sebelumnya.
 export type ActivityActionState = ActivityFormState;
 
 // =============================================
@@ -87,14 +91,20 @@ const schema = z.object({
 // HELPER
 // =============================================
 
-function readText(formData: FormData, name: string) {
+function readText(
+  formData: FormData,
+  name: string
+) {
   const value = formData.get(name);
 
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === "string"
+    ? value.trim()
+    : "";
 }
 
-// Mendukung nama field dari form sebelumnya
-// maupun struktur form yang sudah digunakan sebelumnya.
+// =============================================
+// PARSE FORM
+// =============================================
 
 function parseForm(formData: FormData) {
   const expenseDescription = readText(
@@ -146,8 +156,6 @@ function parseForm(formData: FormData) {
 
     alertId: readText(formData, "alertId"),
 
-    // Mendukung tombol dengan nama recordState
-    // maupun saveMode.
     saveMode:
       readText(formData, "recordState") ||
       readText(formData, "saveMode") ||
@@ -163,6 +171,7 @@ function combineDateTime(
   date: string,
   time: string
 ): Date | null {
+
   if (!date || !time) return null;
 
   const result = new Date(
@@ -187,7 +196,6 @@ async function readReceipt(formData: FormData) {
 
   if (value.size === 0) return null;
 
-  // Batas mengikuti kapasitas request Server Action.
   if (value.size > 650_000) {
     throw new Error("Lampiran maksimal 650 KB.");
   }
@@ -253,9 +261,9 @@ export async function saveActivityAction(
   formData: FormData
 ): Promise<ActivityFormState> {
 
-  // -------------------------------------------
+  // ===========================================
   // 1. AUTHENTICATION
-  // -------------------------------------------
+  // ===========================================
 
   const user = await getCurrentUser();
 
@@ -264,8 +272,8 @@ export async function saveActivityAction(
   }
 
   if (
-    user.role !== "MANAGER" &&
-    user.role !== "OPERATOR"
+    user.role !== "ADMIN" &&
+    user.role !== "MANAGER"
   ) {
     return {
       error: "Akun ini tidak diizinkan mencatat aktivitas.",
@@ -273,9 +281,9 @@ export async function saveActivityAction(
     };
   }
 
-  // -------------------------------------------
+  // ===========================================
   // 2. FORM VALIDATION
-  // -------------------------------------------
+  // ===========================================
 
   const parsed = parseForm(formData);
 
@@ -296,9 +304,56 @@ export async function saveActivityAction(
     ? data.status ?? "PENDING"
     : null;
 
-  // -------------------------------------------
-  // 3. POND ACCESS VALIDATION
-  // -------------------------------------------
+  // ===========================================
+  // 3. INVENTORY ALLOCATION VALIDATION
+  // ===========================================
+
+  let allocations: ReturnType<
+    typeof parseActivityInventoryAllocations
+  > = [];
+
+  try {
+    allocations = parseActivityInventoryAllocations(
+      formData.get("inventoryAllocations")
+    );
+
+  } catch (error) {
+
+    const message =
+      error instanceof Error
+        ? error.message
+        : "";
+
+    if (message === "DUPLICATE_INVENTORY_ITEM") {
+      return {
+        error: "Barang yang sama tidak boleh dipilih dua kali.",
+        success: null,
+      };
+    }
+
+    return {
+      error: "Data alokasi persediaan tidak valid.",
+      success: null,
+    };
+  }
+
+  // Draft tidak boleh mengubah stok.
+  // Mutasi persediaan hanya diproses ketika submit.
+
+  if (
+    data.saveMode === "DRAFT" &&
+    allocations.length > 0
+  ) {
+    return {
+      error:
+        "Simpan aktivitas sebagai catatan untuk memproses mutasi persediaan.",
+      success: null,
+    };
+  }
+
+  // ===========================================
+  // 4. POND ACCESS VALIDATION
+  // ===========================================
 
   const allowed = await canAccessPond(
     user,
@@ -312,9 +367,9 @@ export async function saveActivityAction(
     };
   }
 
-  // -------------------------------------------
-  // 4. ACTIVITY DATETIME
-  // -------------------------------------------
+  // ===========================================
+  // 5. ACTIVITY DATETIME
+  // ===========================================
 
   const activityAt = combineDateTime(
     data.date,
@@ -328,9 +383,9 @@ export async function saveActivityAction(
     };
   }
 
-  // -------------------------------------------
-  // 5. ACTIVITY DESCRIPTION
-  // -------------------------------------------
+  // ===========================================
+  // 6. ACTIVITY DESCRIPTION
+  // ===========================================
 
   if (
     data.saveMode === "SUBMITTED" &&
@@ -354,9 +409,9 @@ export async function saveActivityAction(
     };
   }
 
-  // -------------------------------------------
-  // 6. FOLLOW-UP STATUS VALIDATION
-  // -------------------------------------------
+  // ===========================================
+  // 7. FOLLOW-UP STATUS VALIDATION
+  // ===========================================
 
   if (
     data.saveMode === "SUBMITTED" &&
@@ -365,115 +420,151 @@ export async function saveActivityAction(
     !data.result
   ) {
     return {
-      error: "Hasil tindakan wajib diisi sebelum status dinyatakan selesai.",
+      error:
+        "Hasil tindakan wajib diisi sebelum status dinyatakan selesai.",
       success: null,
     };
   }
 
-  // -------------------------------------------
-  // 7. ASSIGNED STAFF
-  // -------------------------------------------
+  // ===========================================
+  // 8. ASSIGNED STAFF
+  // ===========================================
 
   let assignedToId: string | null = null;
 
-  if (user.role === "MANAGER") {
-    assignedToId = isFollowUp
-      ? data.assignedToId || null
-      : null;
+  if (isFollowUp) {
 
-    if (
-      data.saveMode === "SUBMITTED" &&
-      isFollowUp &&
-      !assignedToId
-    ) {
-      return {
-        error: "Pilih petugas yang bertanggung jawab.",
-        success: null,
-      };
-    }
+    if (user.role === "MANAGER") {
 
-    if (assignedToId) {
-      const operator = await prisma.pondMember.findFirst({
+      // Manager selalu menjadi penanggung jawab dirinya sendiri.
+      assignedToId = user.id;
+
+    } else if (data.assignedToId) {
+
+      // Admin hanya boleh menunjuk Manager aktif
+      // yang terdaftar pada kolam terkait.
+
+      const manager = await prisma.pondMember.findFirst({
         where: {
           pondId: data.pondId,
-          userId: assignedToId,
+
+          userId: data.assignedToId,
+
           user: {
-            role: "OPERATOR",
+            role: "MANAGER",
             isActive: true,
           },
         },
+
+        select: {
+          userId: true,
+        },
       });
 
-      if (!operator) {
+      if (!manager) {
         return {
-          error: "Petugas tidak terdaftar pada kolam tersebut.",
+          error: "Pengelola tidak terdaftar pada kolam tersebut.",
           success: null,
         };
       }
+
+      assignedToId = manager.userId;
     }
-  } else {
-    // Operator hanya dapat mencatat aktivitasnya sendiri.
-    assignedToId = user.id;
   }
 
-  // -------------------------------------------
-  // 8. PERFORMANCE INFORMATION
-  // -------------------------------------------
+  if (
+    data.saveMode === "SUBMITTED" &&
+    isFollowUp &&
+    !assignedToId
+  ) {
+    return {
+      error: "Pilih penanggung jawab tindak lanjut.",
+      success: null,
+    };
+  }
+
+  // ===========================================
+  // 9. PERFORMANCE INFORMATION
+  // ===========================================
 
   const needsPerformance =
     !isFollowUp || status !== "PENDING";
 
-  // Operator otomatis tercatat sebagai pelaksana.
-  // Manager memilih petugas dari formulir.
-  const performedById =
-    user.role === "OPERATOR"
-      ? user.id
-      : data.performedById || null;
+  let performedById: string | null = null;
 
-  const performedAt =
-    needsPerformance
-      ? combineDateTime(
-          data.performedDate,
-          data.performedTime
-        )
-      : null;
+  const performedAt = needsPerformance
+    ? combineDateTime(
+        data.performedDate,
+        data.performedTime
+      )
+    : null;
+
+  if (needsPerformance) {
+
+    if (user.role === "MANAGER") {
+
+      // Manager hanya boleh mencatat dirinya sendiri.
+      performedById = user.id;
+
+    } else if (data.performedById) {
+
+      performedById = data.performedById;
+    }
+  }
 
   if (
     data.saveMode === "SUBMITTED" &&
     needsPerformance &&
-    (!performedById || !performedAt)
+    !performedAt
   ) {
     return {
-      error: "Petugas dan waktu pelaksanaan wajib dilengkapi.",
+      error: "Waktu pelaksanaan wajib dilengkapi.",
+      success: null,
+    };
+  }
+
+  if (
+    data.saveMode === "SUBMITTED" &&
+    needsPerformance &&
+    !performedById
+  ) {
+    return {
+      error: "Petugas pelaksana wajib ditentukan.",
       success: null,
     };
   }
 
   if (performedById) {
+
     const performer = await prisma.pondMember.findFirst({
       where: {
         pondId: data.pondId,
+
         userId: performedById,
+
         user: {
+          role: "MANAGER",
           isActive: true,
-          role: {
-            in: ["MANAGER", "OPERATOR"],
-          },
         },
+      },
+
+      select: {
+        userId: true,
       },
     });
 
     if (!performer) {
       return {
-        error: "Petugas pelaksana tidak terdaftar pada kolam tersebut.",
+        error:
+          "Pengelola pelaksana tidak terdaftar pada kolam tersebut.",
         success: null,
       };
     }
   }
 
-  // -------------------------------------------
-  // 9. EXPENSE VALIDATION
-  // -------------------------------------------
+  // ===========================================
+  // 10. EXPENSE VALIDATION
+  // ===========================================
 
   const amount = Number(data.expenseAmount);
 
@@ -494,7 +585,9 @@ export async function saveActivityAction(
 
   try {
     receipt = await readReceipt(formData);
+
   } catch (error) {
+
     return {
       error:
         error instanceof Error
@@ -515,7 +608,8 @@ export async function saveActivityAction(
 
   if (hasExpenseInput && amount === 0) {
     return {
-      error: "Isi nominal pengeluaran sebelum menyimpan biaya atau nota.",
+      error:
+        "Isi nominal pengeluaran sebelum menyimpan biaya atau nota.",
       success: null,
     };
   }
@@ -541,16 +635,18 @@ export async function saveActivityAction(
     };
   }
 
-  // -------------------------------------------
-  // 10. ALERT VALIDATION
-  // -------------------------------------------
+  // ===========================================
+  // 11. ALERT VALIDATION
+  // ===========================================
 
   if (data.alertId) {
+
     const alert = await prisma.alert.findFirst({
       where: {
         id: data.alertId,
         pondId: data.pondId,
       },
+
       select: {
         id: true,
       },
@@ -558,37 +654,69 @@ export async function saveActivityAction(
 
     if (!alert) {
       return {
-        error: "Pengingat tidak ditemukan atau tidak sesuai dengan kolam.",
+        error:
+          "Pengingat tidak ditemukan atau tidak sesuai dengan kolam.",
         success: null,
       };
     }
   }
 
-  // -------------------------------------------
-  // 11. DATABASE TRANSACTION
-  // -------------------------------------------
+  // ===========================================
+  // 12. DATABASE TRANSACTION
+  // ===========================================
 
   try {
+
     const activity = await prisma.$transaction(
       async (tx) => {
 
-        // Periksa kembali akses kolam.
-        const membership = await tx.pondMember.findUnique({
+        // ---------------------------------------
+        // 12.1 CHECK ACTIVE POND
+        // ---------------------------------------
+
+        const pond = await tx.pond.findFirst({
           where: {
-            pondId_userId: {
-              pondId: data.pondId,
-              userId: user.id,
-            },
+            id: data.pondId,
+            isActive: true,
+          },
+
+          select: {
+            id: true,
           },
         });
 
-        if (!membership) {
+        if (!pond) {
           throw new Error(
-            "Penugasan kolam sudah tidak berlaku."
+            "Kolam tidak aktif atau tidak ditemukan."
           );
         }
 
-        // Ambil telemetri terakhir dari MySQL.
+        // ---------------------------------------
+        // 12.2 CHECK MEMBERSHIP AGAIN
+        // ---------------------------------------
+
+        if (user.role !== "ADMIN") {
+
+          const membership = await tx.pondMember.findUnique({
+            where: {
+              pondId_userId: {
+                pondId: data.pondId,
+                userId: user.id,
+              },
+            },
+          });
+
+          if (!membership) {
+            throw new Error(
+              "Penugasan kolam sudah tidak berlaku."
+            );
+          }
+        }
+
+        // ---------------------------------------
+        // 12.3 GET LATEST TELEMETRY
+        // ---------------------------------------
+
         const parameters = [
           "PH",
           "TEMPERATURE",
@@ -602,9 +730,11 @@ export async function saveActivityAction(
                 pondId: data.pondId,
                 parameter,
               },
+
               orderBy: {
                 observedAt: "desc",
               },
+
               select: {
                 value: true,
                 observedAt: true,
@@ -621,90 +751,134 @@ export async function saveActivityAction(
               a.observedAt.getTime()
           )[0];
 
-        // Simpan aktivitas beserta pengeluaran.
-        return tx.operationalActivity.create({
-          data: {
+        // ---------------------------------------
+        // 12.4 CREATE OPERATIONAL ACTIVITY
+        // ---------------------------------------
+
+        const createdActivity =
+          await tx.operationalActivity.create({
+            data: {
+              pondId: data.pondId,
+
+              alertId: data.alertId || null,
+
+              type: data.type,
+
+              activityAt,
+
+              description:
+                data.description ||
+                data.instruction ||
+                "Draft aktivitas operasional",
+
+              instruction: data.instruction || null,
+
+              status,
+
+              result: data.result || null,
+
+              recordState: data.saveMode,
+
+              recordedById: user.id,
+
+              assignedToId,
+
+              performedById:
+                needsPerformance
+                  ? performedById
+                  : null,
+
+              performedAt,
+
+              // Snapshot kualitas air
+              phSnapshot:
+                readings[0]?.value ?? null,
+
+              temperatureSnapshot:
+                readings[1]?.value ?? null,
+
+              tdsSnapshot:
+                readings[2]?.value ?? null,
+
+              telemetryAt:
+                latest?.observedAt ?? null,
+
+              // ---------------------------------
+              // EXPENSE
+              // ---------------------------------
+
+              expenses:
+                amount > 0
+                  ? {
+                      create: {
+                        category:
+                          data.expenseCategory,
+
+                        description:
+                          data.expenseDescription || null,
+
+                        amount: amount.toFixed(2),
+
+                        occurredAt: expenseAt!,
+
+                        ...(receipt ?? {}),
+                      },
+                    }
+                  : undefined,
+            },
+          });
+
+        // ---------------------------------------
+        // 12.5 APPLY INVENTORY ALLOCATIONS
+        // ---------------------------------------
+
+        // Barang masuk (IN) dan barang keluar (OUT).
+        //
+        // Seluruh perubahan stok dan riwayat mutasi
+        // berada dalam transaksi database yang sama
+        // dengan pencatatan aktivitas operasional.
+
+        if (
+          data.saveMode === "SUBMITTED" &&
+          allocations.length > 0
+        ) {
+
+          await applyActivityInventoryAllocations(tx, {
+            activityId: createdActivity.id,
             pondId: data.pondId,
-
-            alertId: data.alertId || null,
-
-            type: data.type,
-
+            actorId: user.id,
             activityAt,
+            allocations,
+          });
+        }
 
-            description:
-              data.description ||
-              data.instruction ||
-              "Draft aktivitas operasional",
+        // ---------------------------------------
+        // RETURN CREATED ACTIVITY
+        // ---------------------------------------
 
-            instruction: data.instruction || null,
-
-            status,
-
-            result: data.result || null,
-
-            recordState: data.saveMode,
-
-            recordedById: user.id,
-
-            assignedToId,
-
-            performedById:
-              needsPerformance
-                ? performedById
-                : null,
-
-            performedAt,
-
-            phSnapshot:
-              readings[0]?.value ?? null,
-
-            temperatureSnapshot:
-              readings[1]?.value ?? null,
-
-            tdsSnapshot:
-              readings[2]?.value ?? null,
-
-            telemetryAt:
-              latest?.observedAt ?? null,
-
-            // Expense disimpan bersamaan dengan aktivitas.
-            expenses:
-              amount > 0
-                ? {
-                    create: {
-                      category:
-                        data.expenseCategory,
-
-                      description:
-                        data.expenseDescription || null,
-
-                      amount: amount.toFixed(2),
-
-                      occurredAt: expenseAt!,
-
-                      ...(receipt ?? {}),
-                    },
-                  }
-                : undefined,
-          },
-        });
+        return createdActivity;
       }
     );
 
-    // -----------------------------------------
-    // 12. REVALIDATE
-    // -----------------------------------------
+    // =========================================
+    // 13. REVALIDATE
+    // =========================================
 
     revalidatePath("/operations");
+
     revalidatePath("/operations/new");
+
     revalidatePath("/operations/history");
+
     revalidatePath("/expenses");
+
+    revalidatePath("/inventory");
+
     revalidatePath("/dashboard");
 
-    // -----------------------------------------
-    // 13. REDIRECT SUCCESS
-    // -----------------------------------------
+    // =========================================
+    // 14. REDIRECT SUCCESS
+    // =========================================
 
     redirect(
       `/operations/history?saved=${encodeURIComponent(activity.id)}`
@@ -712,7 +886,10 @@ export async function saveActivityAction(
 
   } catch (error) {
 
-    // Redirect Next.js harus diteruskan.
+    // -----------------------------------------
+    // PRESERVE NEXT REDIRECT
+    // -----------------------------------------
+
     if (
       error &&
       typeof error === "object" &&
@@ -723,14 +900,71 @@ export async function saveActivityAction(
       throw error;
     }
 
+    // -----------------------------------------
+    // HANDLE INVENTORY ERRORS
+    // -----------------------------------------
+
+    if (error instanceof Error) {
+
+      switch (error.message) {
+
+        case "INSUFFICIENT_INVENTORY_STOCK":
+
+          return {
+            error:
+              "Stok persediaan tidak mencukupi untuk jumlah yang digunakan.",
+            success: null,
+          };
+
+        case "INVENTORY_ITEM_NOT_FOUND":
+
+          return {
+            error:
+              "Barang persediaan tidak ditemukan atau sudah dinonaktifkan.",
+            success: null,
+          };
+
+        case "INVALID_INVENTORY_DATA":
+
+          return {
+            error:
+              "Data alokasi persediaan tidak valid.",
+            success: null,
+          };
+
+        case "DUPLICATE_INVENTORY_ITEM":
+
+          return {
+            error:
+              "Barang yang sama tidak boleh dipilih dua kali.",
+            success: null,
+          };
+
+        case "Penugasan kolam sudah tidak berlaku.":
+
+          return {
+            error: error.message,
+            success: null,
+          };
+
+        case "Kolam tidak aktif atau tidak ditemukan.":
+
+          return {
+            error: error.message,
+            success: null,
+          };
+      }
+    }
+
+    // -----------------------------------------
+    // LOG UNEXPECTED ERROR
+    // -----------------------------------------
+
     console.error("SAVE ACTIVITY:", error);
 
     return {
       error:
-        error instanceof Error &&
-        error.message === "Penugasan kolam sudah tidak berlaku."
-          ? error.message
-          : "Aktivitas gagal disimpan. Periksa penugasan kolam dan coba lagi.",
+        "Aktivitas gagal disimpan. Periksa penugasan kolam dan stok persediaan.",
       success: null,
     };
   }

@@ -9,6 +9,7 @@ import { z } from "zod";
 import { requireRole } from "@/src/lib/auth";
 import { prisma } from "@/src/lib/prisma";
 
+
 export type AccountFormState = {
   error: string | null;
 };
@@ -36,7 +37,7 @@ const common = z.object({
       "Format telepon tidak valid"
     ),
 
-  role: z.enum(["MANAGER", "OPERATOR"]),
+  role: z.literal("MANAGER"),
 
   isActive: z
     .enum(["true", "false"])
@@ -47,8 +48,7 @@ const passwordSchema = z
   .string()
   .min(12, "Kata sandi minimal 12 karakter")
   .refine(
-    (value) =>
-      Buffer.byteLength(value, "utf8") <= 72,
+    (value) => Buffer.byteLength(value, "utf8") <= 72,
     "Kata sandi maksimal 72 byte"
   );
 
@@ -58,8 +58,7 @@ const createSchema = common
     confirmPassword: z.string(),
   })
   .refine(
-    (data) =>
-      data.password === data.confirmPassword,
+    (data) => data.password === data.confirmPassword,
     {
       path: ["confirmPassword"],
       message: "Konfirmasi kata sandi tidak sama",
@@ -75,8 +74,7 @@ const editSchema = common
     confirmPassword: z.string(),
   })
   .refine(
-    (data) =>
-      data.password === data.confirmPassword,
+    (data) => data.password === data.confirmPassword,
     {
       path: ["confirmPassword"],
       message: "Konfirmasi kata sandi tidak sama",
@@ -109,9 +107,7 @@ function errorText(error: z.ZodError): string {
   );
 }
 
-function databaseError(
-  error: unknown
-): string | null {
+function databaseError(error: unknown): string | null {
   const code = (
     error as { code?: string } | null
   )?.code;
@@ -135,7 +131,6 @@ export async function createUserAction(
   _prev: AccountFormState,
   formData: FormData
 ): Promise<AccountFormState> {
-  // Hanya Admin/Owner yang boleh membuat akun
   const admin = await requireRole("ADMIN");
 
   const parsed = createSchema.safeParse(
@@ -157,9 +152,6 @@ export async function createUserAction(
     password,
   } = parsed.data;
 
-  // Periksa email pada kedua field,
-  // termasuk kemungkinan akun lama yang
-  // menggunakan username sebagai loginId.
   const existing = await prisma.user.findFirst({
     where: {
       OR: [
@@ -184,17 +176,16 @@ export async function createUserAction(
     await prisma.user.create({
       data: {
         name,
-
-        // Email menjadi identitas login utama.
-        // Field loginId tetap dipertahankan
-        // agar login service lama kompatibel.
         loginId: email,
         email,
-
         phone,
         role,
         isActive,
         passwordHash,
+
+        // Akun baru wajib mengganti password
+        // pada login pertama.
+        mustChangePassword: true,
 
         createdBy: {
           connect: {
@@ -212,10 +203,7 @@ export async function createUserAction(
       };
     }
 
-    console.error(
-      "CREATE USER ERROR:",
-      error
-    );
+    console.error("CREATE USER ERROR:", error);
 
     return {
       error:
@@ -225,7 +213,6 @@ export async function createUserAction(
 
   revalidatePath("/users");
 
-  // Alert sukses ditampilkan setelah redirect.
   redirect("/users?created=1");
 }
 
@@ -277,7 +264,6 @@ export async function updateUserAction(
     password,
   } = parsed.data;
 
-  // Periksa email milik pengguna lain.
   const duplicate = await prisma.user.findFirst({
     where: {
       id: {
@@ -312,24 +298,21 @@ export async function updateUserAction(
         where: { id },
         data: {
           name,
-
-          // Sinkronkan identitas login
-          // dengan email terbaru.
           loginId: email,
           email,
-
           phone,
           role,
           isActive,
 
           ...(passwordHash !== undefined
-            ? { passwordHash }
+            ? {
+                passwordHash,
+                mustChangePassword: true,
+              }
             : {}),
         },
       });
 
-      // Cabut session saat identitas login,
-      // role, password, atau status berubah.
       if (
         loginChanged ||
         target.role !== role ||
@@ -352,10 +335,7 @@ export async function updateUserAction(
       };
     }
 
-    console.error(
-      "UPDATE USER ERROR:",
-      error
-    );
+    console.error("UPDATE USER ERROR:", error);
 
     return {
       error:

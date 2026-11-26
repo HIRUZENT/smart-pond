@@ -212,6 +212,7 @@ export type PondWhereInput = {
   thresholds?: Prisma.WaterThresholdListRelationFilter
   schedules?: Prisma.MaintenanceScheduleListRelationFilter
   activities?: Prisma.OperationalActivityListRelationFilter
+  inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   alerts?: Prisma.AlertListRelationFilter
 }
 
@@ -230,6 +231,7 @@ export type PondOrderByWithRelationInput = {
   thresholds?: Prisma.WaterThresholdOrderByRelationAggregateInput
   schedules?: Prisma.MaintenanceScheduleOrderByRelationAggregateInput
   activities?: Prisma.OperationalActivityOrderByRelationAggregateInput
+  inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
   alerts?: Prisma.AlertOrderByRelationAggregateInput
   _relevance?: Prisma.PondOrderByRelevanceInput
 }
@@ -252,6 +254,7 @@ export type PondWhereUniqueInput = Prisma.AtLeast<{
   thresholds?: Prisma.WaterThresholdListRelationFilter
   schedules?: Prisma.MaintenanceScheduleListRelationFilter
   activities?: Prisma.OperationalActivityListRelationFilter
+  inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   alerts?: Prisma.AlertListRelationFilter
 }, "id" | "code">
 
@@ -298,6 +301,7 @@ export type PondCreateInput = {
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -316,6 +320,7 @@ export type PondUncheckedCreateInput = {
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -334,6 +339,7 @@ export type PondUpdateInput = {
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -352,6 +358,7 @@ export type PondUncheckedUpdateInput = {
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -430,6 +437,11 @@ export type PondMinOrderByAggregateInput = {
 export type PondScalarRelationFilter = {
   is?: Prisma.PondWhereInput
   isNot?: Prisma.PondWhereInput
+}
+
+export type PondNullableScalarRelationFilter = {
+  is?: Prisma.PondWhereInput | null
+  isNot?: Prisma.PondWhereInput | null
 }
 
 export type EnumPondTypeFieldUpdateOperationsInput = {
@@ -534,6 +546,22 @@ export type PondUpdateOneRequiredWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PondUpdateToOneWithWhereWithoutActivitiesInput, Prisma.PondUpdateWithoutActivitiesInput>, Prisma.PondUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type PondCreateNestedOneWithoutInventoryMovementsInput = {
+  create?: Prisma.XOR<Prisma.PondCreateWithoutInventoryMovementsInput, Prisma.PondUncheckedCreateWithoutInventoryMovementsInput>
+  connectOrCreate?: Prisma.PondCreateOrConnectWithoutInventoryMovementsInput
+  connect?: Prisma.PondWhereUniqueInput
+}
+
+export type PondUpdateOneWithoutInventoryMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.PondCreateWithoutInventoryMovementsInput, Prisma.PondUncheckedCreateWithoutInventoryMovementsInput>
+  connectOrCreate?: Prisma.PondCreateOrConnectWithoutInventoryMovementsInput
+  upsert?: Prisma.PondUpsertWithoutInventoryMovementsInput
+  disconnect?: Prisma.PondWhereInput | boolean
+  delete?: Prisma.PondWhereInput | boolean
+  connect?: Prisma.PondWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PondUpdateToOneWithWhereWithoutInventoryMovementsInput, Prisma.PondUpdateWithoutInventoryMovementsInput>, Prisma.PondUncheckedUpdateWithoutInventoryMovementsInput>
+}
+
 export type PondCreateWithoutMembersInput = {
   id?: string
   code: string
@@ -548,6 +576,7 @@ export type PondCreateWithoutMembersInput = {
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -565,6 +594,7 @@ export type PondUncheckedCreateWithoutMembersInput = {
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -598,6 +628,7 @@ export type PondUpdateWithoutMembersInput = {
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -615,6 +646,7 @@ export type PondUncheckedUpdateWithoutMembersInput = {
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -632,6 +664,7 @@ export type PondCreateWithoutDevicesInput = {
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -649,6 +682,7 @@ export type PondUncheckedCreateWithoutDevicesInput = {
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -682,6 +716,7 @@ export type PondUpdateWithoutDevicesInput = {
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -699,6 +734,7 @@ export type PondUncheckedUpdateWithoutDevicesInput = {
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -716,6 +752,7 @@ export type PondCreateWithoutReadingsInput = {
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -733,6 +770,7 @@ export type PondUncheckedCreateWithoutReadingsInput = {
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -766,6 +804,7 @@ export type PondUpdateWithoutReadingsInput = {
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -783,6 +822,7 @@ export type PondUncheckedUpdateWithoutReadingsInput = {
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -800,6 +840,7 @@ export type PondCreateWithoutThresholdsInput = {
   readings?: Prisma.WaterReadingCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -817,6 +858,7 @@ export type PondUncheckedCreateWithoutThresholdsInput = {
   readings?: Prisma.WaterReadingUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -850,6 +892,7 @@ export type PondUpdateWithoutThresholdsInput = {
   readings?: Prisma.WaterReadingUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -867,6 +910,7 @@ export type PondUncheckedUpdateWithoutThresholdsInput = {
   readings?: Prisma.WaterReadingUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -884,6 +928,7 @@ export type PondCreateWithoutSchedulesInput = {
   readings?: Prisma.WaterReadingCreateNestedManyWithoutPondInput
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -901,6 +946,7 @@ export type PondUncheckedCreateWithoutSchedulesInput = {
   readings?: Prisma.WaterReadingUncheckedCreateNestedManyWithoutPondInput
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -934,6 +980,7 @@ export type PondUpdateWithoutSchedulesInput = {
   readings?: Prisma.WaterReadingUpdateManyWithoutPondNestedInput
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -951,6 +998,7 @@ export type PondUncheckedUpdateWithoutSchedulesInput = {
   readings?: Prisma.WaterReadingUncheckedUpdateManyWithoutPondNestedInput
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -969,6 +1017,7 @@ export type PondCreateWithoutAlertsInput = {
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
 }
 
 export type PondUncheckedCreateWithoutAlertsInput = {
@@ -986,6 +1035,7 @@ export type PondUncheckedCreateWithoutAlertsInput = {
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
   activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
 }
 
 export type PondCreateOrConnectWithoutAlertsInput = {
@@ -1019,6 +1069,7 @@ export type PondUpdateWithoutAlertsInput = {
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
 }
 
 export type PondUncheckedUpdateWithoutAlertsInput = {
@@ -1036,6 +1087,7 @@ export type PondUncheckedUpdateWithoutAlertsInput = {
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
   activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
 }
 
 export type PondCreateWithoutActivitiesInput = {
@@ -1052,6 +1104,7 @@ export type PondCreateWithoutActivitiesInput = {
   readings?: Prisma.WaterReadingCreateNestedManyWithoutPondInput
   thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
 }
 
@@ -1069,6 +1122,7 @@ export type PondUncheckedCreateWithoutActivitiesInput = {
   readings?: Prisma.WaterReadingUncheckedCreateNestedManyWithoutPondInput
   thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
   schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPondInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
 }
 
@@ -1102,6 +1156,7 @@ export type PondUpdateWithoutActivitiesInput = {
   readings?: Prisma.WaterReadingUpdateManyWithoutPondNestedInput
   thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
 }
 
@@ -1119,6 +1174,95 @@ export type PondUncheckedUpdateWithoutActivitiesInput = {
   readings?: Prisma.WaterReadingUncheckedUpdateManyWithoutPondNestedInput
   thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
   schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPondNestedInput
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
+}
+
+export type PondCreateWithoutInventoryMovementsInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.PondType
+  fishSpecies?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
+  devices?: Prisma.SensorDeviceCreateNestedManyWithoutPondInput
+  readings?: Prisma.WaterReadingCreateNestedManyWithoutPondInput
+  thresholds?: Prisma.WaterThresholdCreateNestedManyWithoutPondInput
+  schedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutPondInput
+  activities?: Prisma.OperationalActivityCreateNestedManyWithoutPondInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutPondInput
+}
+
+export type PondUncheckedCreateWithoutInventoryMovementsInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.PondType
+  fishSpecies?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
+  devices?: Prisma.SensorDeviceUncheckedCreateNestedManyWithoutPondInput
+  readings?: Prisma.WaterReadingUncheckedCreateNestedManyWithoutPondInput
+  thresholds?: Prisma.WaterThresholdUncheckedCreateNestedManyWithoutPondInput
+  schedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutPondInput
+  activities?: Prisma.OperationalActivityUncheckedCreateNestedManyWithoutPondInput
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutPondInput
+}
+
+export type PondCreateOrConnectWithoutInventoryMovementsInput = {
+  where: Prisma.PondWhereUniqueInput
+  create: Prisma.XOR<Prisma.PondCreateWithoutInventoryMovementsInput, Prisma.PondUncheckedCreateWithoutInventoryMovementsInput>
+}
+
+export type PondUpsertWithoutInventoryMovementsInput = {
+  update: Prisma.XOR<Prisma.PondUpdateWithoutInventoryMovementsInput, Prisma.PondUncheckedUpdateWithoutInventoryMovementsInput>
+  create: Prisma.XOR<Prisma.PondCreateWithoutInventoryMovementsInput, Prisma.PondUncheckedCreateWithoutInventoryMovementsInput>
+  where?: Prisma.PondWhereInput
+}
+
+export type PondUpdateToOneWithWhereWithoutInventoryMovementsInput = {
+  where?: Prisma.PondWhereInput
+  data: Prisma.XOR<Prisma.PondUpdateWithoutInventoryMovementsInput, Prisma.PondUncheckedUpdateWithoutInventoryMovementsInput>
+}
+
+export type PondUpdateWithoutInventoryMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
+  fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
+  devices?: Prisma.SensorDeviceUpdateManyWithoutPondNestedInput
+  readings?: Prisma.WaterReadingUpdateManyWithoutPondNestedInput
+  thresholds?: Prisma.WaterThresholdUpdateManyWithoutPondNestedInput
+  schedules?: Prisma.MaintenanceScheduleUpdateManyWithoutPondNestedInput
+  activities?: Prisma.OperationalActivityUpdateManyWithoutPondNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutPondNestedInput
+}
+
+export type PondUncheckedUpdateWithoutInventoryMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
+  fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
+  devices?: Prisma.SensorDeviceUncheckedUpdateManyWithoutPondNestedInput
+  readings?: Prisma.WaterReadingUncheckedUpdateManyWithoutPondNestedInput
+  thresholds?: Prisma.WaterThresholdUncheckedUpdateManyWithoutPondNestedInput
+  schedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutPondNestedInput
+  activities?: Prisma.OperationalActivityUncheckedUpdateManyWithoutPondNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutPondNestedInput
 }
 
@@ -1134,6 +1278,7 @@ export type PondCountOutputType = {
   thresholds: number
   schedules: number
   activities: number
+  inventoryMovements: number
   alerts: number
 }
 
@@ -1144,6 +1289,7 @@ export type PondCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   thresholds?: boolean | PondCountOutputTypeCountThresholdsArgs
   schedules?: boolean | PondCountOutputTypeCountSchedulesArgs
   activities?: boolean | PondCountOutputTypeCountActivitiesArgs
+  inventoryMovements?: boolean | PondCountOutputTypeCountInventoryMovementsArgs
   alerts?: boolean | PondCountOutputTypeCountAlertsArgs
 }
 
@@ -1202,6 +1348,13 @@ export type PondCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types
 /**
  * PondCountOutputType without action
  */
+export type PondCountOutputTypeCountInventoryMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryMovementWhereInput
+}
+
+/**
+ * PondCountOutputType without action
+ */
 export type PondCountOutputTypeCountAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AlertWhereInput
 }
@@ -1222,6 +1375,7 @@ export type PondSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   thresholds?: boolean | Prisma.Pond$thresholdsArgs<ExtArgs>
   schedules?: boolean | Prisma.Pond$schedulesArgs<ExtArgs>
   activities?: boolean | Prisma.Pond$activitiesArgs<ExtArgs>
+  inventoryMovements?: boolean | Prisma.Pond$inventoryMovementsArgs<ExtArgs>
   alerts?: boolean | Prisma.Pond$alertsArgs<ExtArgs>
   _count?: boolean | Prisma.PondCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pond"]>
@@ -1247,6 +1401,7 @@ export type PondInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   thresholds?: boolean | Prisma.Pond$thresholdsArgs<ExtArgs>
   schedules?: boolean | Prisma.Pond$schedulesArgs<ExtArgs>
   activities?: boolean | Prisma.Pond$activitiesArgs<ExtArgs>
+  inventoryMovements?: boolean | Prisma.Pond$inventoryMovementsArgs<ExtArgs>
   alerts?: boolean | Prisma.Pond$alertsArgs<ExtArgs>
   _count?: boolean | Prisma.PondCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1260,6 +1415,7 @@ export type $PondPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     thresholds: Prisma.$WaterThresholdPayload<ExtArgs>[]
     schedules: Prisma.$MaintenanceSchedulePayload<ExtArgs>[]
     activities: Prisma.$OperationalActivityPayload<ExtArgs>[]
+    inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
     alerts: Prisma.$AlertPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1617,6 +1773,7 @@ export interface Prisma__PondClient<T, Null = never, ExtArgs extends runtime.Typ
   thresholds<T extends Prisma.Pond$thresholdsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pond$thresholdsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WaterThresholdPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   schedules<T extends Prisma.Pond$schedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pond$schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaintenanceSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Pond$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pond$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperationalActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventoryMovements<T extends Prisma.Pond$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pond$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   alerts<T extends Prisma.Pond$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pond$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2144,6 +2301,30 @@ export type Pond$activitiesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.OperationalActivityScalarFieldEnum | Prisma.OperationalActivityScalarFieldEnum[]
+}
+
+/**
+ * Pond.inventoryMovements
+ */
+export type Pond$inventoryMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryMovement
+   */
+  select?: Prisma.InventoryMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryMovement
+   */
+  omit?: Prisma.InventoryMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryMovementInclude<ExtArgs> | null
+  where?: Prisma.InventoryMovementWhereInput
+  orderBy?: Prisma.InventoryMovementOrderByWithRelationInput | Prisma.InventoryMovementOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryMovementScalarFieldEnum | Prisma.InventoryMovementScalarFieldEnum[]
 }
 
 /**
