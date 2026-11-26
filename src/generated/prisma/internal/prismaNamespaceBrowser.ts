@@ -66,7 +66,8 @@ export const ModelName = {
   OperationalActivity: 'OperationalActivity',
   Expense: 'Expense',
   InventoryItem: 'InventoryItem',
-  InventoryMovement: 'InventoryMovement'
+  InventoryMovement: 'InventoryMovement',
+  OperationalEquipment: 'OperationalEquipment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -154,6 +155,10 @@ export const SensorDeviceScalarFieldEnum = {
   externalId: 'externalId',
   pondId: 'pondId',
   firebasePath: 'firebasePath',
+  deviceType: 'deviceType',
+  mqttTopic: 'mqttTopic',
+  mqttEndpoint: 'mqttEndpoint',
+  tokenCiphertext: 'tokenCiphertext',
   isActive: 'isActive',
   lastSeenAt: 'lastSeenAt',
   createdAt: 'createdAt',
@@ -265,6 +270,7 @@ export const OperationalActivityScalarFieldEnum = {
   recordState: 'recordState',
   recordedById: 'recordedById',
   assignedToId: 'assignedToId',
+  assignedEquipmentId: 'assignedEquipmentId',
   performedById: 'performedById',
   performedAt: 'performedAt',
   phSnapshot: 'phSnapshot',
@@ -320,12 +326,30 @@ export const InventoryMovementScalarFieldEnum = {
   quantity: 'quantity',
   unitSnapshot: 'unitSnapshot',
   note: 'note',
+  receiptName: 'receiptName',
+  receiptMime: 'receiptMime',
+  receiptData: 'receiptData',
   externalExecutionId: 'externalExecutionId',
   occurredAt: 'occurredAt',
   createdAt: 'createdAt'
 } as const
 
 export type InventoryMovementScalarFieldEnum = (typeof InventoryMovementScalarFieldEnum)[keyof typeof InventoryMovementScalarFieldEnum]
+
+
+export const OperationalEquipmentScalarFieldEnum = {
+  id: 'id',
+  pondId: 'pondId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OperationalEquipmentScalarFieldEnum = (typeof OperationalEquipmentScalarFieldEnum)[keyof typeof OperationalEquipmentScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -404,7 +428,11 @@ export const SensorDeviceOrderByRelevanceFieldEnum = {
   id: 'id',
   externalId: 'externalId',
   pondId: 'pondId',
-  firebasePath: 'firebasePath'
+  firebasePath: 'firebasePath',
+  deviceType: 'deviceType',
+  mqttTopic: 'mqttTopic',
+  mqttEndpoint: 'mqttEndpoint',
+  tokenCiphertext: 'tokenCiphertext'
 } as const
 
 export type SensorDeviceOrderByRelevanceFieldEnum = (typeof SensorDeviceOrderByRelevanceFieldEnum)[keyof typeof SensorDeviceOrderByRelevanceFieldEnum]
@@ -496,6 +524,7 @@ export const OperationalActivityOrderByRelevanceFieldEnum = {
   result: 'result',
   recordedById: 'recordedById',
   assignedToId: 'assignedToId',
+  assignedEquipmentId: 'assignedEquipmentId',
   performedById: 'performedById'
 } as const
 
@@ -531,8 +560,22 @@ export const InventoryMovementOrderByRelevanceFieldEnum = {
   pondId: 'pondId',
   unitSnapshot: 'unitSnapshot',
   note: 'note',
+  receiptName: 'receiptName',
+  receiptMime: 'receiptMime',
   externalExecutionId: 'externalExecutionId'
 } as const
 
 export type InventoryMovementOrderByRelevanceFieldEnum = (typeof InventoryMovementOrderByRelevanceFieldEnum)[keyof typeof InventoryMovementOrderByRelevanceFieldEnum]
+
+
+export const OperationalEquipmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  pondId: 'pondId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  notes: 'notes'
+} as const
+
+export type OperationalEquipmentOrderByRelevanceFieldEnum = (typeof OperationalEquipmentOrderByRelevanceFieldEnum)[keyof typeof OperationalEquipmentOrderByRelevanceFieldEnum]
 

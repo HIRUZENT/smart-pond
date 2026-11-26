@@ -31,7 +31,7 @@ export type TelemetryByPond = Record<
     >
   >
 >;
-
+export const instant = false;
 // =============================================
 // PAGE
 // =============================================
@@ -54,19 +54,11 @@ export default async function NewOperationPage({
   // 1. GET PONDS
   // ===========================================
 
+  // FR-3: form operasional menampilkan semua kolam aktif.
+  // Petugas tetap difilter berdasarkan keanggotaan pada kolam terpilih.
   const ponds = await prisma.pond.findMany({
     where: {
       isActive: true,
-
-      ...(user.role === "ADMIN"
-        ? {}
-        : {
-            members: {
-              some: {
-                userId: user.id,
-              },
-            },
-          }),
     },
 
     select: {
@@ -88,47 +80,83 @@ export default async function NewOperationPage({
   // 2. GET STAFF
   // ===========================================
 
+  // ===========================================
+  // 2. GET STAFF / PENGELOLA
+  // ===========================================
+
+  // Petugas lapangan adalah pengguna dengan role MANAGER.
+  // Pengelola harus memiliki akun aktif dan keanggotaan
+  // aktif pada kolam yang tersedia.
+
+
+  // ===========================================
+  // 2. GET STAFF / PENGELOLA
+  // ===========================================
+
+  // Petugas lapangan adalah pengguna dengan role MANAGER.
+  // Pengelola harus memiliki akun aktif dan terdaftar
+  // sebagai anggota pada kolam yang tersedia.
+
   const staff = pondIds.length
     ? await prisma.user.findMany({
-        where: {
-          isActive: true,
-
-          role: {
-            in: ["MANAGER"],
-          },
-
-          pondMemberships: {
-            some: {
-              pondId: {
-                in: pondIds,
-              },
+      where: {
+        isActive: true,
+        role: "MANAGER",
+        pondMemberships: {
+          some: {
+            pondId: {
+              in: pondIds,
             },
           },
         },
-
-        select: {
-          id: true,
-          name: true,
-          role: true,
-
-          pondMemberships: {
-            where: {
-              pondId: {
-                in: pondIds,
-              },
-            },
-
-            select: {
-              pondId: true,
-            },
+      },
+      select: {
+        id: true,
+        name: true,
+        role: true,
+        pondMemberships: {
+          select: {
+            pondId: true,
           },
         },
-
-        orderBy: {
-          name: "asc",
-        },
-      })
+      },
+      orderBy: {
+        name: "asc",
+      },
+    })
     : [];
+
+
+  // ===========================================
+  // 3. GET OPERATIONAL EQUIPMENT
+  // ===========================================
+
+  // Semua alat operasional (IoT maupun non-IoT) disimpan
+  // pada OperationalEquipment dan terikat ke kolam.
+  const equipment = pondIds.length
+    ? await prisma.operationalEquipment.findMany({
+      where: {
+        isActive: true,
+        pondId: { in: pondIds },
+      },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        category: true,
+        pondId: true,
+      },
+      orderBy: [{ name: "asc" }, { code: "asc" }],
+    })
+    : [];
+
+  const equipmentOptions = equipment.map((item) => ({
+    id: item.id,
+    code: item.code,
+    name: item.name,
+    category: item.category,
+    pondId: item.pondId,
+  }));
 
   // ===========================================
   // 3. GET INVENTORY
@@ -175,59 +203,59 @@ export default async function NewOperationPage({
 
   const [readings, thresholds] = pondIds.length
     ? await Promise.all([
-        prisma.waterReading.findMany({
-          where: {
-            pondId: {
-              in: pondIds,
-            },
-
-            parameter: {
-              in: [
-                "PH",
-                "TEMPERATURE",
-                "TDS",
-              ],
-            },
+      prisma.waterReading.findMany({
+        where: {
+          pondId: {
+            in: pondIds,
           },
 
-          orderBy: {
-            observedAt: "desc",
+          parameter: {
+            in: [
+              "PH",
+              "TEMPERATURE",
+              "TDS",
+            ],
+          },
+        },
+
+        orderBy: {
+          observedAt: "desc",
+        },
+
+        select: {
+          pondId: true,
+          parameter: true,
+          value: true,
+          unit: true,
+          observedAt: true,
+        },
+      }),
+
+      prisma.waterThreshold.findMany({
+        where: {
+          pondId: {
+            in: pondIds,
           },
 
-          select: {
-            pondId: true,
-            parameter: true,
-            value: true,
-            unit: true,
-            observedAt: true,
-          },
-        }),
-
-        prisma.waterThreshold.findMany({
-          where: {
-            pondId: {
-              in: pondIds,
-            },
-
-            parameter: {
-              in: [
-                "PH",
-                "TEMPERATURE",
-                "TDS",
-              ],
-            },
-
-            isEnabled: true,
+          parameter: {
+            in: [
+              "PH",
+              "TEMPERATURE",
+              "TDS",
+            ],
           },
 
-          select: {
-            pondId: true,
-            parameter: true,
-            minValue: true,
-            maxValue: true,
-          },
-        }),
-      ])
+          isEnabled: true,
+        },
+
+        select: {
+          pondId: true,
+          parameter: true,
+          minValue: true,
+          maxValue: true,
+        },
+      }),
+    ])
     : [[], []];
 
   // ===========================================
@@ -302,21 +330,21 @@ export default async function NewOperationPage({
   const alert =
     params.alertId && pondIds.length
       ? await prisma.alert.findFirst({
-          where: {
-            id: params.alertId,
+        where: {
+          id: params.alertId,
 
-            pondId: {
-              in: pondIds,
-            },
+          pondId: {
+            in: pondIds,
           },
+        },
 
-          select: {
-            id: true,
-            pondId: true,
-            message: true,
-            occurredAt: true,
-          },
-        })
+        select: {
+          id: true,
+          pondId: true,
+          message: true,
+          occurredAt: true,
+        },
+      })
       : null;
 
   // ===========================================
@@ -351,6 +379,7 @@ export default async function NewOperationPage({
     <ActivityEntryForm
       ponds={pondOptions}
       staff={staffOptions}
+      equipment={equipmentOptions}
       telemetryByPond={telemetryByPond}
       inventoryItems={inventoryOptions}
       initialPondId={
@@ -363,11 +392,10 @@ export default async function NewOperationPage({
       alert={
         alert
           ? {
-              id: alert.id,
-              message: alert.message,
-              occurredAt:
-                alert.occurredAt.toISOString(),
-            }
+            id: alert.id,
+            message: alert.message,
+            occurredAt: alert.occurredAt.toISOString(),
+          }
           : null
       }
     />

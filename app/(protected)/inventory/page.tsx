@@ -10,7 +10,6 @@ export default async function InventoryPage() {
   const allowedRoles = [
     "ADMIN",
     "MANAGER",
-    "OPERATOR",
   ];
 
   if (!allowedRoles.includes(user.role)) {

@@ -29,6 +29,10 @@ export type SensorDeviceMinAggregateOutputType = {
   externalId: string | null
   pondId: string | null
   firebasePath: string | null
+  deviceType: string | null
+  mqttTopic: string | null
+  mqttEndpoint: string | null
+  tokenCiphertext: string | null
   isActive: boolean | null
   lastSeenAt: Date | null
   createdAt: Date | null
@@ -40,6 +44,10 @@ export type SensorDeviceMaxAggregateOutputType = {
   externalId: string | null
   pondId: string | null
   firebasePath: string | null
+  deviceType: string | null
+  mqttTopic: string | null
+  mqttEndpoint: string | null
+  tokenCiphertext: string | null
   isActive: boolean | null
   lastSeenAt: Date | null
   createdAt: Date | null
@@ -51,6 +59,10 @@ export type SensorDeviceCountAggregateOutputType = {
   externalId: number
   pondId: number
   firebasePath: number
+  deviceType: number
+  mqttTopic: number
+  mqttEndpoint: number
+  tokenCiphertext: number
   isActive: number
   lastSeenAt: number
   createdAt: number
@@ -64,6 +76,10 @@ export type SensorDeviceMinAggregateInputType = {
   externalId?: true
   pondId?: true
   firebasePath?: true
+  deviceType?: true
+  mqttTopic?: true
+  mqttEndpoint?: true
+  tokenCiphertext?: true
   isActive?: true
   lastSeenAt?: true
   createdAt?: true
@@ -75,6 +91,10 @@ export type SensorDeviceMaxAggregateInputType = {
   externalId?: true
   pondId?: true
   firebasePath?: true
+  deviceType?: true
+  mqttTopic?: true
+  mqttEndpoint?: true
+  tokenCiphertext?: true
   isActive?: true
   lastSeenAt?: true
   createdAt?: true
@@ -86,6 +106,10 @@ export type SensorDeviceCountAggregateInputType = {
   externalId?: true
   pondId?: true
   firebasePath?: true
+  deviceType?: true
+  mqttTopic?: true
+  mqttEndpoint?: true
+  tokenCiphertext?: true
   isActive?: true
   lastSeenAt?: true
   createdAt?: true
@@ -170,6 +194,10 @@ export type SensorDeviceGroupByOutputType = {
   externalId: string
   pondId: string
   firebasePath: string
+  deviceType: string
+  mqttTopic: string | null
+  mqttEndpoint: string | null
+  tokenCiphertext: string | null
   isActive: boolean
   lastSeenAt: Date | null
   createdAt: Date
@@ -202,6 +230,10 @@ export type SensorDeviceWhereInput = {
   externalId?: Prisma.StringFilter<"SensorDevice"> | string
   pondId?: Prisma.StringFilter<"SensorDevice"> | string
   firebasePath?: Prisma.StringFilter<"SensorDevice"> | string
+  deviceType?: Prisma.StringFilter<"SensorDevice"> | string
+  mqttTopic?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
+  mqttEndpoint?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
+  tokenCiphertext?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
   isActive?: Prisma.BoolFilter<"SensorDevice"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableFilter<"SensorDevice"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SensorDevice"> | Date | string
@@ -215,6 +247,10 @@ export type SensorDeviceOrderByWithRelationInput = {
   externalId?: Prisma.SortOrder
   pondId?: Prisma.SortOrder
   firebasePath?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  mqttTopic?: Prisma.SortOrderInput | Prisma.SortOrder
+  mqttEndpoint?: Prisma.SortOrderInput | Prisma.SortOrder
+  tokenCiphertext?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -232,6 +268,10 @@ export type SensorDeviceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SensorDeviceWhereInput[]
   NOT?: Prisma.SensorDeviceWhereInput | Prisma.SensorDeviceWhereInput[]
   pondId?: Prisma.StringFilter<"SensorDevice"> | string
+  deviceType?: Prisma.StringFilter<"SensorDevice"> | string
+  mqttTopic?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
+  mqttEndpoint?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
+  tokenCiphertext?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
   isActive?: Prisma.BoolFilter<"SensorDevice"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableFilter<"SensorDevice"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SensorDevice"> | Date | string
@@ -245,6 +285,10 @@ export type SensorDeviceOrderByWithAggregationInput = {
   externalId?: Prisma.SortOrder
   pondId?: Prisma.SortOrder
   firebasePath?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  mqttTopic?: Prisma.SortOrderInput | Prisma.SortOrder
+  mqttEndpoint?: Prisma.SortOrderInput | Prisma.SortOrder
+  tokenCiphertext?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -262,6 +306,10 @@ export type SensorDeviceScalarWhereWithAggregatesInput = {
   externalId?: Prisma.StringWithAggregatesFilter<"SensorDevice"> | string
   pondId?: Prisma.StringWithAggregatesFilter<"SensorDevice"> | string
   firebasePath?: Prisma.StringWithAggregatesFilter<"SensorDevice"> | string
+  deviceType?: Prisma.StringWithAggregatesFilter<"SensorDevice"> | string
+  mqttTopic?: Prisma.StringNullableWithAggregatesFilter<"SensorDevice"> | string | null
+  mqttEndpoint?: Prisma.StringNullableWithAggregatesFilter<"SensorDevice"> | string | null
+  tokenCiphertext?: Prisma.StringNullableWithAggregatesFilter<"SensorDevice"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"SensorDevice"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SensorDevice"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SensorDevice"> | Date | string
@@ -272,6 +320,10 @@ export type SensorDeviceCreateInput = {
   id?: string
   externalId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -285,6 +337,10 @@ export type SensorDeviceUncheckedCreateInput = {
   externalId: string
   pondId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -296,6 +352,10 @@ export type SensorDeviceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -309,6 +369,10 @@ export type SensorDeviceUncheckedUpdateInput = {
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   pondId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -321,6 +385,10 @@ export type SensorDeviceCreateManyInput = {
   externalId: string
   pondId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -331,6 +399,10 @@ export type SensorDeviceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -342,6 +414,10 @@ export type SensorDeviceUncheckedUpdateManyInput = {
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   pondId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -369,6 +445,10 @@ export type SensorDeviceCountOrderByAggregateInput = {
   externalId?: Prisma.SortOrder
   pondId?: Prisma.SortOrder
   firebasePath?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  mqttTopic?: Prisma.SortOrder
+  mqttEndpoint?: Prisma.SortOrder
+  tokenCiphertext?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -380,6 +460,10 @@ export type SensorDeviceMaxOrderByAggregateInput = {
   externalId?: Prisma.SortOrder
   pondId?: Prisma.SortOrder
   firebasePath?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  mqttTopic?: Prisma.SortOrder
+  mqttEndpoint?: Prisma.SortOrder
+  tokenCiphertext?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -391,6 +475,10 @@ export type SensorDeviceMinOrderByAggregateInput = {
   externalId?: Prisma.SortOrder
   pondId?: Prisma.SortOrder
   firebasePath?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
+  mqttTopic?: Prisma.SortOrder
+  mqttEndpoint?: Prisma.SortOrder
+  tokenCiphertext?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -464,6 +552,10 @@ export type SensorDeviceCreateWithoutPondInput = {
   id?: string
   externalId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -475,6 +567,10 @@ export type SensorDeviceUncheckedCreateWithoutPondInput = {
   id?: string
   externalId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -516,6 +612,10 @@ export type SensorDeviceScalarWhereInput = {
   externalId?: Prisma.StringFilter<"SensorDevice"> | string
   pondId?: Prisma.StringFilter<"SensorDevice"> | string
   firebasePath?: Prisma.StringFilter<"SensorDevice"> | string
+  deviceType?: Prisma.StringFilter<"SensorDevice"> | string
+  mqttTopic?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
+  mqttEndpoint?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
+  tokenCiphertext?: Prisma.StringNullableFilter<"SensorDevice"> | string | null
   isActive?: Prisma.BoolFilter<"SensorDevice"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableFilter<"SensorDevice"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SensorDevice"> | Date | string
@@ -526,6 +626,10 @@ export type SensorDeviceCreateWithoutReadingsInput = {
   id?: string
   externalId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -538,6 +642,10 @@ export type SensorDeviceUncheckedCreateWithoutReadingsInput = {
   externalId: string
   pondId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -564,6 +672,10 @@ export type SensorDeviceUpdateWithoutReadingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -576,6 +688,10 @@ export type SensorDeviceUncheckedUpdateWithoutReadingsInput = {
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   pondId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -586,6 +702,10 @@ export type SensorDeviceCreateManyPondInput = {
   id?: string
   externalId: string
   firebasePath: string
+  deviceType?: string
+  mqttTopic?: string | null
+  mqttEndpoint?: string | null
+  tokenCiphertext?: string | null
   isActive?: boolean
   lastSeenAt?: Date | string | null
   createdAt?: Date | string
@@ -596,6 +716,10 @@ export type SensorDeviceUpdateWithoutPondInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -607,6 +731,10 @@ export type SensorDeviceUncheckedUpdateWithoutPondInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -618,6 +746,10 @@ export type SensorDeviceUncheckedUpdateManyWithoutPondInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   externalId?: Prisma.StringFieldUpdateOperationsInput | string
   firebasePath?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  mqttTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mqttEndpoint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -660,6 +792,10 @@ export type SensorDeviceSelect<ExtArgs extends runtime.Types.Extensions.Internal
   externalId?: boolean
   pondId?: boolean
   firebasePath?: boolean
+  deviceType?: boolean
+  mqttTopic?: boolean
+  mqttEndpoint?: boolean
+  tokenCiphertext?: boolean
   isActive?: boolean
   lastSeenAt?: boolean
   createdAt?: boolean
@@ -676,13 +812,17 @@ export type SensorDeviceSelectScalar = {
   externalId?: boolean
   pondId?: boolean
   firebasePath?: boolean
+  deviceType?: boolean
+  mqttTopic?: boolean
+  mqttEndpoint?: boolean
+  tokenCiphertext?: boolean
   isActive?: boolean
   lastSeenAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SensorDeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "pondId" | "firebasePath" | "isActive" | "lastSeenAt" | "createdAt" | "updatedAt", ExtArgs["result"]["sensorDevice"]>
+export type SensorDeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "pondId" | "firebasePath" | "deviceType" | "mqttTopic" | "mqttEndpoint" | "tokenCiphertext" | "isActive" | "lastSeenAt" | "createdAt" | "updatedAt", ExtArgs["result"]["sensorDevice"]>
 export type SensorDeviceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pond?: boolean | Prisma.PondDefaultArgs<ExtArgs>
   readings?: boolean | Prisma.SensorDevice$readingsArgs<ExtArgs>
@@ -700,6 +840,10 @@ export type $SensorDevicePayload<ExtArgs extends runtime.Types.Extensions.Intern
     externalId: string
     pondId: string
     firebasePath: string
+    deviceType: string
+    mqttTopic: string | null
+    mqttEndpoint: string | null
+    tokenCiphertext: string | null
     isActive: boolean
     lastSeenAt: Date | null
     createdAt: Date
@@ -1079,6 +1223,10 @@ export interface SensorDeviceFieldRefs {
   readonly externalId: Prisma.FieldRef<"SensorDevice", 'String'>
   readonly pondId: Prisma.FieldRef<"SensorDevice", 'String'>
   readonly firebasePath: Prisma.FieldRef<"SensorDevice", 'String'>
+  readonly deviceType: Prisma.FieldRef<"SensorDevice", 'String'>
+  readonly mqttTopic: Prisma.FieldRef<"SensorDevice", 'String'>
+  readonly mqttEndpoint: Prisma.FieldRef<"SensorDevice", 'String'>
+  readonly tokenCiphertext: Prisma.FieldRef<"SensorDevice", 'String'>
   readonly isActive: Prisma.FieldRef<"SensorDevice", 'Boolean'>
   readonly lastSeenAt: Prisma.FieldRef<"SensorDevice", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"SensorDevice", 'DateTime'>

@@ -8,7 +8,7 @@ import {
   OperationsOverview,
   type OperationRow,
 } from "@/components/operations/operations-overview";
-
+export const instant = false;
 export default async function OperationsPage() {
   // 1. AUTHENTICATION
   const user = await getCurrentUser();
@@ -17,31 +17,15 @@ export default async function OperationsPage() {
     redirect("/login");
   }
 
-  // 2. POND ACCESS SCOPE
-  // Admin dapat melihat semua kolam.
-  // Pengelola hanya dapat melihat
-  // kolam yang ditugaskan melalui PondMember.
-
-  const pondScope =
-    user.role === "ADMIN"
-      ? {}
-      : {
-        members: {
-          some: {
-            userId: user.id,
-          },
-        },
-      };
+  // FR-3/FR-4: daftar operasional menampilkan aktivitas lintas kolam.
+  // Kolam aktif dipakai sebagai opsi filter pada daftar.
 
   // 3. AMBIL PILIHAN KOLAM
   // Hanya kolam aktif yang boleh digunakan
   // untuk pencatatan aktivitas baru.
 
   const ponds = await prisma.pond.findMany({
-    where: {
-      isActive: true,
-      ...pondScope,
-    },
+    where: { isActive: true },
 
     select: {
       id: true,
@@ -59,15 +43,12 @@ export default async function OperationsPage() {
   });
 
   // 4. AMBIL AKTIVITAS
-  // Histori aktivitas tetap dapat dilihat
-  // meskipun kolam sudah dinonaktifkan,
-  // selama kolam masih berada dalam scope akses.
+  // Riwayat aktivitas operasional tetap ditampilkan,
+  // termasuk catatan dari kolam yang kemudian dinonaktifkan.
 
   const activities =
     await prisma.operationalActivity.findMany({
-      where: {
-        pond: pondScope,
-      },
+      where: {},
 
       include: {
         pond: {
@@ -142,6 +123,17 @@ export default async function OperationsPage() {
           orderBy: {
             occurredAt: "desc",
           },
+        },
+        inventoryMovements: {
+          select: {
+            id: true,
+            type: true,
+            quantity: true,
+            unitSnapshot: true,
+            receiptName: true,
+            item: { select: { name: true } },
+          },
+          orderBy: { occurredAt: "asc" },
         },
       },
 
@@ -288,6 +280,14 @@ export default async function OperationsPage() {
 
         expenses,
         expenseTotal,
+        inventoryMovements: activity.inventoryMovements.map((movement) => ({
+          id: movement.id,
+          type: movement.type,
+          quantity: Number(movement.quantity.toString()),
+          unitSnapshot: movement.unitSnapshot,
+          receiptName: movement.receiptName,
+          itemName: movement.item.name,
+        })),
 
         createdAt: activity.createdAt.toISOString(),
         updatedAt: activity.updatedAt.toISOString(),

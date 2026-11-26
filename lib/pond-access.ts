@@ -1,85 +1,36 @@
-import "server-only";
-
 import { prisma } from "@/src/lib/prisma";
-import type { UserRole } from "@/src/generated/prisma/client";
 
-export type PondUser = {
+type PondAccessUser = {
   id: string;
-  role: UserRole;
+  role: "ADMIN" | "MANAGER";
 };
 
 /**
- * Mengambil seluruh ID kolam yang dapat diakses.
+ * Mengambil ID kolam untuk riwayat operasional. Modul FR-3/FR-4
+ * menampilkan seluruh aktivitas tambak kepada Admin dan Manager.
+ * Pembatasan penugasan tetap dipakai oleh modul lain melalui canAccessPond.
  */
-export async function getAccessiblePondIds(
-  user: PondUser
-): Promise<string[]> {
-  if (user.role === "ADMIN") {
-    const ponds = await prisma.pond.findMany({
-      where: {
-        isActive: true,
-      },
-      select: {
-        id: true,
-      },
-    });
-
-    return ponds.map((pond) => pond.id);
-  }
-
-  const memberships = await prisma.pondMember.findMany({
-    where: {
-      userId: user.id,
-      pond: {
-        isActive: true,
-      },
-    },
-    select: {
-      pondId: true,
-    },
+export async function getAccessiblePondIds(user: PondAccessUser): Promise<string[]> {
+  const ponds = await prisma.pond.findMany({
+    select: { id: true },
   });
-
-  return memberships.map((item) => item.pondId);
+  return ponds.map((pond) => pond.id);
 }
 
 /**
- * Memeriksa apakah pengguna memiliki akses
- * terhadap kolam tertentu.
+ * Pemeriksaan akses standar untuk modul jadwal, histori, dan lampiran.
+ * Modul Catat Aktivitas Operasional memiliki aturan tersendiri: semua
+ * kolam aktif dapat dipilih sesuai permintaan alur FR-3.
  */
-export async function canAccessPond(
-  user: PondUser,
-  pondId: string
-): Promise<boolean> {
-  const pond = await prisma.pond.findUnique({
-    where: {
-      id: pondId,
-    },
-    select: {
-      isActive: true,
-    },
-  });
-
-  if (!pond?.isActive) {
-    return false;
-  }
-
-  // Admin memiliki akses ke seluruh kolam aktif.
+export async function canAccessPond(user: PondAccessUser, pondId: string): Promise<boolean> {
   if (user.role === "ADMIN") {
-    return true;
+    const pond = await prisma.pond.findUnique({ where: { id: pondId }, select: { id: true } });
+    return Boolean(pond);
   }
 
-  // Pengelola harus memiliki assignment.
   const membership = await prisma.pondMember.findUnique({
-    where: {
-      pondId_userId: {
-        pondId,
-        userId: user.id,
-      },
-    },
-    select: {
-      pondId: true,
-    },
+    where: { pondId_userId: { pondId, userId: user.id } },
+    select: { pondId: true },
   });
-
   return Boolean(membership);
 }

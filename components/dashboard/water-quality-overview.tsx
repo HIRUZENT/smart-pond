@@ -200,9 +200,6 @@ export function WaterQualityOverview({
 }: Props) {
   const [filter, setFilter] = useState<FilterType>("ALL");
   const [search, setSearch] = useState("");
-  const [selectedPond, setSelectedPond] = useState<string | null>(
-    ponds[0]?.id ?? null
-  );
 
   const statistics = useMemo(() => {
     return {
@@ -359,21 +356,14 @@ export function WaterQualityOverview({
       {filteredPonds.length > 0 ? (
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filteredPonds.map((pond) => {
-            const isSelected = selectedPond === pond.id;
             const isWarning = pond.summaryStatus === "WARNING";
 
             return (
-              <button
+              <Link
                 key={pond.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedPond(pond.id)}
-                className={`min-w-0 rounded-xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-                  isSelected
-                    ? "border-blue-300 ring-1 ring-blue-200"
-                    : isWarning
-                      ? "border-red-200"
-                      : "border-[#e0e0e0]"
+                href={`/dashboard/ponds/${pond.id}`}
+                className={`block min-w-0 rounded-xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+                  isWarning ? "border-red-200" : "border-[#e0e0e0]"
                 }`}
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
@@ -410,7 +400,8 @@ export function WaterQualityOverview({
                     Komoditas: {pond.fishSpecies}
                   </p>
                 )}
-              </button>
+                <p className="mt-3 text-right text-[11px] font-semibold text-blue-600">Lihat detail monitoring →</p>
+              </Link>
             );
           })}
         </section>

@@ -171,10 +171,6 @@ function getRoleLabel(role: string) {
     return "Pengelola Tambak";
   }
 
-  if (role === "OPERATOR") {
-    return "Petugas Operasional";
-  }
-
   return role;
 }
 

@@ -4,10 +4,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { Prisma } from "@/src/generated/prisma/client";
 
 import { prisma } from "@/src/lib/prisma";
 import { getCurrentUser } from "@/src/lib/auth";
-import { canAccessPond } from "@/lib/pond-access";
 
 import {
   parseActivityInventoryAllocations,
@@ -54,6 +54,7 @@ const schema = z.object({
   instruction: z.string().trim().max(10000),
 
   assignedToId: z.string(),
+  assignedEquipmentId: z.string(),
 
   status: z.preprocess(
     (value) => value === "" ? undefined : value,
@@ -74,7 +75,7 @@ const schema = z.object({
 
   expenseCategory: z.string().trim().max(100),
 
-  expenseDescription: z.string().trim().max(500),
+  expenseDescription: z.string().trim().max(5000),
 
   expenseAmount: z.string(),
 
@@ -130,6 +131,8 @@ function parseForm(formData: FormData) {
     instruction: readText(formData, "instruction"),
 
     assignedToId: readText(formData, "assignedToId"),
+
+    assignedEquipmentId: readText(formData, "assignedEquipmentId"),
 
     status: readText(formData, "status"),
 
@@ -187,8 +190,8 @@ function combineDateTime(
 // RECEIPT VALIDATION
 // =============================================
 
-async function readReceipt(formData: FormData) {
-  const value = formData.get("receipt");
+async function readReceipt(formData: FormData, fieldName = "receipt") {
+  const value = formData.get(fieldName);
 
   if (!value || typeof value === "string") {
     return null;
@@ -196,8 +199,8 @@ async function readReceipt(formData: FormData) {
 
   if (value.size === 0) return null;
 
-  if (value.size > 650_000) {
-    throw new Error("Lampiran maksimal 650 KB.");
+  if (value.size > 5 * 1024 * 1024) {
+    throw new Error("Lampiran maksimal 5 MB.");
   }
 
   const bytes = new Uint8Array(
@@ -317,6 +320,18 @@ export async function saveActivityAction(
       formData.get("inventoryAllocations")
     );
 
+    // Bukti per baris barang disimpan pada InventoryMovement.
+    // Lampiran diproses saat SUBMITTED; draft hanya menyimpan data alokasi.
+    if (readText(formData, "recordState") !== "DRAFT" && readText(formData, "saveMode") !== "DRAFT") {
+      allocations = await Promise.all(allocations.map(async (allocation, index) => {
+        const receipt = await readReceipt(
+          formData,
+          `allocationReceipt_${allocation.receiptKey ?? allocation.sourceIndex ?? index}`
+        );
+        return { ...allocation, ...(receipt ?? {}) };
+      }));
+    }
+
   } catch (error) {
 
     const message =
@@ -337,32 +352,23 @@ export async function saveActivityAction(
     };
   }
 
-  // Draft tidak boleh mengubah stok.
-  // Mutasi persediaan hanya diproses ketika submit.
-
-  if (
-    data.saveMode === "DRAFT" &&
-    allocations.length > 0
-  ) {
-    return {
-      error:
-        "Simpan aktivitas sebagai catatan untuk memproses mutasi persediaan.",
-      success: null,
-    };
-  }
+  // Draft menyimpan rancangan alokasi sebagai JSON tanpa mengubah stok.
+  // Mutasi stok baru diproses ketika catatan dikirim (SUBMITTED).
 
   // ===========================================
   // 4. POND ACCESS VALIDATION
   // ===========================================
 
-  const allowed = await canAccessPond(
-    user,
-    data.pondId
-  );
+  // Kolam yang dapat dicatat pada modul operasional adalah semua kolam aktif.
+  // Otorisasi tetap memastikan user login dan pond aktif di database.
+  const activePond = await prisma.pond.findFirst({
+    where: { id: data.pondId, isActive: true },
+    select: { id: true },
+  });
 
-  if (!allowed) {
+  if (!activePond) {
     return {
-      error: "Kamu tidak memiliki akses ke kolam tersebut.",
+      error: "Kolam tidak aktif atau tidak ditemukan.",
       success: null,
     };
   }
@@ -431,57 +437,66 @@ export async function saveActivityAction(
   // ===========================================
 
   let assignedToId: string | null = null;
+  let assignedEquipmentId: string | null = null;
 
-  if (isFollowUp) {
-
-    if (user.role === "MANAGER") {
-
-      // Manager selalu menjadi penanggung jawab dirinya sendiri.
-      assignedToId = user.id;
-
-    } else if (data.assignedToId) {
-
-      // Admin hanya boleh menunjuk Manager aktif
-      // yang terdaftar pada kolam terkait.
-
-      const manager = await prisma.pondMember.findFirst({
-        where: {
-          pondId: data.pondId,
-
-          userId: data.assignedToId,
-
-          user: {
-            role: "MANAGER",
-            isActive: true,
-          },
-        },
-
-        select: {
-          userId: true,
-        },
-      });
-
-      if (!manager) {
-        return {
-          error: "Pengelola tidak terdaftar pada kolam tersebut.",
-          success: null,
-        };
-      }
-
-      assignedToId = manager.userId;
-    }
-  }
-
-  if (
-    data.saveMode === "SUBMITTED" &&
-    isFollowUp &&
-    !assignedToId
-  ) {
+  if (data.assignedToId && data.assignedEquipmentId) {
     return {
-      error: "Pilih penanggung jawab tindak lanjut.",
+      error: "Pilih petugas atau alat saja, tidak boleh keduanya.",
       success: null,
     };
   }
+
+  if (data.saveMode === "SUBMITTED" && !data.assignedToId && !data.assignedEquipmentId) {
+    return {
+      error: "Pilih satu petugas atau alat operasional sebelum menyimpan aktivitas.",
+      success: null,
+    };
+  }
+
+  if (isFollowUp && data.assignedEquipmentId) {
+    const equipment = await prisma.operationalEquipment.findFirst({
+      where: {
+        id: data.assignedEquipmentId,
+        pondId: data.pondId,
+        isActive: true,
+      },
+      select: { id: true },
+    });
+
+    if (!equipment) {
+      return {
+        error: "Alat tidak terdaftar pada kolam tersebut atau sudah dinonaktifkan.",
+        success: null,
+      };
+    }
+
+    assignedEquipmentId = equipment.id;
+  }
+
+  if (isFollowUp && data.assignedToId) {
+    // Petugas yang dipilih harus merupakan pengelola aktif
+    // yang memang terdaftar pada kolam terkait.
+    const manager = await prisma.pondMember.findFirst({
+      where: {
+        pondId: data.pondId,
+        userId: data.assignedToId,
+        user: { role: "MANAGER", isActive: true },
+      },
+      select: { userId: true },
+    });
+
+    if (!manager) {
+      return {
+        error: "Petugas tidak terdaftar pada kolam tersebut.",
+        success: null,
+      };
+    }
+
+    assignedToId = manager.userId;
+  }
+
+  // Untuk SUBMITTED, tepat satu penugasan wajib dipilih.
+  // Draft boleh disimpan tanpa penugasan agar dapat dilanjutkan nanti.
 
   // ===========================================
   // 9. PERFORMANCE INFORMATION
@@ -499,17 +514,10 @@ export async function saveActivityAction(
       )
     : null;
 
-  if (needsPerformance) {
-
-    if (user.role === "MANAGER") {
-
-      // Manager hanya boleh mencatat dirinya sendiri.
-      performedById = user.id;
-
-    } else if (data.performedById) {
-
-      performedById = data.performedById;
-    }
+  if (needsPerformance && data.performedById) {
+    performedById = data.performedById;
+  } else if (needsPerformance && assignedToId) {
+    performedById = assignedToId;
   }
 
   if (
@@ -526,7 +534,8 @@ export async function saveActivityAction(
   if (
     data.saveMode === "SUBMITTED" &&
     needsPerformance &&
-    !performedById
+    !performedById &&
+    !assignedEquipmentId
   ) {
     return {
       error: "Petugas pelaksana wajib ditentukan.",
@@ -691,24 +700,21 @@ export async function saveActivityAction(
           );
         }
 
-        // ---------------------------------------
-        // 12.2 CHECK MEMBERSHIP AGAIN
-        // ---------------------------------------
-
-        if (user.role !== "ADMIN") {
-
-          const membership = await tx.pondMember.findUnique({
+        // Validasi ulang alat di dalam transaksi untuk mencegah
+        // alat yang baru saja dinonaktifkan tetap terpasang ke aktivitas.
+        if (assignedEquipmentId) {
+          const equipment = await tx.operationalEquipment.findFirst({
             where: {
-              pondId_userId: {
-                pondId: data.pondId,
-                userId: user.id,
-              },
+              id: assignedEquipmentId,
+              pondId: data.pondId,
+              isActive: true,
             },
+            select: { id: true },
           });
 
-          if (!membership) {
+          if (!equipment) {
             throw new Error(
-              "Penugasan kolam sudah tidak berlaku."
+              "Alat tidak terdaftar pada kolam tersebut atau sudah dinonaktifkan."
             );
           }
         }
@@ -779,9 +785,16 @@ export async function saveActivityAction(
 
               recordState: data.saveMode,
 
+              inventoryDraftData:
+                data.saveMode === "DRAFT" && allocations.length > 0
+                  ? (allocations as Prisma.InputJsonValue)
+                  : Prisma.JsonNull,
+
               recordedById: user.id,
 
               assignedToId,
+
+              assignedEquipmentId,
 
               performedById:
                 needsPerformance
@@ -948,6 +961,7 @@ export async function saveActivityAction(
           };
 
         case "Kolam tidak aktif atau tidak ditemukan.":
+        case "Alat tidak terdaftar pada kolam tersebut atau sudah dinonaktifkan.":
 
           return {
             error: error.message,

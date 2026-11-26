@@ -71,8 +71,7 @@ async function authorizeInventory() {
   const allowedRoles = [
     "ADMIN",
     "MANAGER",
-    "OPERATOR",
-  ];
+  ] as const;
 
   if (!allowedRoles.includes(user.role)) {
     throw new Error(

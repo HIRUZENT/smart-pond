@@ -51,6 +51,7 @@ export type OperationalActivityMinAggregateOutputType = {
   recordState: $Enums.ActivityRecordState | null
   recordedById: string | null
   assignedToId: string | null
+  assignedEquipmentId: string | null
   performedById: string | null
   performedAt: Date | null
   phSnapshot: runtime.Decimal | null
@@ -74,6 +75,7 @@ export type OperationalActivityMaxAggregateOutputType = {
   recordState: $Enums.ActivityRecordState | null
   recordedById: string | null
   assignedToId: string | null
+  assignedEquipmentId: string | null
   performedById: string | null
   performedAt: Date | null
   phSnapshot: runtime.Decimal | null
@@ -97,6 +99,7 @@ export type OperationalActivityCountAggregateOutputType = {
   recordState: number
   recordedById: number
   assignedToId: number
+  assignedEquipmentId: number
   performedById: number
   performedAt: number
   phSnapshot: number
@@ -135,6 +138,7 @@ export type OperationalActivityMinAggregateInputType = {
   recordState?: true
   recordedById?: true
   assignedToId?: true
+  assignedEquipmentId?: true
   performedById?: true
   performedAt?: true
   phSnapshot?: true
@@ -158,6 +162,7 @@ export type OperationalActivityMaxAggregateInputType = {
   recordState?: true
   recordedById?: true
   assignedToId?: true
+  assignedEquipmentId?: true
   performedById?: true
   performedAt?: true
   phSnapshot?: true
@@ -181,6 +186,7 @@ export type OperationalActivityCountAggregateInputType = {
   recordState?: true
   recordedById?: true
   assignedToId?: true
+  assignedEquipmentId?: true
   performedById?: true
   performedAt?: true
   phSnapshot?: true
@@ -292,6 +298,7 @@ export type OperationalActivityGroupByOutputType = {
   recordState: $Enums.ActivityRecordState
   recordedById: string
   assignedToId: string | null
+  assignedEquipmentId: string | null
   performedById: string | null
   performedAt: Date | null
   phSnapshot: runtime.Decimal | null
@@ -339,6 +346,7 @@ export type OperationalActivityWhereInput = {
   recordState?: Prisma.EnumActivityRecordStateFilter<"OperationalActivity"> | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFilter<"OperationalActivity"> | string
   assignedToId?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
+  assignedEquipmentId?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
   performedById?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
   performedAt?: Prisma.DateTimeNullableFilter<"OperationalActivity"> | Date | string | null
   phSnapshot?: Prisma.DecimalNullableFilter<"OperationalActivity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -352,6 +360,7 @@ export type OperationalActivityWhereInput = {
   alert?: Prisma.XOR<Prisma.AlertNullableScalarRelationFilter, Prisma.AlertWhereInput> | null
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  assignedEquipment?: Prisma.XOR<Prisma.OperationalEquipmentNullableScalarRelationFilter, Prisma.OperationalEquipmentWhereInput> | null
   performedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   expenses?: Prisma.ExpenseListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -370,6 +379,7 @@ export type OperationalActivityOrderByWithRelationInput = {
   recordState?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedEquipmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   performedById?: Prisma.SortOrderInput | Prisma.SortOrder
   performedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   phSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -383,6 +393,7 @@ export type OperationalActivityOrderByWithRelationInput = {
   alert?: Prisma.AlertOrderByWithRelationInput
   recordedBy?: Prisma.UserOrderByWithRelationInput
   assignedTo?: Prisma.UserOrderByWithRelationInput
+  assignedEquipment?: Prisma.OperationalEquipmentOrderByWithRelationInput
   performedBy?: Prisma.UserOrderByWithRelationInput
   expenses?: Prisma.ExpenseOrderByRelationAggregateInput
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
@@ -405,6 +416,7 @@ export type OperationalActivityWhereUniqueInput = Prisma.AtLeast<{
   recordState?: Prisma.EnumActivityRecordStateFilter<"OperationalActivity"> | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFilter<"OperationalActivity"> | string
   assignedToId?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
+  assignedEquipmentId?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
   performedById?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
   performedAt?: Prisma.DateTimeNullableFilter<"OperationalActivity"> | Date | string | null
   phSnapshot?: Prisma.DecimalNullableFilter<"OperationalActivity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -418,6 +430,7 @@ export type OperationalActivityWhereUniqueInput = Prisma.AtLeast<{
   alert?: Prisma.XOR<Prisma.AlertNullableScalarRelationFilter, Prisma.AlertWhereInput> | null
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  assignedEquipment?: Prisma.XOR<Prisma.OperationalEquipmentNullableScalarRelationFilter, Prisma.OperationalEquipmentWhereInput> | null
   performedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   expenses?: Prisma.ExpenseListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -436,6 +449,7 @@ export type OperationalActivityOrderByWithAggregationInput = {
   recordState?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedEquipmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   performedById?: Prisma.SortOrderInput | Prisma.SortOrder
   performedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   phSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -468,6 +482,7 @@ export type OperationalActivityScalarWhereWithAggregatesInput = {
   recordState?: Prisma.EnumActivityRecordStateWithAggregatesFilter<"OperationalActivity"> | $Enums.ActivityRecordState
   recordedById?: Prisma.StringWithAggregatesFilter<"OperationalActivity"> | string
   assignedToId?: Prisma.StringNullableWithAggregatesFilter<"OperationalActivity"> | string | null
+  assignedEquipmentId?: Prisma.StringNullableWithAggregatesFilter<"OperationalActivity"> | string | null
   performedById?: Prisma.StringNullableWithAggregatesFilter<"OperationalActivity"> | string | null
   performedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OperationalActivity"> | Date | string | null
   phSnapshot?: Prisma.DecimalNullableWithAggregatesFilter<"OperationalActivity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -500,6 +515,7 @@ export type OperationalActivityCreateInput = {
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
@@ -518,6 +534,7 @@ export type OperationalActivityUncheckedCreateInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -552,6 +569,7 @@ export type OperationalActivityUpdateInput = {
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
@@ -570,6 +588,7 @@ export type OperationalActivityUncheckedUpdateInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -596,6 +615,7 @@ export type OperationalActivityCreateManyInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -639,6 +659,7 @@ export type OperationalActivityUncheckedUpdateManyInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -679,6 +700,7 @@ export type OperationalActivityCountOrderByAggregateInput = {
   recordState?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
+  assignedEquipmentId?: Prisma.SortOrder
   performedById?: Prisma.SortOrder
   performedAt?: Prisma.SortOrder
   phSnapshot?: Prisma.SortOrder
@@ -709,6 +731,7 @@ export type OperationalActivityMaxOrderByAggregateInput = {
   recordState?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
+  assignedEquipmentId?: Prisma.SortOrder
   performedById?: Prisma.SortOrder
   performedAt?: Prisma.SortOrder
   phSnapshot?: Prisma.SortOrder
@@ -732,6 +755,7 @@ export type OperationalActivityMinOrderByAggregateInput = {
   recordState?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
+  assignedEquipmentId?: Prisma.SortOrder
   performedById?: Prisma.SortOrder
   performedAt?: Prisma.SortOrder
   phSnapshot?: Prisma.SortOrder
@@ -1010,6 +1034,48 @@ export type OperationalActivityUpdateOneWithoutInventoryMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OperationalActivityUpdateToOneWithWhereWithoutInventoryMovementsInput, Prisma.OperationalActivityUpdateWithoutInventoryMovementsInput>, Prisma.OperationalActivityUncheckedUpdateWithoutInventoryMovementsInput>
 }
 
+export type OperationalActivityCreateNestedManyWithoutAssignedEquipmentInput = {
+  create?: Prisma.XOR<Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput> | Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput[] | Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput[]
+  connectOrCreate?: Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput | Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput[]
+  createMany?: Prisma.OperationalActivityCreateManyAssignedEquipmentInputEnvelope
+  connect?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+}
+
+export type OperationalActivityUncheckedCreateNestedManyWithoutAssignedEquipmentInput = {
+  create?: Prisma.XOR<Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput> | Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput[] | Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput[]
+  connectOrCreate?: Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput | Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput[]
+  createMany?: Prisma.OperationalActivityCreateManyAssignedEquipmentInputEnvelope
+  connect?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+}
+
+export type OperationalActivityUpdateManyWithoutAssignedEquipmentNestedInput = {
+  create?: Prisma.XOR<Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput> | Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput[] | Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput[]
+  connectOrCreate?: Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput | Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput[]
+  upsert?: Prisma.OperationalActivityUpsertWithWhereUniqueWithoutAssignedEquipmentInput | Prisma.OperationalActivityUpsertWithWhereUniqueWithoutAssignedEquipmentInput[]
+  createMany?: Prisma.OperationalActivityCreateManyAssignedEquipmentInputEnvelope
+  set?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  disconnect?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  delete?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  connect?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  update?: Prisma.OperationalActivityUpdateWithWhereUniqueWithoutAssignedEquipmentInput | Prisma.OperationalActivityUpdateWithWhereUniqueWithoutAssignedEquipmentInput[]
+  updateMany?: Prisma.OperationalActivityUpdateManyWithWhereWithoutAssignedEquipmentInput | Prisma.OperationalActivityUpdateManyWithWhereWithoutAssignedEquipmentInput[]
+  deleteMany?: Prisma.OperationalActivityScalarWhereInput | Prisma.OperationalActivityScalarWhereInput[]
+}
+
+export type OperationalActivityUncheckedUpdateManyWithoutAssignedEquipmentNestedInput = {
+  create?: Prisma.XOR<Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput> | Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput[] | Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput[]
+  connectOrCreate?: Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput | Prisma.OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput[]
+  upsert?: Prisma.OperationalActivityUpsertWithWhereUniqueWithoutAssignedEquipmentInput | Prisma.OperationalActivityUpsertWithWhereUniqueWithoutAssignedEquipmentInput[]
+  createMany?: Prisma.OperationalActivityCreateManyAssignedEquipmentInputEnvelope
+  set?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  disconnect?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  delete?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  connect?: Prisma.OperationalActivityWhereUniqueInput | Prisma.OperationalActivityWhereUniqueInput[]
+  update?: Prisma.OperationalActivityUpdateWithWhereUniqueWithoutAssignedEquipmentInput | Prisma.OperationalActivityUpdateWithWhereUniqueWithoutAssignedEquipmentInput[]
+  updateMany?: Prisma.OperationalActivityUpdateManyWithWhereWithoutAssignedEquipmentInput | Prisma.OperationalActivityUpdateManyWithWhereWithoutAssignedEquipmentInput[]
+  deleteMany?: Prisma.OperationalActivityScalarWhereInput | Prisma.OperationalActivityScalarWhereInput[]
+}
+
 export type OperationalActivityCreateWithoutRecordedByInput = {
   id?: string
   type: $Enums.ActivityType
@@ -1030,6 +1096,7 @@ export type OperationalActivityCreateWithoutRecordedByInput = {
   pond: Prisma.PondCreateNestedOneWithoutActivitiesInput
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
@@ -1047,6 +1114,7 @@ export type OperationalActivityUncheckedCreateWithoutRecordedByInput = {
   status?: $Enums.FollowUpStatus | null
   recordState?: $Enums.ActivityRecordState
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1090,6 +1158,7 @@ export type OperationalActivityCreateWithoutAssignedToInput = {
   pond: Prisma.PondCreateNestedOneWithoutActivitiesInput
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
@@ -1107,6 +1176,7 @@ export type OperationalActivityUncheckedCreateWithoutAssignedToInput = {
   status?: $Enums.FollowUpStatus | null
   recordState?: $Enums.ActivityRecordState
   recordedById: string
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1151,6 +1221,7 @@ export type OperationalActivityCreateWithoutPerformedByInput = {
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
 }
@@ -1168,6 +1239,7 @@ export type OperationalActivityUncheckedCreateWithoutPerformedByInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   temperatureSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1222,6 +1294,7 @@ export type OperationalActivityScalarWhereInput = {
   recordState?: Prisma.EnumActivityRecordStateFilter<"OperationalActivity"> | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFilter<"OperationalActivity"> | string
   assignedToId?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
+  assignedEquipmentId?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
   performedById?: Prisma.StringNullableFilter<"OperationalActivity"> | string | null
   performedAt?: Prisma.DateTimeNullableFilter<"OperationalActivity"> | Date | string | null
   phSnapshot?: Prisma.DecimalNullableFilter<"OperationalActivity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1285,6 +1358,7 @@ export type OperationalActivityCreateWithoutPondInput = {
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
@@ -1302,6 +1376,7 @@ export type OperationalActivityUncheckedCreateWithoutPondInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1361,6 +1436,7 @@ export type OperationalActivityCreateWithoutAlertInput = {
   pond: Prisma.PondCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
@@ -1378,6 +1454,7 @@ export type OperationalActivityUncheckedCreateWithoutAlertInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1438,6 +1515,7 @@ export type OperationalActivityCreateWithoutExpensesInput = {
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
 }
@@ -1455,6 +1533,7 @@ export type OperationalActivityUncheckedCreateWithoutExpensesInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1504,6 +1583,7 @@ export type OperationalActivityUpdateWithoutExpensesInput = {
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
 }
@@ -1521,6 +1601,7 @@ export type OperationalActivityUncheckedUpdateWithoutExpensesInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1554,6 +1635,7 @@ export type OperationalActivityCreateWithoutInventoryMovementsInput = {
   alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  assignedEquipment?: Prisma.OperationalEquipmentCreateNestedOneWithoutActivitiesInput
   performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
 }
@@ -1571,6 +1653,7 @@ export type OperationalActivityUncheckedCreateWithoutInventoryMovementsInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1620,6 +1703,7 @@ export type OperationalActivityUpdateWithoutInventoryMovementsInput = {
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
 }
@@ -1637,6 +1721,7 @@ export type OperationalActivityUncheckedUpdateWithoutInventoryMovementsInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1647,6 +1732,84 @@ export type OperationalActivityUncheckedUpdateWithoutInventoryMovementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutActivityNestedInput
+}
+
+export type OperationalActivityCreateWithoutAssignedEquipmentInput = {
+  id?: string
+  type: $Enums.ActivityType
+  activityAt: Date | string
+  description: string
+  instruction?: string | null
+  result?: string | null
+  status?: $Enums.FollowUpStatus | null
+  recordState?: $Enums.ActivityRecordState
+  performedAt?: Date | string | null
+  phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  temperatureSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tdsSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  inventoryDraftData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  telemetryAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pond: Prisma.PondCreateNestedOneWithoutActivitiesInput
+  alert?: Prisma.AlertCreateNestedOneWithoutActivitiesInput
+  recordedBy: Prisma.UserCreateNestedOneWithoutRecordedActivitiesInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  performedBy?: Prisma.UserCreateNestedOneWithoutPerformedActivitiesInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutActivityInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutActivityInput
+}
+
+export type OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput = {
+  id?: string
+  pondId: string
+  alertId?: string | null
+  type: $Enums.ActivityType
+  activityAt: Date | string
+  description: string
+  instruction?: string | null
+  result?: string | null
+  status?: $Enums.FollowUpStatus | null
+  recordState?: $Enums.ActivityRecordState
+  recordedById: string
+  assignedToId?: string | null
+  performedById?: string | null
+  performedAt?: Date | string | null
+  phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  temperatureSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tdsSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  inventoryDraftData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  telemetryAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutActivityInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutActivityInput
+}
+
+export type OperationalActivityCreateOrConnectWithoutAssignedEquipmentInput = {
+  where: Prisma.OperationalActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput>
+}
+
+export type OperationalActivityCreateManyAssignedEquipmentInputEnvelope = {
+  data: Prisma.OperationalActivityCreateManyAssignedEquipmentInput | Prisma.OperationalActivityCreateManyAssignedEquipmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type OperationalActivityUpsertWithWhereUniqueWithoutAssignedEquipmentInput = {
+  where: Prisma.OperationalActivityWhereUniqueInput
+  update: Prisma.XOR<Prisma.OperationalActivityUpdateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedUpdateWithoutAssignedEquipmentInput>
+  create: Prisma.XOR<Prisma.OperationalActivityCreateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedCreateWithoutAssignedEquipmentInput>
+}
+
+export type OperationalActivityUpdateWithWhereUniqueWithoutAssignedEquipmentInput = {
+  where: Prisma.OperationalActivityWhereUniqueInput
+  data: Prisma.XOR<Prisma.OperationalActivityUpdateWithoutAssignedEquipmentInput, Prisma.OperationalActivityUncheckedUpdateWithoutAssignedEquipmentInput>
+}
+
+export type OperationalActivityUpdateManyWithWhereWithoutAssignedEquipmentInput = {
+  where: Prisma.OperationalActivityScalarWhereInput
+  data: Prisma.XOR<Prisma.OperationalActivityUpdateManyMutationInput, Prisma.OperationalActivityUncheckedUpdateManyWithoutAssignedEquipmentInput>
 }
 
 export type OperationalActivityCreateManyRecordedByInput = {
@@ -1661,6 +1824,7 @@ export type OperationalActivityCreateManyRecordedByInput = {
   status?: $Enums.FollowUpStatus | null
   recordState?: $Enums.ActivityRecordState
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1684,6 +1848,7 @@ export type OperationalActivityCreateManyAssignedToInput = {
   status?: $Enums.FollowUpStatus | null
   recordState?: $Enums.ActivityRecordState
   recordedById: string
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1708,6 +1873,7 @@ export type OperationalActivityCreateManyPerformedByInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   temperatureSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1738,6 +1904,7 @@ export type OperationalActivityUpdateWithoutRecordedByInput = {
   pond?: Prisma.PondUpdateOneRequiredWithoutActivitiesNestedInput
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
@@ -1755,6 +1922,7 @@ export type OperationalActivityUncheckedUpdateWithoutRecordedByInput = {
   status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1780,6 +1948,7 @@ export type OperationalActivityUncheckedUpdateManyWithoutRecordedByInput = {
   status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1811,6 +1980,7 @@ export type OperationalActivityUpdateWithoutAssignedToInput = {
   pond?: Prisma.PondUpdateOneRequiredWithoutActivitiesNestedInput
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
@@ -1828,6 +1998,7 @@ export type OperationalActivityUncheckedUpdateWithoutAssignedToInput = {
   status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1853,6 +2024,7 @@ export type OperationalActivityUncheckedUpdateManyWithoutAssignedToInput = {
   status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1885,6 +2057,7 @@ export type OperationalActivityUpdateWithoutPerformedByInput = {
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
 }
@@ -1902,6 +2075,7 @@ export type OperationalActivityUncheckedUpdateWithoutPerformedByInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   temperatureSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1927,6 +2101,7 @@ export type OperationalActivityUncheckedUpdateManyWithoutPerformedByInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   temperatureSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1949,6 +2124,7 @@ export type OperationalActivityCreateManyPondInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1980,6 +2156,7 @@ export type OperationalActivityUpdateWithoutPondInput = {
   alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
@@ -1997,6 +2174,7 @@ export type OperationalActivityUncheckedUpdateWithoutPondInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2022,6 +2200,7 @@ export type OperationalActivityUncheckedUpdateManyWithoutPondInput = {
   recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2045,6 +2224,7 @@ export type OperationalActivityCreateManyAlertInput = {
   recordState?: $Enums.ActivityRecordState
   recordedById: string
   assignedToId?: string | null
+  assignedEquipmentId?: string | null
   performedById?: string | null
   performedAt?: Date | string | null
   phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2076,6 +2256,7 @@ export type OperationalActivityUpdateWithoutAlertInput = {
   pond?: Prisma.PondUpdateOneRequiredWithoutActivitiesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  assignedEquipment?: Prisma.OperationalEquipmentUpdateOneWithoutActivitiesNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
@@ -2084,6 +2265,107 @@ export type OperationalActivityUpdateWithoutAlertInput = {
 export type OperationalActivityUncheckedUpdateWithoutAlertInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pondId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+  activityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  instruction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
+  recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  temperatureSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tdsSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  inventoryDraftData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  telemetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutActivityNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutActivityNestedInput
+}
+
+export type OperationalActivityUncheckedUpdateManyWithoutAlertInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pondId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+  activityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  instruction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
+  recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedEquipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  temperatureSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tdsSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  inventoryDraftData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  telemetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OperationalActivityCreateManyAssignedEquipmentInput = {
+  id?: string
+  pondId: string
+  alertId?: string | null
+  type: $Enums.ActivityType
+  activityAt: Date | string
+  description: string
+  instruction?: string | null
+  result?: string | null
+  status?: $Enums.FollowUpStatus | null
+  recordState?: $Enums.ActivityRecordState
+  recordedById: string
+  assignedToId?: string | null
+  performedById?: string | null
+  performedAt?: Date | string | null
+  phSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  temperatureSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tdsSnapshot?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  inventoryDraftData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  telemetryAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OperationalActivityUpdateWithoutAssignedEquipmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+  activityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  instruction?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableEnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus | null
+  recordState?: Prisma.EnumActivityRecordStateFieldUpdateOperationsInput | $Enums.ActivityRecordState
+  performedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  temperatureSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tdsSnapshot?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  inventoryDraftData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  telemetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pond?: Prisma.PondUpdateOneRequiredWithoutActivitiesNestedInput
+  alert?: Prisma.AlertUpdateOneWithoutActivitiesNestedInput
+  recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedActivitiesNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  performedBy?: Prisma.UserUpdateOneWithoutPerformedActivitiesNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutActivityNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutActivityNestedInput
+}
+
+export type OperationalActivityUncheckedUpdateWithoutAssignedEquipmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pondId?: Prisma.StringFieldUpdateOperationsInput | string
+  alertId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   activityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2106,9 +2388,10 @@ export type OperationalActivityUncheckedUpdateWithoutAlertInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutActivityNestedInput
 }
 
-export type OperationalActivityUncheckedUpdateManyWithoutAlertInput = {
+export type OperationalActivityUncheckedUpdateManyWithoutAssignedEquipmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pondId?: Prisma.StringFieldUpdateOperationsInput | string
+  alertId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
   activityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2182,6 +2465,7 @@ export type OperationalActivitySelect<ExtArgs extends runtime.Types.Extensions.I
   recordState?: boolean
   recordedById?: boolean
   assignedToId?: boolean
+  assignedEquipmentId?: boolean
   performedById?: boolean
   performedAt?: boolean
   phSnapshot?: boolean
@@ -2195,6 +2479,7 @@ export type OperationalActivitySelect<ExtArgs extends runtime.Types.Extensions.I
   alert?: boolean | Prisma.OperationalActivity$alertArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.OperationalActivity$assignedToArgs<ExtArgs>
+  assignedEquipment?: boolean | Prisma.OperationalActivity$assignedEquipmentArgs<ExtArgs>
   performedBy?: boolean | Prisma.OperationalActivity$performedByArgs<ExtArgs>
   expenses?: boolean | Prisma.OperationalActivity$expensesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.OperationalActivity$inventoryMovementsArgs<ExtArgs>
@@ -2216,6 +2501,7 @@ export type OperationalActivitySelectScalar = {
   recordState?: boolean
   recordedById?: boolean
   assignedToId?: boolean
+  assignedEquipmentId?: boolean
   performedById?: boolean
   performedAt?: boolean
   phSnapshot?: boolean
@@ -2227,12 +2513,13 @@ export type OperationalActivitySelectScalar = {
   updatedAt?: boolean
 }
 
-export type OperationalActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pondId" | "alertId" | "type" | "activityAt" | "description" | "instruction" | "result" | "status" | "recordState" | "recordedById" | "assignedToId" | "performedById" | "performedAt" | "phSnapshot" | "temperatureSnapshot" | "tdsSnapshot" | "inventoryDraftData" | "telemetryAt" | "createdAt" | "updatedAt", ExtArgs["result"]["operationalActivity"]>
+export type OperationalActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pondId" | "alertId" | "type" | "activityAt" | "description" | "instruction" | "result" | "status" | "recordState" | "recordedById" | "assignedToId" | "assignedEquipmentId" | "performedById" | "performedAt" | "phSnapshot" | "temperatureSnapshot" | "tdsSnapshot" | "inventoryDraftData" | "telemetryAt" | "createdAt" | "updatedAt", ExtArgs["result"]["operationalActivity"]>
 export type OperationalActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pond?: boolean | Prisma.PondDefaultArgs<ExtArgs>
   alert?: boolean | Prisma.OperationalActivity$alertArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.OperationalActivity$assignedToArgs<ExtArgs>
+  assignedEquipment?: boolean | Prisma.OperationalActivity$assignedEquipmentArgs<ExtArgs>
   performedBy?: boolean | Prisma.OperationalActivity$performedByArgs<ExtArgs>
   expenses?: boolean | Prisma.OperationalActivity$expensesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.OperationalActivity$inventoryMovementsArgs<ExtArgs>
@@ -2246,6 +2533,7 @@ export type $OperationalActivityPayload<ExtArgs extends runtime.Types.Extensions
     alert: Prisma.$AlertPayload<ExtArgs> | null
     recordedBy: Prisma.$UserPayload<ExtArgs>
     assignedTo: Prisma.$UserPayload<ExtArgs> | null
+    assignedEquipment: Prisma.$OperationalEquipmentPayload<ExtArgs> | null
     performedBy: Prisma.$UserPayload<ExtArgs> | null
     expenses: Prisma.$ExpensePayload<ExtArgs>[]
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
@@ -2263,6 +2551,7 @@ export type $OperationalActivityPayload<ExtArgs extends runtime.Types.Extensions
     recordState: $Enums.ActivityRecordState
     recordedById: string
     assignedToId: string | null
+    assignedEquipmentId: string | null
     performedById: string | null
     performedAt: Date | null
     phSnapshot: runtime.Decimal | null
@@ -2616,6 +2905,7 @@ export interface Prisma__OperationalActivityClient<T, Null = never, ExtArgs exte
   alert<T extends Prisma.OperationalActivity$alertArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OperationalActivity$alertArgs<ExtArgs>>): Prisma.Prisma__AlertClient<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   recordedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedTo<T extends Prisma.OperationalActivity$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OperationalActivity$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assignedEquipment<T extends Prisma.OperationalActivity$assignedEquipmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OperationalActivity$assignedEquipmentArgs<ExtArgs>>): Prisma.Prisma__OperationalEquipmentClient<runtime.Types.Result.GetResult<Prisma.$OperationalEquipmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   performedBy<T extends Prisma.OperationalActivity$performedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OperationalActivity$performedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   expenses<T extends Prisma.OperationalActivity$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OperationalActivity$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryMovements<T extends Prisma.OperationalActivity$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OperationalActivity$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2660,6 +2950,7 @@ export interface OperationalActivityFieldRefs {
   readonly recordState: Prisma.FieldRef<"OperationalActivity", 'ActivityRecordState'>
   readonly recordedById: Prisma.FieldRef<"OperationalActivity", 'String'>
   readonly assignedToId: Prisma.FieldRef<"OperationalActivity", 'String'>
+  readonly assignedEquipmentId: Prisma.FieldRef<"OperationalActivity", 'String'>
   readonly performedById: Prisma.FieldRef<"OperationalActivity", 'String'>
   readonly performedAt: Prisma.FieldRef<"OperationalActivity", 'DateTime'>
   readonly phSnapshot: Prisma.FieldRef<"OperationalActivity", 'Decimal'>
@@ -3052,6 +3343,25 @@ export type OperationalActivity$assignedToArgs<ExtArgs extends runtime.Types.Ext
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * OperationalActivity.assignedEquipment
+ */
+export type OperationalActivity$assignedEquipmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OperationalEquipment
+   */
+  select?: Prisma.OperationalEquipmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OperationalEquipment
+   */
+  omit?: Prisma.OperationalEquipmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OperationalEquipmentInclude<ExtArgs> | null
+  where?: Prisma.OperationalEquipmentWhereInput
 }
 
 /**

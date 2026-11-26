@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import {
   Bell,
   ChevronDown,
@@ -41,8 +42,10 @@ export function Topbar({
         : pathname.startsWith("/ponds/")
           ? "Detail Kolam"
           : pathname === "/operations"
-            ? "Pencatatan Aktivitas & Tindak Lanjut Operasional"
-            : pathname === "/operations/history"
+            ? "Catat Aktivitas Operasional"
+            : pathname === "/operations/new"
+              ? "Catat Aktivitas Operasional"
+              : pathname === "/operations/history"
               ? "Riwayat Aktivitas Operasional"
               : pathname === "/users"
                 ? "Daftar Akun Pengguna"
@@ -54,7 +57,9 @@ export function Topbar({
                       ? "Jadwal & Pengingat"
                       : pathname.startsWith("/expenses")
                         ? "Aktivitas & Biaya"
-                        : "SMART-POND";
+                        : pathname.startsWith("/notifications")
+                          ? "Notifikasi & Pengingat"
+                          : "SMART-POND";
 
   const initials = user.name
     .split(" ")
@@ -147,14 +152,14 @@ export function Topbar({
         <div className="hidden h-8 w-px bg-slate-200 sm:block" />
 
         {/* NOTIFICATION */}
-        <button
-          type="button"
+        <Link
+          href="/notifications"
           aria-label="Notifikasi"
           title="Notifikasi"
           className="text-slate-800 transition hover:text-blue-600"
         >
           <Bell size={20} />
-        </button>
+        </Link>
 
         {/* PROFILE DROPDOWN */}
         <div

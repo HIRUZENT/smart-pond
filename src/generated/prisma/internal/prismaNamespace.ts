@@ -412,7 +412,8 @@ export const ModelName = {
   OperationalActivity: 'OperationalActivity',
   Expense: 'Expense',
   InventoryItem: 'InventoryItem',
-  InventoryMovement: 'InventoryMovement'
+  InventoryMovement: 'InventoryMovement',
+  OperationalEquipment: 'OperationalEquipment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "loginThrottle" | "pond" | "pondMember" | "sensorDevice" | "waterReading" | "waterThreshold" | "maintenanceSchedule" | "alert" | "notification" | "pushDevice" | "operationalActivity" | "expense" | "inventoryItem" | "inventoryMovement"
+    modelProps: "user" | "session" | "loginThrottle" | "pond" | "pondMember" | "sensorDevice" | "waterReading" | "waterThreshold" | "maintenanceSchedule" | "alert" | "notification" | "pushDevice" | "operationalActivity" | "expense" | "inventoryItem" | "inventoryMovement" | "operationalEquipment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1488,6 +1489,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OperationalEquipment: {
+      payload: Prisma.$OperationalEquipmentPayload<ExtArgs>
+      fields: Prisma.OperationalEquipmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OperationalEquipmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OperationalEquipmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>
+        }
+        findFirst: {
+          args: Prisma.OperationalEquipmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OperationalEquipmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>
+        }
+        findMany: {
+          args: Prisma.OperationalEquipmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>[]
+        }
+        create: {
+          args: Prisma.OperationalEquipmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>
+        }
+        createMany: {
+          args: Prisma.OperationalEquipmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.OperationalEquipmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>
+        }
+        update: {
+          args: Prisma.OperationalEquipmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.OperationalEquipmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OperationalEquipmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.OperationalEquipmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OperationalEquipmentPayload>
+        }
+        aggregate: {
+          args: Prisma.OperationalEquipmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOperationalEquipment>
+        }
+        groupBy: {
+          args: Prisma.OperationalEquipmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OperationalEquipmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OperationalEquipmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OperationalEquipmentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1596,6 +1663,10 @@ export const SensorDeviceScalarFieldEnum = {
   externalId: 'externalId',
   pondId: 'pondId',
   firebasePath: 'firebasePath',
+  deviceType: 'deviceType',
+  mqttTopic: 'mqttTopic',
+  mqttEndpoint: 'mqttEndpoint',
+  tokenCiphertext: 'tokenCiphertext',
   isActive: 'isActive',
   lastSeenAt: 'lastSeenAt',
   createdAt: 'createdAt',
@@ -1707,6 +1778,7 @@ export const OperationalActivityScalarFieldEnum = {
   recordState: 'recordState',
   recordedById: 'recordedById',
   assignedToId: 'assignedToId',
+  assignedEquipmentId: 'assignedEquipmentId',
   performedById: 'performedById',
   performedAt: 'performedAt',
   phSnapshot: 'phSnapshot',
@@ -1762,12 +1834,30 @@ export const InventoryMovementScalarFieldEnum = {
   quantity: 'quantity',
   unitSnapshot: 'unitSnapshot',
   note: 'note',
+  receiptName: 'receiptName',
+  receiptMime: 'receiptMime',
+  receiptData: 'receiptData',
   externalExecutionId: 'externalExecutionId',
   occurredAt: 'occurredAt',
   createdAt: 'createdAt'
 } as const
 
 export type InventoryMovementScalarFieldEnum = (typeof InventoryMovementScalarFieldEnum)[keyof typeof InventoryMovementScalarFieldEnum]
+
+
+export const OperationalEquipmentScalarFieldEnum = {
+  id: 'id',
+  pondId: 'pondId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OperationalEquipmentScalarFieldEnum = (typeof OperationalEquipmentScalarFieldEnum)[keyof typeof OperationalEquipmentScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1846,7 +1936,11 @@ export const SensorDeviceOrderByRelevanceFieldEnum = {
   id: 'id',
   externalId: 'externalId',
   pondId: 'pondId',
-  firebasePath: 'firebasePath'
+  firebasePath: 'firebasePath',
+  deviceType: 'deviceType',
+  mqttTopic: 'mqttTopic',
+  mqttEndpoint: 'mqttEndpoint',
+  tokenCiphertext: 'tokenCiphertext'
 } as const
 
 export type SensorDeviceOrderByRelevanceFieldEnum = (typeof SensorDeviceOrderByRelevanceFieldEnum)[keyof typeof SensorDeviceOrderByRelevanceFieldEnum]
@@ -1938,6 +2032,7 @@ export const OperationalActivityOrderByRelevanceFieldEnum = {
   result: 'result',
   recordedById: 'recordedById',
   assignedToId: 'assignedToId',
+  assignedEquipmentId: 'assignedEquipmentId',
   performedById: 'performedById'
 } as const
 
@@ -1973,10 +2068,24 @@ export const InventoryMovementOrderByRelevanceFieldEnum = {
   pondId: 'pondId',
   unitSnapshot: 'unitSnapshot',
   note: 'note',
+  receiptName: 'receiptName',
+  receiptMime: 'receiptMime',
   externalExecutionId: 'externalExecutionId'
 } as const
 
 export type InventoryMovementOrderByRelevanceFieldEnum = (typeof InventoryMovementOrderByRelevanceFieldEnum)[keyof typeof InventoryMovementOrderByRelevanceFieldEnum]
+
+
+export const OperationalEquipmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  pondId: 'pondId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  notes: 'notes'
+} as const
+
+export type OperationalEquipmentOrderByRelevanceFieldEnum = (typeof OperationalEquipmentOrderByRelevanceFieldEnum)[keyof typeof OperationalEquipmentOrderByRelevanceFieldEnum]
 
 
 
@@ -2277,6 +2386,7 @@ export type GlobalOmitConfig = {
   expense?: Prisma.ExpenseOmit
   inventoryItem?: Prisma.InventoryItemOmit
   inventoryMovement?: Prisma.InventoryMovementOmit
+  operationalEquipment?: Prisma.OperationalEquipmentOmit
 }
 
 /* Types for Logging */

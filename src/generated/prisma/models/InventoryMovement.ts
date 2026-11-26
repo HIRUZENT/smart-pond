@@ -45,6 +45,9 @@ export type InventoryMovementMinAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitSnapshot: string | null
   note: string | null
+  receiptName: string | null
+  receiptMime: string | null
+  receiptData: runtime.Bytes | null
   externalExecutionId: string | null
   occurredAt: Date | null
   createdAt: Date | null
@@ -61,6 +64,9 @@ export type InventoryMovementMaxAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitSnapshot: string | null
   note: string | null
+  receiptName: string | null
+  receiptMime: string | null
+  receiptData: runtime.Bytes | null
   externalExecutionId: string | null
   occurredAt: Date | null
   createdAt: Date | null
@@ -77,6 +83,9 @@ export type InventoryMovementCountAggregateOutputType = {
   quantity: number
   unitSnapshot: number
   note: number
+  receiptName: number
+  receiptMime: number
+  receiptData: number
   externalExecutionId: number
   occurredAt: number
   createdAt: number
@@ -103,6 +112,9 @@ export type InventoryMovementMinAggregateInputType = {
   quantity?: true
   unitSnapshot?: true
   note?: true
+  receiptName?: true
+  receiptMime?: true
+  receiptData?: true
   externalExecutionId?: true
   occurredAt?: true
   createdAt?: true
@@ -119,6 +131,9 @@ export type InventoryMovementMaxAggregateInputType = {
   quantity?: true
   unitSnapshot?: true
   note?: true
+  receiptName?: true
+  receiptMime?: true
+  receiptData?: true
   externalExecutionId?: true
   occurredAt?: true
   createdAt?: true
@@ -135,6 +150,9 @@ export type InventoryMovementCountAggregateInputType = {
   quantity?: true
   unitSnapshot?: true
   note?: true
+  receiptName?: true
+  receiptMime?: true
+  receiptData?: true
   externalExecutionId?: true
   occurredAt?: true
   createdAt?: true
@@ -238,6 +256,9 @@ export type InventoryMovementGroupByOutputType = {
   quantity: runtime.Decimal
   unitSnapshot: string
   note: string | null
+  receiptName: string | null
+  receiptMime: string | null
+  receiptData: runtime.Bytes | null
   externalExecutionId: string | null
   occurredAt: Date
   createdAt: Date
@@ -277,6 +298,9 @@ export type InventoryMovementWhereInput = {
   quantity?: Prisma.DecimalFilter<"InventoryMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFilter<"InventoryMovement"> | string
   note?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptMime?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptData?: Prisma.BytesNullableFilter<"InventoryMovement"> | runtime.Bytes | null
   externalExecutionId?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
   occurredAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
@@ -297,6 +321,9 @@ export type InventoryMovementOrderByWithRelationInput = {
   quantity?: Prisma.SortOrder
   unitSnapshot?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptName?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptMime?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptData?: Prisma.SortOrderInput | Prisma.SortOrder
   externalExecutionId?: Prisma.SortOrderInput | Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -322,6 +349,9 @@ export type InventoryMovementWhereUniqueInput = Prisma.AtLeast<{
   quantity?: Prisma.DecimalFilter<"InventoryMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFilter<"InventoryMovement"> | string
   note?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptMime?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptData?: Prisma.BytesNullableFilter<"InventoryMovement"> | runtime.Bytes | null
   occurredAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
   item?: Prisma.XOR<Prisma.InventoryItemScalarRelationFilter, Prisma.InventoryItemWhereInput>
@@ -341,6 +371,9 @@ export type InventoryMovementOrderByWithAggregationInput = {
   quantity?: Prisma.SortOrder
   unitSnapshot?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptName?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptMime?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptData?: Prisma.SortOrderInput | Prisma.SortOrder
   externalExecutionId?: Prisma.SortOrderInput | Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -365,6 +398,9 @@ export type InventoryMovementScalarWhereWithAggregatesInput = {
   quantity?: Prisma.DecimalWithAggregatesFilter<"InventoryMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringWithAggregatesFilter<"InventoryMovement"> | string
   note?: Prisma.StringNullableWithAggregatesFilter<"InventoryMovement"> | string | null
+  receiptName?: Prisma.StringNullableWithAggregatesFilter<"InventoryMovement"> | string | null
+  receiptMime?: Prisma.StringNullableWithAggregatesFilter<"InventoryMovement"> | string | null
+  receiptData?: Prisma.BytesNullableWithAggregatesFilter<"InventoryMovement"> | runtime.Bytes | null
   externalExecutionId?: Prisma.StringNullableWithAggregatesFilter<"InventoryMovement"> | string | null
   occurredAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryMovement"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryMovement"> | Date | string
@@ -377,6 +413,9 @@ export type InventoryMovementCreateInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -397,6 +436,9 @@ export type InventoryMovementUncheckedCreateInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -409,6 +451,9 @@ export type InventoryMovementUpdateInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -429,6 +474,9 @@ export type InventoryMovementUncheckedUpdateInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -445,6 +493,9 @@ export type InventoryMovementCreateManyInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -457,6 +508,9 @@ export type InventoryMovementUpdateManyMutationInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -473,6 +527,9 @@ export type InventoryMovementUncheckedUpdateManyInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -505,6 +562,9 @@ export type InventoryMovementCountOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitSnapshot?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
+  receiptMime?: Prisma.SortOrder
+  receiptData?: Prisma.SortOrder
   externalExecutionId?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -525,6 +585,9 @@ export type InventoryMovementMaxOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitSnapshot?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
+  receiptMime?: Prisma.SortOrder
+  receiptData?: Prisma.SortOrder
   externalExecutionId?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -541,6 +604,9 @@ export type InventoryMovementMinOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitSnapshot?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
+  receiptMime?: Prisma.SortOrder
+  receiptData?: Prisma.SortOrder
   externalExecutionId?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -733,6 +799,9 @@ export type InventoryMovementCreateWithoutActorInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -751,6 +820,9 @@ export type InventoryMovementUncheckedCreateWithoutActorInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -796,6 +868,9 @@ export type InventoryMovementScalarWhereInput = {
   quantity?: Prisma.DecimalFilter<"InventoryMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFilter<"InventoryMovement"> | string
   note?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptMime?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
+  receiptData?: Prisma.BytesNullableFilter<"InventoryMovement"> | runtime.Bytes | null
   externalExecutionId?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
   occurredAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
@@ -808,6 +883,9 @@ export type InventoryMovementCreateWithoutPondInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -826,6 +904,9 @@ export type InventoryMovementUncheckedCreateWithoutPondInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -864,6 +945,9 @@ export type InventoryMovementCreateWithoutActivityInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -882,6 +966,9 @@ export type InventoryMovementUncheckedCreateWithoutActivityInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -920,6 +1007,9 @@ export type InventoryMovementCreateWithoutItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -938,6 +1028,9 @@ export type InventoryMovementUncheckedCreateWithoutItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -979,6 +1072,9 @@ export type InventoryMovementCreateManyActorInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -991,6 +1087,9 @@ export type InventoryMovementUpdateWithoutActorInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1009,6 +1108,9 @@ export type InventoryMovementUncheckedUpdateWithoutActorInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1024,6 +1126,9 @@ export type InventoryMovementUncheckedUpdateManyWithoutActorInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1039,6 +1144,9 @@ export type InventoryMovementCreateManyPondInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -1051,6 +1159,9 @@ export type InventoryMovementUpdateWithoutPondInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1069,6 +1180,9 @@ export type InventoryMovementUncheckedUpdateWithoutPondInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1084,6 +1198,9 @@ export type InventoryMovementUncheckedUpdateManyWithoutPondInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1099,6 +1216,9 @@ export type InventoryMovementCreateManyActivityInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -1111,6 +1231,9 @@ export type InventoryMovementUpdateWithoutActivityInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1129,6 +1252,9 @@ export type InventoryMovementUncheckedUpdateWithoutActivityInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1144,6 +1270,9 @@ export type InventoryMovementUncheckedUpdateManyWithoutActivityInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1159,6 +1288,9 @@ export type InventoryMovementCreateManyItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot: string
   note?: string | null
+  receiptName?: string | null
+  receiptMime?: string | null
+  receiptData?: runtime.Bytes | null
   externalExecutionId?: string | null
   occurredAt: Date | string
   createdAt?: Date | string
@@ -1171,6 +1303,9 @@ export type InventoryMovementUpdateWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1189,6 +1324,9 @@ export type InventoryMovementUncheckedUpdateWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1204,6 +1342,9 @@ export type InventoryMovementUncheckedUpdateManyWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1222,6 +1363,9 @@ export type InventoryMovementSelect<ExtArgs extends runtime.Types.Extensions.Int
   quantity?: boolean
   unitSnapshot?: boolean
   note?: boolean
+  receiptName?: boolean
+  receiptMime?: boolean
+  receiptData?: boolean
   externalExecutionId?: boolean
   occurredAt?: boolean
   createdAt?: boolean
@@ -1244,12 +1388,15 @@ export type InventoryMovementSelectScalar = {
   quantity?: boolean
   unitSnapshot?: boolean
   note?: boolean
+  receiptName?: boolean
+  receiptMime?: boolean
+  receiptData?: boolean
   externalExecutionId?: boolean
   occurredAt?: boolean
   createdAt?: boolean
 }
 
-export type InventoryMovementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "itemId" | "activityId" | "actorId" | "pondId" | "type" | "source" | "quantity" | "unitSnapshot" | "note" | "externalExecutionId" | "occurredAt" | "createdAt", ExtArgs["result"]["inventoryMovement"]>
+export type InventoryMovementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "itemId" | "activityId" | "actorId" | "pondId" | "type" | "source" | "quantity" | "unitSnapshot" | "note" | "receiptName" | "receiptMime" | "receiptData" | "externalExecutionId" | "occurredAt" | "createdAt", ExtArgs["result"]["inventoryMovement"]>
 export type InventoryMovementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.InventoryMovement$activityArgs<ExtArgs>
@@ -1276,6 +1423,9 @@ export type $InventoryMovementPayload<ExtArgs extends runtime.Types.Extensions.I
     quantity: runtime.Decimal
     unitSnapshot: string
     note: string | null
+    receiptName: string | null
+    receiptMime: string | null
+    receiptData: runtime.Bytes | null
     externalExecutionId: string | null
     occurredAt: Date
     createdAt: Date
@@ -1662,6 +1812,9 @@ export interface InventoryMovementFieldRefs {
   readonly quantity: Prisma.FieldRef<"InventoryMovement", 'Decimal'>
   readonly unitSnapshot: Prisma.FieldRef<"InventoryMovement", 'String'>
   readonly note: Prisma.FieldRef<"InventoryMovement", 'String'>
+  readonly receiptName: Prisma.FieldRef<"InventoryMovement", 'String'>
+  readonly receiptMime: Prisma.FieldRef<"InventoryMovement", 'String'>
+  readonly receiptData: Prisma.FieldRef<"InventoryMovement", 'Bytes'>
   readonly externalExecutionId: Prisma.FieldRef<"InventoryMovement", 'String'>
   readonly occurredAt: Prisma.FieldRef<"InventoryMovement", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"InventoryMovement", 'DateTime'>

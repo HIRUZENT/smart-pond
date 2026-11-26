@@ -26,6 +26,8 @@ const allocationSchema = z.array(
       ),
 
     note: z.string().max(500).default(""),
+    sourceIndex: z.number().int().min(0).max(29).optional(),
+    receiptKey: z.string().max(64).optional(),
   })
 ).max(30, "Maksimal 30 barang dalam satu aktivitas.");
 
@@ -35,7 +37,11 @@ const allocationSchema = z.array(
 
 export type ActivityInventoryAllocation = z.infer<
   typeof allocationSchema
->[number];
+>[number] & {
+  receiptName?: string | null;
+  receiptMime?: string | null;
+  receiptData?: Uint8Array | null;
+};
 
 // =============================================
 // VALIDATE ALLOCATIONS
@@ -199,6 +205,9 @@ export async function applyActivityInventoryAllocations(
         unitSnapshot: item.unit,
 
         note: allocation.note || null,
+        receiptName: allocation.receiptName ?? null,
+        receiptMime: allocation.receiptMime ?? null,
+        receiptData: allocation.receiptData ?? null,
 
         occurredAt: args.activityAt,
       },

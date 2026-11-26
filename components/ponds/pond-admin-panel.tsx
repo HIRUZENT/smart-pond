@@ -445,6 +445,13 @@ export function PondAdminPanel({ ponds }: Props) {
                   </p>
                 </div>
               </div>
+
+              <a
+                href={`/ponds/${pond.id}`}
+                className="mt-4 inline-flex text-xs font-semibold text-blue-700 hover:underline"
+              >
+                Detail kolam & perangkat →
+              </a>
             </div>
           ))}
 

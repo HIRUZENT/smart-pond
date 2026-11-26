@@ -121,3 +121,8 @@ export type InventoryItem = Prisma.InventoryItemModel
  * 
  */
 export type InventoryMovement = Prisma.InventoryMovementModel
+/**
+ * Model OperationalEquipment
+ * 
+ */
+export type OperationalEquipment = Prisma.OperationalEquipmentModel
