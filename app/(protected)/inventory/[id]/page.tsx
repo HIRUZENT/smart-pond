@@ -20,13 +20,8 @@ export default async function InventoryDetailPage({
 
   const user = await requireUser();
 
-  const allowedRoles = [
-    "ADMIN",
-    "MANAGER",
-  ];
-
-  if (!allowedRoles.includes(user.role)) {
-    return null;
+  if (user.role !== "PENGELOLA") {
+    notFound();
   }
 
   const { id } = await params;
@@ -224,10 +219,7 @@ export default async function InventoryDetailPage({
     <InventoryDetail
       item={inventory}
       movements={movements}
-      canManageMaster={
-        user.role === "ADMIN" ||
-        user.role === "MANAGER"
-      }
+      canManageMaster={true}
       defaultDate={defaultDate}
       defaultTime={defaultTime}
     />

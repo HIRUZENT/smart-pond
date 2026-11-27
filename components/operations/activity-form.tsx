@@ -51,7 +51,7 @@ type PondOption = {
 
 type ActivityFormProps = {
   ponds: PondOption[];
-  role: "ADMIN" | "MANAGER";
+  role: "ADMIN" | "PENGELOLA";
   currentUserId: string;
   initialDate: string;
   initialTime: string;
@@ -475,7 +475,7 @@ export function ActivityForm({
                   htmlFor="assignedToId"
                   className={labelClass}
                 >
-                  Petugas Pelaksana Lapangan
+                  Pengelola Pelaksana Lapangan
                 </label>
                 {isAdmin ? (
                   <select

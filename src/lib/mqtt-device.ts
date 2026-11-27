@@ -167,7 +167,10 @@ export async function testMqttConnection(args: {
       clearTimeout(timer);
       finish(new Error(`Koneksi MQTT gagal: ${error.message}`));
     });
-    socket.once("close", () => clearTimeout(timer));
+    socket.once("close", () => {
+      clearTimeout(timer);
+      finish(new Error("Broker menutup koneksi sebelum mengirim CONNACK."));
+    });
   });
 }
 

@@ -32,8 +32,8 @@ async function EditContent({ params }: Props) {
     },
   });
 
-  // Halaman edit hanya untuk akun MANAGER.
-  if (!user || user.role !== "MANAGER") {
+  // Halaman edit hanya untuk akun PENGELOLA.
+  if (!user || user.role !== "PENGELOLA") {
     notFound();
   }
 
@@ -56,7 +56,7 @@ async function EditContent({ params }: Props) {
             name: user.name,
             email: user.email,
             phone: user.phone,
-            role: "MANAGER",
+            role: "PENGELOLA",
             isActive: user.isActive,
           }}
         />

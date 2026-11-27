@@ -21,7 +21,7 @@ import {
   Package,
 } from "lucide-react";
 
-type UserRole = "ADMIN" | "MANAGER";
+type UserRole = "ADMIN" | "PENGELOLA";
 
 type SidebarProps = {
   user: {
@@ -38,37 +38,37 @@ const navigation = [
     title: "Monitoring Kualitas Air",
     href: "/dashboard",
     icon: Waves,
-    roles: ["MANAGER"],
+    roles: ["PENGELOLA"],
   },
   {
     title: "Jadwal & Pengingat",
     href: "/schedules",
     icon: Clock3,
-    roles: ["MANAGER"],
+    roles: ["PENGELOLA"],
   },
   {
     title: "Catat Aktivitas Operasional",
     href: "/operations",
     icon: ClipboardList,
-    roles: ["MANAGER"],
+    roles: ["PENGELOLA"],
   },
   {
     title: "Riwayat Aktivitas",
     href: "/operations/history",
     icon: History,
-    roles: ["ADMIN", "MANAGER"],
+    roles: ["PENGELOLA"],
   },
   {
     title: "Aktivitas & Biaya",
     href: "/expenses",
     icon: CircleDollarSign,
-    roles: ["MANAGER"],
+    roles: ["PENGELOLA"],
   },
   {
     title: "Daftar Persediaan",
     href: "/inventory",
     icon: Package,
-    roles: ["ADMIN", "MANAGER"],
+    roles: ["PENGELOLA"],
   },
   {
     title: "Kelola Pengguna",

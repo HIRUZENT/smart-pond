@@ -28,7 +28,7 @@ function parseDate(value?: string, end = false) {
 }
 
 export default async function ExpensesPage({ searchParams }: Props) {
-  const user = await requireRole("MANAGER");
+  const user = await requireRole("PENGELOLA");
   const params = await searchParams;
   const from = parseDate(params.from);
   const to = parseDate(params.to, true);
@@ -41,9 +41,6 @@ export default async function ExpensesPage({ searchParams }: Props) {
         ...(to ? { lte: to } : {}),
       },
       activity: {
-        pond: {
-          members: { some: { userId: user.id } },
-        },
         ...(query
           ? {
               OR: [

@@ -126,3 +126,8 @@ export type InventoryMovement = Prisma.InventoryMovementModel
  * 
  */
 export type OperationalEquipment = Prisma.OperationalEquipmentModel
+/**
+ * Model ScheduleInventoryAllocation
+ * 
+ */
+export type ScheduleInventoryAllocation = Prisma.ScheduleInventoryAllocationModel

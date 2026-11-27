@@ -17,6 +17,7 @@ export default async function PondMonitoringPage({ params }: Props) {
     where: {
       id,
       isActive: true,
+      isDraft: false,
       ...(user.role === "ADMIN" ? {} : { members: { some: { userId: user.id } } }),
     },
     select: {
@@ -25,7 +26,7 @@ export default async function PondMonitoringPage({ params }: Props) {
       name: true,
       fishSpecies: true,
       devices: {
-        where: { isActive: true },
+        where: { isActive: true, isDraft: false },
         select: { id: true, externalId: true, lastSeenAt: true },
         orderBy: { createdAt: "asc" },
       },

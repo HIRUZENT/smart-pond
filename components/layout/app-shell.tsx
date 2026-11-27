@@ -14,9 +14,11 @@ type User = {
 
 export function AppShell({
   user,
+  unreadCount,
   children,
 }: {
   user: User;
+  unreadCount: number;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -32,6 +34,7 @@ export function AppShell({
       <div className="min-h-dvh lg:ml-[240px]">
         <Topbar
           user={user}
+          unreadCount={unreadCount}
           onMenuClick={() => setOpen(true)}
         />
 

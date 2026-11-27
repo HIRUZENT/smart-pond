@@ -67,7 +67,8 @@ export const ModelName = {
   Expense: 'Expense',
   InventoryItem: 'InventoryItem',
   InventoryMovement: 'InventoryMovement',
-  OperationalEquipment: 'OperationalEquipment'
+  OperationalEquipment: 'OperationalEquipment',
+  ScheduleInventoryAllocation: 'ScheduleInventoryAllocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -132,7 +133,9 @@ export const PondScalarFieldEnum = {
   name: 'name',
   type: 'type',
   fishSpecies: 'fishSpecies',
+  description: 'description',
   isActive: 'isActive',
+  isDraft: 'isDraft',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -160,6 +163,7 @@ export const SensorDeviceScalarFieldEnum = {
   mqttEndpoint: 'mqttEndpoint',
   tokenCiphertext: 'tokenCiphertext',
   isActive: 'isActive',
+  isDraft: 'isDraft',
   lastSeenAt: 'lastSeenAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -204,6 +208,11 @@ export const MaintenanceScheduleScalarFieldEnum = {
   nextRunAt: 'nextRunAt',
   intervalMinutes: 'intervalMinutes',
   isEnabled: 'isEnabled',
+  triggerMode: 'triggerMode',
+  triggerConfig: 'triggerConfig',
+  procedureNote: 'procedureNote',
+  performerName: 'performerName',
+  iterationCount: 'iterationCount',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -352,6 +361,19 @@ export const OperationalEquipmentScalarFieldEnum = {
 export type OperationalEquipmentScalarFieldEnum = (typeof OperationalEquipmentScalarFieldEnum)[keyof typeof OperationalEquipmentScalarFieldEnum]
 
 
+export const ScheduleInventoryAllocationScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  itemId: 'itemId',
+  type: 'type',
+  quantity: 'quantity',
+  unitSnapshot: 'unitSnapshot',
+  createdAt: 'createdAt'
+} as const
+
+export type ScheduleInventoryAllocationScalarFieldEnum = (typeof ScheduleInventoryAllocationScalarFieldEnum)[keyof typeof ScheduleInventoryAllocationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -409,7 +431,8 @@ export const PondOrderByRelevanceFieldEnum = {
   id: 'id',
   code: 'code',
   name: 'name',
-  fishSpecies: 'fishSpecies'
+  fishSpecies: 'fishSpecies',
+  description: 'description'
 } as const
 
 export type PondOrderByRelevanceFieldEnum = (typeof PondOrderByRelevanceFieldEnum)[keyof typeof PondOrderByRelevanceFieldEnum]
@@ -457,10 +480,30 @@ export const WaterThresholdOrderByRelevanceFieldEnum = {
 export type WaterThresholdOrderByRelevanceFieldEnum = (typeof WaterThresholdOrderByRelevanceFieldEnum)[keyof typeof WaterThresholdOrderByRelevanceFieldEnum]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const MaintenanceScheduleOrderByRelevanceFieldEnum = {
   id: 'id',
   pondId: 'pondId',
   title: 'title',
+  triggerMode: 'triggerMode',
+  procedureNote: 'procedureNote',
+  performerName: 'performerName',
   createdById: 'createdById'
 } as const
 
@@ -496,23 +539,6 @@ export const PushDeviceOrderByRelevanceFieldEnum = {
 } as const
 
 export type PushDeviceOrderByRelevanceFieldEnum = (typeof PushDeviceOrderByRelevanceFieldEnum)[keyof typeof PushDeviceOrderByRelevanceFieldEnum]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const OperationalActivityOrderByRelevanceFieldEnum = {
@@ -578,4 +604,14 @@ export const OperationalEquipmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type OperationalEquipmentOrderByRelevanceFieldEnum = (typeof OperationalEquipmentOrderByRelevanceFieldEnum)[keyof typeof OperationalEquipmentOrderByRelevanceFieldEnum]
+
+
+export const ScheduleInventoryAllocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  itemId: 'itemId',
+  unitSnapshot: 'unitSnapshot'
+} as const
+
+export type ScheduleInventoryAllocationOrderByRelevanceFieldEnum = (typeof ScheduleInventoryAllocationOrderByRelevanceFieldEnum)[keyof typeof ScheduleInventoryAllocationOrderByRelevanceFieldEnum]
 

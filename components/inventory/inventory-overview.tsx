@@ -406,7 +406,7 @@ export function InventoryOverview({
 }: InventoryOverviewProps) {
   const isManager =
     role === "ADMIN" ||
-    role === "MANAGER";
+    role === "PENGELOLA";
 
   const [search, setSearch] = useState("");
 

@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Bell,
@@ -24,9 +24,11 @@ type TopbarProps = {
 
 export function Topbar({
   user,
+  unreadCount = 0,
   onMenuClick,
-}: TopbarProps) {
+}: TopbarProps & { unreadCount?: number }) {
   const pathname = usePathname();
+  const router = useRouter();
 
   const [isDropdownOpen, setIsDropdownOpen] =
     useState(false);
@@ -121,6 +123,13 @@ export function Topbar({
     setIsDropdownOpen(false);
   }, [pathname]);
 
+  // Refresh inbox badge periodically so new notifications appear without reload.
+  useEffect(() => {
+    if (user.role !== "PENGELOLA") return;
+    const timer = window.setInterval(() => router.refresh(), 60_000);
+    return () => window.clearInterval(timer);
+  }, [router, user.role]);
+
   return (
     <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-7">
 
@@ -152,14 +161,21 @@ export function Topbar({
         <div className="hidden h-8 w-px bg-slate-200 sm:block" />
 
         {/* NOTIFICATION */}
-        <Link
-          href="/notifications"
-          aria-label="Notifikasi"
-          title="Notifikasi"
-          className="text-slate-800 transition hover:text-blue-600"
-        >
-          <Bell size={20} />
-        </Link>
+        {user.role === "PENGELOLA" && (
+          <Link
+            href="/notifications"
+            aria-label={`Notifikasi${unreadCount > 0 ? `, ${unreadCount} belum dibaca` : ""}`}
+            title="Notifikasi"
+            className="relative text-slate-800 transition hover:text-blue-600"
+          >
+            <Bell size={20} />
+            {unreadCount > 0 && (
+              <span className="absolute -right-2 -top-2 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-none text-white">
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            )}
+          </Link>
+        )}
 
         {/* PROFILE DROPDOWN */}
         <div

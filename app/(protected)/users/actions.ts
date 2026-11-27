@@ -37,7 +37,7 @@ const common = z.object({
       "Format telepon tidak valid"
     ),
 
-  role: z.literal("MANAGER"),
+  role: z.literal("PENGELOLA"),
 
   isActive: z
     .enum(["true", "false"])

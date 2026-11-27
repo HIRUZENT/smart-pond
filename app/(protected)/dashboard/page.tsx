@@ -117,25 +117,13 @@ async function DashboardContent() {
   // 2. PEMBATASAN AKSES KOLAM
   // -------------------------------------------
 
-  // ADMIN:
-  // Melihat seluruh kolam aktif.
-  //
-  // MANAGER:
-  // Hanya melihat kolam yang ditugaskan kepadanya.
+  if (user.role !== "PENGELOLA") {
+    redirect("/users");
+  }
 
-  const pondWhere =
-    user.role === "ADMIN"
-      ? {
-          isActive: true,
-        }
-      : {
-          isActive: true,
-          members: {
-            some: {
-              userId: user.id,
-            },
-          },
-        };
+  // Requirements FR-1: Pengelola memantau seluruh kolam aktif,
+  // bukan hanya kolam yang memiliki relasi penugasan PondMember.
+  const pondWhere = { isActive: true };
 
   // -------------------------------------------
   // 3. AMBIL DATA KOLAM DARI DATABASE
@@ -368,7 +356,7 @@ async function DashboardContent() {
   return (
     <WaterQualityOverview
       ponds={pondData}
-      canCreatePond={user.role === "ADMIN"}
+      canCreatePond={false}
     />
   );
 }

@@ -245,6 +245,7 @@ export type InventoryItemWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
   movements?: Prisma.InventoryMovementListRelationFilter
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationListRelationFilter
 }
 
 export type InventoryItemOrderByWithRelationInput = {
@@ -257,6 +258,7 @@ export type InventoryItemOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   movements?: Prisma.InventoryMovementOrderByRelationAggregateInput
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationOrderByRelationAggregateInput
   _relevance?: Prisma.InventoryItemOrderByRelevanceInput
 }
 
@@ -273,6 +275,7 @@ export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
   movements?: Prisma.InventoryMovementListRelationFilter
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationListRelationFilter
 }, "id" | "name">
 
 export type InventoryItemOrderByWithAggregationInput = {
@@ -315,6 +318,7 @@ export type InventoryItemCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutItemInput
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationCreateNestedManyWithoutItemInput
 }
 
 export type InventoryItemUncheckedCreateInput = {
@@ -327,6 +331,7 @@ export type InventoryItemUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutItemInput
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type InventoryItemUpdateInput = {
@@ -339,6 +344,7 @@ export type InventoryItemUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   movements?: Prisma.InventoryMovementUpdateManyWithoutItemNestedInput
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationUpdateManyWithoutItemNestedInput
 }
 
 export type InventoryItemUncheckedUpdateInput = {
@@ -351,6 +357,7 @@ export type InventoryItemUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutItemNestedInput
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type InventoryItemCreateManyInput = {
@@ -454,6 +461,20 @@ export type InventoryItemUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryItemUpdateToOneWithWhereWithoutMovementsInput, Prisma.InventoryItemUpdateWithoutMovementsInput>, Prisma.InventoryItemUncheckedUpdateWithoutMovementsInput>
 }
 
+export type InventoryItemCreateNestedOneWithoutScheduleAllocationsInput = {
+  create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutScheduleAllocationsInput, Prisma.InventoryItemUncheckedCreateWithoutScheduleAllocationsInput>
+  connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutScheduleAllocationsInput
+  connect?: Prisma.InventoryItemWhereUniqueInput
+}
+
+export type InventoryItemUpdateOneRequiredWithoutScheduleAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutScheduleAllocationsInput, Prisma.InventoryItemUncheckedCreateWithoutScheduleAllocationsInput>
+  connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutScheduleAllocationsInput
+  upsert?: Prisma.InventoryItemUpsertWithoutScheduleAllocationsInput
+  connect?: Prisma.InventoryItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryItemUpdateToOneWithWhereWithoutScheduleAllocationsInput, Prisma.InventoryItemUpdateWithoutScheduleAllocationsInput>, Prisma.InventoryItemUncheckedUpdateWithoutScheduleAllocationsInput>
+}
+
 export type InventoryItemCreateWithoutMovementsInput = {
   id?: string
   name: string
@@ -463,6 +484,7 @@ export type InventoryItemCreateWithoutMovementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationCreateNestedManyWithoutItemInput
 }
 
 export type InventoryItemUncheckedCreateWithoutMovementsInput = {
@@ -474,6 +496,7 @@ export type InventoryItemUncheckedCreateWithoutMovementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type InventoryItemCreateOrConnectWithoutMovementsInput = {
@@ -501,6 +524,7 @@ export type InventoryItemUpdateWithoutMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationUpdateManyWithoutItemNestedInput
 }
 
 export type InventoryItemUncheckedUpdateWithoutMovementsInput = {
@@ -512,6 +536,71 @@ export type InventoryItemUncheckedUpdateWithoutMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scheduleAllocations?: Prisma.ScheduleInventoryAllocationUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type InventoryItemCreateWithoutScheduleAllocationsInput = {
+  id?: string
+  name: string
+  unit: string
+  currentStock?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumStock?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.InventoryMovementCreateNestedManyWithoutItemInput
+}
+
+export type InventoryItemUncheckedCreateWithoutScheduleAllocationsInput = {
+  id?: string
+  name: string
+  unit: string
+  currentStock?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumStock?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type InventoryItemCreateOrConnectWithoutScheduleAllocationsInput = {
+  where: Prisma.InventoryItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryItemCreateWithoutScheduleAllocationsInput, Prisma.InventoryItemUncheckedCreateWithoutScheduleAllocationsInput>
+}
+
+export type InventoryItemUpsertWithoutScheduleAllocationsInput = {
+  update: Prisma.XOR<Prisma.InventoryItemUpdateWithoutScheduleAllocationsInput, Prisma.InventoryItemUncheckedUpdateWithoutScheduleAllocationsInput>
+  create: Prisma.XOR<Prisma.InventoryItemCreateWithoutScheduleAllocationsInput, Prisma.InventoryItemUncheckedCreateWithoutScheduleAllocationsInput>
+  where?: Prisma.InventoryItemWhereInput
+}
+
+export type InventoryItemUpdateToOneWithWhereWithoutScheduleAllocationsInput = {
+  where?: Prisma.InventoryItemWhereInput
+  data: Prisma.XOR<Prisma.InventoryItemUpdateWithoutScheduleAllocationsInput, Prisma.InventoryItemUncheckedUpdateWithoutScheduleAllocationsInput>
+}
+
+export type InventoryItemUpdateWithoutScheduleAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  currentStock?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumStock?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.InventoryMovementUpdateManyWithoutItemNestedInput
+}
+
+export type InventoryItemUncheckedUpdateWithoutScheduleAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  currentStock?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumStock?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutItemNestedInput
 }
 
 
@@ -521,10 +610,12 @@ export type InventoryItemUncheckedUpdateWithoutMovementsInput = {
 
 export type InventoryItemCountOutputType = {
   movements: number
+  scheduleAllocations: number
 }
 
 export type InventoryItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   movements?: boolean | InventoryItemCountOutputTypeCountMovementsArgs
+  scheduleAllocations?: boolean | InventoryItemCountOutputTypeCountScheduleAllocationsArgs
 }
 
 /**
@@ -544,6 +635,13 @@ export type InventoryItemCountOutputTypeCountMovementsArgs<ExtArgs extends runti
   where?: Prisma.InventoryMovementWhereInput
 }
 
+/**
+ * InventoryItemCountOutputType without action
+ */
+export type InventoryItemCountOutputTypeCountScheduleAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduleInventoryAllocationWhereInput
+}
+
 
 export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -555,6 +653,7 @@ export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
   updatedAt?: boolean
   movements?: boolean | Prisma.InventoryItem$movementsArgs<ExtArgs>
+  scheduleAllocations?: boolean | Prisma.InventoryItem$scheduleAllocationsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryItem"]>
 
@@ -574,6 +673,7 @@ export type InventoryItemSelectScalar = {
 export type InventoryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "unit" | "currentStock" | "minimumStock" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["inventoryItem"]>
 export type InventoryItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   movements?: boolean | Prisma.InventoryItem$movementsArgs<ExtArgs>
+  scheduleAllocations?: boolean | Prisma.InventoryItem$scheduleAllocationsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -581,6 +681,7 @@ export type $InventoryItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "InventoryItem"
   objects: {
     movements: Prisma.$InventoryMovementPayload<ExtArgs>[]
+    scheduleAllocations: Prisma.$ScheduleInventoryAllocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -932,6 +1033,7 @@ readonly fields: InventoryItemFieldRefs;
 export interface Prisma__InventoryItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   movements<T extends Prisma.InventoryItem$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  scheduleAllocations<T extends Prisma.InventoryItem$scheduleAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$scheduleAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduleInventoryAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1338,6 +1440,30 @@ export type InventoryItem$movementsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.InventoryMovementScalarFieldEnum | Prisma.InventoryMovementScalarFieldEnum[]
+}
+
+/**
+ * InventoryItem.scheduleAllocations
+ */
+export type InventoryItem$scheduleAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduleInventoryAllocation
+   */
+  select?: Prisma.ScheduleInventoryAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduleInventoryAllocation
+   */
+  omit?: Prisma.ScheduleInventoryAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduleInventoryAllocationInclude<ExtArgs> | null
+  where?: Prisma.ScheduleInventoryAllocationWhereInput
+  orderBy?: Prisma.ScheduleInventoryAllocationOrderByWithRelationInput | Prisma.ScheduleInventoryAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduleInventoryAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduleInventoryAllocationScalarFieldEnum | Prisma.ScheduleInventoryAllocationScalarFieldEnum[]
 }
 
 /**

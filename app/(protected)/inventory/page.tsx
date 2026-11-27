@@ -2,18 +2,14 @@
 import { InventoryOverview } from "@/components/inventory/inventory-overview";
 
 import { requireUser } from "@/src/lib/auth";
+import { redirect } from "next/navigation";
 import { prisma } from "@/src/lib/prisma";
 
 export default async function InventoryPage() {
   const user = await requireUser();
 
-  const allowedRoles = [
-    "ADMIN",
-    "MANAGER",
-  ];
-
-  if (!allowedRoles.includes(user.role)) {
-    return null;
+  if (user.role !== "PENGELOLA") {
+    redirect("/users");
   }
 
   const items = await prisma.inventoryItem.findMany({

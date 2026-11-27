@@ -1,61 +1,35 @@
-
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
-
 import { getCurrentUser } from "@/src/lib/auth";
 import { prisma } from "@/src/lib/prisma";
-import { PondAdminPanel } from "@/components/ponds/pond-admin-panel";
+import { PondList } from "@/components/ponds/pond-list";
 
-async function PondAdminContent() {
+async function PondListContent() {
   await connection();
-
   const user = await getCurrentUser();
-
   if (!user) redirect("/login");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
-  if (user.role !== "ADMIN") {
-    redirect("/dashboard");
-  }
-
-  const [ponds, users] = await Promise.all([
-    prisma.pond.findMany({
-      orderBy: { name: "asc" },
-      include: {
-        members: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                role: true,
-              },
-            },
-          },
-        },
+  const ponds = await prisma.pond.findMany({
+    orderBy: [{ createdAt: "asc" }, { name: "asc" }],
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      type: true,
+      fishSpecies: true,
+      isActive: true,
+      isDraft: true,
+      devices: {
+        where: { isActive: true, isDraft: false },
+        select: { id: true },
       },
-    }),
-
-    prisma.user.findMany({
-      where: {
-        isActive: true,
-        role: {
-          in: ["MANAGER"],
-        },
-      },
-      orderBy: {
-        name: "asc",
-      },
-      select: {
-        id: true,
-        name: true,
-        role: true,
-      },
-    }),
-  ]);
+    },
+  });
 
   return (
-    <PondAdminPanel
+    <PondList
       ponds={ponds.map((pond) => ({
         id: pond.id,
         code: pond.code,
@@ -63,21 +37,17 @@ async function PondAdminContent() {
         type: pond.type,
         fishSpecies: pond.fishSpecies,
         isActive: pond.isActive,
+        isDraft: pond.isDraft,
+        activeDeviceCount: pond.devices.length,
       }))}
     />
   );
 }
 
-export default function PondAdminPage() {
+export default function PondsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="p-6 text-slate-500">
-          Memuat pengelolaan kolam...
-        </div>
-      }
-    >
-      <PondAdminContent />
+    <Suspense fallback={<div className="p-6 text-sm text-slate-600">Memuat daftar kolam...</div>}>
+      <PondListContent />
     </Suspense>
   );
 }

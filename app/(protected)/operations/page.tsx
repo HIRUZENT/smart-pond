@@ -16,17 +16,19 @@ export default async function OperationsPage() {
   if (!user) {
     redirect("/login");
   }
+  if (user.role !== "PENGELOLA") {
+    redirect("/users");
+  }
 
-  // FR-3/FR-4: daftar operasional menampilkan aktivitas lintas kolam.
-  // Kolam aktif dipakai sebagai opsi filter pada daftar.
+  // FR-3/FR-4: daftar dan histori aktivitas lintas kolam tetap tersedia,
+  // termasuk kolam yang sudah dinonaktifkan agar histori tidak hilang.
 
   // 3. AMBIL PILIHAN KOLAM
-  // Hanya kolam aktif yang boleh digunakan
-  // untuk pencatatan aktivitas baru.
+  // Filter histori menampilkan kolam aktif maupun nonaktif.
+  // Form pencatatan baru tetap hanya menawarkan kolam aktif.
 
   const ponds = await prisma.pond.findMany({
-    where: { isActive: true },
-
+    // FR-4 history must remain filterable even after a pond is deactivated.
     select: {
       id: true,
       code: true,
@@ -128,6 +130,7 @@ export default async function OperationsPage() {
           select: {
             id: true,
             type: true,
+            source: true,
             quantity: true,
             unitSnapshot: true,
             receiptName: true,
@@ -283,6 +286,7 @@ export default async function OperationsPage() {
         inventoryMovements: activity.inventoryMovements.map((movement) => ({
           id: movement.id,
           type: movement.type,
+          source: movement.source,
           quantity: Number(movement.quantity.toString()),
           unitSnapshot: movement.unitSnapshot,
           receiptName: movement.receiptName,
@@ -295,12 +299,9 @@ export default async function OperationsPage() {
     });
 
   // 7. ROLE-BASED PERMISSION
-  // Admin dan Pengelola dapat mencatat aktivitas.
-  // Pembatasan kolam tetap dilakukan melalui pondScope.
+  // Seluruh aktivitas operasional dilakukan oleh akun dengan role PENGELOLA.
 
-  const canCreateActivity =
-    user.role === "ADMIN" ||
-    user.role === "MANAGER";
+  const canCreateActivity = user.role === "PENGELOLA";
 
   // 8. RENDER
 

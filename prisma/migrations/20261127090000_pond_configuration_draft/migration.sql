@@ -1,0 +1,6 @@
+ALTER TABLE `Pond`
+  ADD COLUMN `description` TEXT NULL,
+  ADD COLUMN `isDraft` BOOLEAN NOT NULL DEFAULT false;
+
+ALTER TABLE `SensorDevice`
+  ADD COLUMN `isDraft` BOOLEAN NOT NULL DEFAULT false;

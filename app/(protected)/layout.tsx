@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/src/lib/auth";
 import { AppShell } from "@/components/layout/app-shell";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { prisma } from "@/src/lib/prisma";
 
 async function Authenticated({
   children,
@@ -20,8 +21,13 @@ async function Authenticated({
     redirect("/change-password");
   }
 
+  const unreadCount = user.role === "PENGELOLA"
+    ? await prisma.notification.count({ where: { userId: user.id, isRead: false } })
+    : 0;
+
   return (
     <AppShell
+      unreadCount={unreadCount}
       user={{
         name: user.name,
         role: user.role,

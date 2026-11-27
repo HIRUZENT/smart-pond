@@ -68,30 +68,18 @@ async function authorizeInventory() {
     redirect("/login");
   }
 
-  const allowedRoles = [
-    "ADMIN",
-    "MANAGER",
-  ] as const;
-
-  if (!allowedRoles.includes(user.role)) {
-    throw new Error(
-      "Kamu tidak memiliki akses persediaan."
-    );
+  if (user.role !== "PENGELOLA") {
+    throw new Error("Hanya Pengelola yang dapat mengakses persediaan.");
   }
 
   return user;
 }
 
-async function authorizeInventoryManager() {
+async function authorizeInventoryPengelola() {
   const user = await authorizeInventory();
 
-  if (
-    user.role !== "ADMIN" &&
-    user.role !== "MANAGER"
-  ) {
-    throw new Error(
-      "Hanya ADMIN atau MANAGER yang dapat mengelola master barang."
-    );
+  if (user.role !== "PENGELOLA") {
+    throw new Error("Hanya Pengelola yang dapat mengelola master barang.");
   }
 
   return user;
@@ -105,7 +93,7 @@ export async function addInventoryItemAction(
   _previous: InventoryActionState,
   formData: FormData
 ): Promise<InventoryActionState> {
-  await authorizeInventoryManager();
+  await authorizeInventoryPengelola();
 
   const parsed = itemSchema.safeParse({
     name: readText(formData, "name"),
@@ -174,7 +162,7 @@ export async function updateInventoryItemAction(
   _previous: InventoryActionState,
   formData: FormData
 ): Promise<InventoryActionState> {
-  await authorizeInventoryManager();
+  await authorizeInventoryPengelola();
 
   const id = readText(formData, "id");
 

@@ -43,6 +43,7 @@ async function HistoryContent({
   const user = await getCurrentUser();
 
   if (!user) redirect("/login");
+  if (user.role !== "PENGELOLA") redirect("/users");
 
   const pondIds = await getAccessiblePondIds(user);
 
@@ -153,7 +154,7 @@ async function HistoryContent({
           </p>
         </div>
 
-        {user.role !== "ADMIN" && (
+        {(
           <Link
             href="/operations"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0754CC] px-4 text-sm font-medium text-white hover:bg-blue-700"

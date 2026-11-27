@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 
-type UserRole = "ADMIN" | "MANAGER";
+type UserRole = "ADMIN" | "PENGELOLA";
 
 export type UserTableItem = {
   id: string;
@@ -52,7 +52,7 @@ const PAGE_SIZE = 6;
 
 const roleLabels: Record<UserRole, string> = {
   ADMIN: "Admin",
-  MANAGER: "Pengelola Tambak",
+  PENGELOLA: "Pengelola Tambak",
 };
 
 const sortOptions: {

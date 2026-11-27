@@ -33,7 +33,7 @@ type PondOption = { id: string; code: string; name: string };
 type StaffOption = {
   id: string;
   name: string;
-  role: "ADMIN" | "MANAGER" | string;
+  role: "PENGELOLA";
   pondIds: string[];
 };
 type EquipmentOption = { id: string; code: string; name: string; category: string | null; pondId: string };
@@ -46,11 +46,12 @@ type Props = {
   inventoryItems: InventoryItemOption[];
   initialPondId: string;
   alert: AlertContext;
-  role: "ADMIN" | "MANAGER";
+  role: "PENGELOLA";
   currentUserId: string;
 };
 
-type WorkStatus = "PENDING" | "COMPLETED";
+type WorkStatus = "PENDING" | "IN_PROGRESS" | "COMPLETED";
+type ActivityType = "FEEDING" | "WATER_CHANGE" | "WATER_ADDITION" | "AERATOR" | "CLEANING" | "FOLLOW_UP" | "OTHER";
 
 const initialState: ActivityFormState = { error: null, success: null };
 const inputClass = "h-11 w-full rounded-lg border border-[#CBD3E7] bg-white px-3.5 text-sm font-medium text-[#1F2937] outline-none transition placeholder:text-[#94A3B8] focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50";
@@ -78,7 +79,7 @@ function SectionHeader({ number, title, description, icon }: { number: number; t
 function SubmitButtons() {
   const { pending } = useFormStatus();
   return <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
-    <button type="submit" name="recordState" value="DRAFT" disabled={pending} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#CBD3E7] bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+    <button type="submit" name="recordState" value="DRAFT" formNoValidate disabled={pending} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#CBD3E7] bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
       {pending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}Simpan sebagai Draf
     </button>
     <button type="submit" name="recordState" value="SUBMITTED" disabled={pending} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0754CC] px-5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50">
@@ -89,14 +90,15 @@ function SubmitButtons() {
 
 export function ActivityEntryForm({
   ponds, staff, equipment, telemetryByPond: _telemetryByPond, inventoryItems,
-  initialPondId, alert, role: _role, currentUserId: _currentUserId,
+  initialPondId, alert, role: _role, currentUserId,
 }: Props) {
   const [state, formAction] = useActionState(saveActivityAction, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const [selectedPondId, setSelectedPondId] = useState(initialPondId || ponds[0]?.id || "");
   const [assigneeType, setAssigneeType] = useState<"STAFF" | "EQUIPMENT">("STAFF");
-  const [assigneeId, setAssigneeId] = useState("");
+  const [assigneeId, setAssigneeId] = useState(currentUserId);
   const [status, setStatus] = useState<WorkStatus>("PENDING");
+  const [activityType, setActivityType] = useState<ActivityType>(alert ? "FOLLOW_UP" : "FEEDING");
   const [activityDate, setActivityDate] = useState("");
   const [activityTime, setActivityTime] = useState("");
   const [performedDate, setPerformedDate] = useState("");
@@ -104,14 +106,14 @@ export function ActivityEntryForm({
   const [receiptName, setReceiptName] = useState("");
   const [allocations, setAllocations] = useState<InventoryAllocationValue[]>([]);
 
-  // Pengelola adalah pengguna dengan role MANAGER.
+  // Pengelola adalah pengguna dengan role PENGELOLA.
   // Pengelola hanya ditampilkan jika sudah terdaftar
   // sebagai anggota pada kolam yang sedang dipilih.
   const availableStaff = useMemo(
     () =>
       staff.filter(
         (member) =>
-          member.role === "MANAGER" &&
+          member.role === "PENGELOLA" &&
           member.pondIds.includes(selectedPondId)
       ),
     [staff, selectedPondId]
@@ -155,8 +157,9 @@ export function ActivityEntryForm({
       const now = getWibNow();
       setSelectedPondId(initialPondId || ponds[0]?.id || "");
       setStatus("PENDING");
+      setActivityType(alert ? "FOLLOW_UP" : "FEEDING");
       setAssigneeType("STAFF");
-      setAssigneeId("");
+      setAssigneeId(currentUserId);
       setActivityDate(now.date);
       setActivityTime(now.time);
       setPerformedDate("");
@@ -164,15 +167,15 @@ export function ActivityEntryForm({
       setReceiptName("");
       setAllocations([]);
     }
-  }, [state, initialPondId, ponds]);
+  }, [state, initialPondId, ponds, currentUserId, alert]);
 
   useEffect(() => {
-    if (status === "COMPLETED") {
+    if (activityType !== "FOLLOW_UP" || status !== "PENDING") {
       const now = getWibNow();
       setPerformedDate((value) => value || activityDate || now.date);
       setPerformedTime((value) => value || activityTime || now.time);
     }
-  }, [status, activityDate, activityTime]);
+  }, [activityType, status, activityDate, activityTime]);
 
   if (ponds.length === 0) {
     return <div className="mx-auto max-w-[1100px] rounded-xl border border-[#CBD3E7] bg-white p-10 text-center shadow-sm">
@@ -184,16 +187,16 @@ export function ActivityEntryForm({
   }
 
   return <form ref={formRef} action={formAction} className="mx-auto w-full max-w-[1180px] space-y-4 pb-24">
-    <input type="hidden" name="type" value="FOLLOW_UP" />
+    <input type="hidden" name="type" value={activityType} />
     <input type="hidden" name="status" value={status} />
     <input type="hidden" name="alertId" value={alert?.id ?? ""} />
     {alert && <input type="hidden" name="pondId" value={selectedPondId} />}
     <input type="hidden" name="assignedToId" value={assigneeType === "STAFF" ? assigneeId : ""} />
     <input type="hidden" name="assignedEquipmentId" value={assigneeType === "EQUIPMENT" ? assigneeId : ""} />
-    <input type="hidden" name="performedById" value={status === "COMPLETED" && assigneeType === "STAFF" ? assigneeId : ""} />
+    <input type="hidden" name="performedById" value={(activityType !== "FOLLOW_UP" || status !== "PENDING") && assigneeType === "STAFF" ? assigneeId : ""} />
 
     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-      <div><h1 className="text-xl font-bold tracking-tight text-[#1F2937]">Catat Aktivitas Operasional</h1><p className="mt-1 text-sm text-slate-500">Lengkapi data kegiatan, petugas, dan mutasi barang operasional kolam.</p></div>
+      <div><h1 className="text-xl font-bold tracking-tight text-[#1F2937]">Catat Aktivitas Operasional</h1><p className="mt-1 text-sm text-slate-500">Lengkapi data kegiatan, pengelola, dan mutasi barang operasional kolam.</p></div>
       <Link href="/operations" className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-blue-600"><ArrowLeft size={16} />Kembali ke daftar aktivitas</Link>
     </div>
 
@@ -202,13 +205,31 @@ export function ActivityEntryForm({
     <section className="rounded-xl border border-[#CBD3E7] bg-white p-5 shadow-sm">
       <SectionHeader number={1} title="Data Utama Aktivitas Tambak" icon={<ClipboardList size={17} />} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <label className={labelClass}>Jenis Aktivitas <span className="text-red-500">*</span></label>
+          <select
+            value={activityType}
+            onChange={(event) => setActivityType(event.target.value as ActivityType)}
+            disabled={Boolean(alert)}
+            className={inputClass}
+          >
+            <option value="FEEDING">Pemberian Pakan</option>
+            <option value="WATER_CHANGE">Pergantian Air</option>
+            <option value="WATER_ADDITION">Penambahan Air</option>
+            <option value="AERATOR">Penggunaan Aerator</option>
+            <option value="CLEANING">Pembersihan Kolam</option>
+            <option value="FOLLOW_UP">Tindak Lanjut Pengingat</option>
+            <option value="OTHER">Aktivitas Lainnya</option>
+          </select>
+          {alert && <p className="mt-1 text-[11px] text-slate-500">Jenis aktivitas ditetapkan sebagai tindak lanjut dari pengingat.</p>}
+        </div>
         <div className="md:col-span-2">
           <label className={labelClass}>Nama Tindakan <span className="text-red-500">*</span></label>
-          <input name="description" minLength={2} maxLength={5000} placeholder="Contoh: Penggantian Air Darurat TDS Kolam 4 & Aerasi Ekstra" className={inputClass} />
+          <input name="description" required minLength={2} maxLength={5000} placeholder="Contoh: Penggantian Air Darurat TDS Kolam 4 & Aerasi Ekstra" className={inputClass} />
         </div>
         <div className="md:col-span-2">
           <label className={labelClass}>Pilih Kolam Sasaran <span className="text-red-500">*</span></label>
-          <select name="pondId" value={selectedPondId} onChange={(event) => { setSelectedPondId(event.target.value); setAssigneeId(""); setStatus("PENDING"); }} required disabled={Boolean(alert)} className={inputClass}>
+          <select name="pondId" value={selectedPondId} onChange={(event) => { setSelectedPondId(event.target.value); setAssigneeId(currentUserId); setStatus("PENDING"); }} required disabled={Boolean(alert)} className={inputClass}>
             {ponds.map((pond) => <option key={pond.id} value={pond.id}>{pond.name} · {pond.code}</option>)}
           </select>
           {alert && <p className="mt-1 text-[11px] text-slate-500">Kolam mengikuti kolam dari pengingat.</p>}
@@ -221,13 +242,13 @@ export function ActivityEntryForm({
           <label className={labelClass}>Waktu / Jam Mulai <span className="text-red-500">*</span></label>
           <div className="relative"><Clock3 size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input type="time" name="activityTime" value={activityTime} onChange={(event) => setActivityTime(event.target.value)} required className={`${inputClass} pl-9`} /></div>
         </div>
-        <div className="md:col-span-2">
+        {activityType === "FOLLOW_UP" && <div className="md:col-span-2">
           <label className={labelClass}>Arahan Tindakan / Instruksi SOP <span className="text-red-500">*</span></label>
-          <textarea name="instruction" minLength={2} maxLength={5000} placeholder="Tuliskan instruksi kerja dan SOP yang harus dilakukan petugas lapangan..." className={textareaClass} />
-        </div>
+          <textarea name="instruction" required minLength={2} maxLength={5000} placeholder="Tuliskan instruksi kerja dan SOP yang harus dilakukan pengelola..." className={textareaClass} />
+        </div>}
         <div className="md:col-span-2">
           <label className={labelClass}>
-            Petugas Pelaksana Lapangan / Alat{" "}
+            Pengelola Pelaksana / Alat{" "}
             <span className="text-red-500">*</span>
           </label>
 
@@ -253,7 +274,10 @@ export function ActivityEntryForm({
                       ? availableStaff
                       : availableEquipment;
 
-                  setAssigneeId(nextOptions[0]?.id ?? "");
+                  const preferredId = nextType === "STAFF"
+                    ? availableStaff.find((member) => member.id === currentUserId)?.id
+                    : undefined;
+                  setAssigneeId(preferredId ?? nextOptions[0]?.id ?? "");
 
                   if (
                     status === "COMPLETED" &&
@@ -265,7 +289,7 @@ export function ActivityEntryForm({
                 className={inputClass}
               >
                 <option value="STAFF">
-                  Petugas Lapangan (Pengelola)
+                  Pengelola (Pengelola)
                 </option>
 
                 <option value="EQUIPMENT">
@@ -324,7 +348,7 @@ export function ActivityEntryForm({
           {assigneeOptions.length === 0 && (
             <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-700">
               {assigneeType === "STAFF"
-                ? "Belum ada pengelola aktif yang terdaftar sebagai anggota pada kolam ini. Tambahkan pengelola melalui Manajemen Anggota Kolam terlebih dahulu."
+                ? "Belum ada akun Pengelola aktif yang dapat dipilih."
                 : "Belum ada alat operasional aktif yang terdaftar pada kolam ini. Daftarkan alat operasional terlebih dahulu."}
             </div>
           )}
@@ -336,20 +360,21 @@ export function ActivityEntryForm({
           </p>
         </div>
 
-        <div className="md:col-span-2">
-          <label className={labelClass}>Status Penanganan Lapangan Saat Ini <span className="text-red-500">*</span></label>
-          <div className="grid max-w-[460px] grid-cols-2 gap-2">
-            <button type="button" disabled={!assigneeId} onClick={() => setStatus("COMPLETED")} aria-pressed={status === "COMPLETED"} className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${status === "COMPLETED" ? "border-emerald-500 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300"}`}><CheckCircle2 size={15} />Selesai</button>
+        {activityType === "FOLLOW_UP" && <div className="md:col-span-2">
+          <label className={labelClass}>Status Tindak Lanjut <span className="text-red-500">*</span></label>
+          <div className="grid max-w-[680px] grid-cols-1 gap-2 sm:grid-cols-3">
             <button type="button" onClick={() => setStatus("PENDING")} aria-pressed={status === "PENDING"} className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border text-xs font-semibold transition ${status === "PENDING" ? "border-blue-500 bg-blue-50 text-blue-700 ring-1 ring-blue-100" : "border-slate-200 bg-white text-slate-600 hover:border-blue-300"}`}><Clock3 size={15} />Untuk Dilakukan</button>
+            <button type="button" disabled={!assigneeId} onClick={() => setStatus("IN_PROGRESS")} aria-pressed={status === "IN_PROGRESS"} className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border text-xs font-semibold transition disabled:opacity-40 ${status === "IN_PROGRESS" ? "border-amber-500 bg-amber-50 text-amber-700 ring-1 ring-amber-100" : "border-slate-200 bg-white text-slate-600 hover:border-amber-300"}`}><Clock3 size={15} />Sedang Dilakukan</button>
+            <button type="button" disabled={!assigneeId} onClick={() => setStatus("COMPLETED")} aria-pressed={status === "COMPLETED"} className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border text-xs font-semibold transition disabled:opacity-40 ${status === "COMPLETED" ? "border-emerald-500 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300"}`}><CheckCircle2 size={15} />Selesai</button>
           </div>
-        </div>
-        {status === "COMPLETED" && <div className="md:col-span-2 rounded-lg border border-emerald-100 bg-emerald-50/60 p-4">
-          <p className="mb-3 text-xs font-bold text-emerald-800">Waktu Selesai Dilakukan</p>
+        </div>}
+        {(activityType !== "FOLLOW_UP" || status !== "PENDING") && <div className="md:col-span-2 rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+          <p className="mb-3 text-xs font-bold text-slate-800">{activityType === "FOLLOW_UP" ? "Waktu Pelaksanaan Tindak Lanjut" : "Informasi Pelaksanaan Aktivitas"}</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div><label className={labelClass}>Tanggal Selesai <span className="text-red-500">*</span></label><input type="date" name="performedDate" value={performedDate} onChange={(event) => setPerformedDate(event.target.value)} required className={inputClass} /></div>
-            <div><label className={labelClass}>Jam Selesai <span className="text-red-500">*</span></label><input type="time" name="performedTime" value={performedTime} onChange={(event) => setPerformedTime(event.target.value)} required className={inputClass} /></div>
+            <div><label className={labelClass}>Tanggal Pelaksanaan <span className="text-red-500">*</span></label><input type="date" name="performedDate" value={performedDate} onChange={(event) => setPerformedDate(event.target.value)} required className={inputClass} /></div>
+            <div><label className={labelClass}>Jam Pelaksanaan <span className="text-red-500">*</span></label><input type="time" name="performedTime" value={performedTime} onChange={(event) => setPerformedTime(event.target.value)} required className={inputClass} /></div>
           </div>
-          <div className="mt-3"><label className={labelClass}>Hasil Tindakan <span className="text-red-500">*</span></label><textarea name="result" required minLength={2} maxLength={5000} placeholder="Tuliskan hasil dan kondisi kolam setelah tindakan..." className={textareaClass} /></div>
+          {activityType === "FOLLOW_UP" && status === "COMPLETED" && <div className="mt-3"><label className={labelClass}>Hasil Tindakan <span className="text-red-500">*</span></label><textarea name="result" required minLength={2} maxLength={5000} placeholder="Tuliskan hasil dan kondisi kolam setelah tindakan..." className={textareaClass} /></div>}
         </div>}
       </div>
     </section>
@@ -368,7 +393,7 @@ export function ActivityEntryForm({
         <div><label className={labelClass}>Tanggal Pengeluaran</label><input type="date" name="expenseDate" className={inputClass} /></div>
         <div><label className={labelClass}>Waktu Pengeluaran</label><input type="time" name="expenseTime" className={inputClass} /></div>
         <div className="md:col-span-2"><label className={labelClass}>Keterangan Pengeluaran</label><textarea name="expenseDescription" maxLength={5000} rows={2} placeholder="Keterangan biaya tambahan..." className={textareaClass} /></div>
-        <div className="md:col-span-2"><label className={labelClass}>Bukti / Lampiran Transaksi</label><label className="flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 text-center hover:border-blue-400 hover:bg-blue-50"><FileUp size={19} className="text-blue-600" /><span className="text-xs font-semibold text-slate-700">{receiptName || "Unggah bukti / struk"}</span><span className="text-[10px] text-slate-500">JPG, PNG, atau PDF · maksimal 650 KB</span><input type="file" name="receipt" accept="image/jpeg,image/png,application/pdf" className="sr-only" onChange={(event) => setReceiptName(event.target.files?.[0]?.name ?? "")} /></label>{receiptName && <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-700"><FileCheck size={14} />{receiptName}</p>}</div>
+        <div className="md:col-span-2"><label className={labelClass}>Bukti / Lampiran Transaksi</label><label className="flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 text-center hover:border-blue-400 hover:bg-blue-50"><FileUp size={19} className="text-blue-600" /><span className="text-xs font-semibold text-slate-700">{receiptName || "Unggah bukti / struk"}</span><span className="text-[10px] text-slate-500">JPG, PNG, atau PDF · maksimal 5 MB</span><input type="file" name="receipt" accept="image/jpeg,image/png,application/pdf" className="sr-only" onChange={(event) => setReceiptName(event.target.files?.[0]?.name ?? "")} /></label>{receiptName && <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-700"><FileCheck size={14} />{receiptName}</p>}</div>
       </div>
     </section>
 

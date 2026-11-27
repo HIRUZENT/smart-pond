@@ -29,11 +29,11 @@ type EditableUser = {
   name: string;
   email: string | null;
   phone: string | null;
-  role: "MANAGER";
+  role: "PENGELOLA";
   isActive: boolean;
 };
 
-type UserRole = "MANAGER";
+type UserRole = "PENGELOLA";
 
 const inputClass =
   "h-10 w-full rounded-md border border-[#cbd3e7] " +
@@ -46,7 +46,7 @@ const labelClass =
 
 const roleOptions = [
   {
-    value: "MANAGER",
+    value: "PENGELOLA",
     title: "Pengelola Tambak",
     tags: [
       "Monitoring Kualitas Air",
@@ -100,7 +100,7 @@ export function UserForm({
   >(boundAction, { error: null });
 
   const [role, setRole] = useState<UserRole>(
-    user?.role ?? "MANAGER"
+    user?.role ?? "PENGELOLA"
   );
 
   const [email, setEmail] = useState(

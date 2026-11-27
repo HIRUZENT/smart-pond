@@ -56,11 +56,11 @@ async function NewPondContent() {
         </div>
 
         <Link
-          href="/dashboard"
+          href="/ponds"
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600"
         >
           <ArrowLeft size={16} />
-          Kembali ke Monitoring
+          Kembali ke Daftar Kolam
         </Link>
       </section>
 

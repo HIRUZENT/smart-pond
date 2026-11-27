@@ -13,7 +13,7 @@ const schema = z.object({
   currentPassword: z.string().min(1).max(72),
   newPassword: z
     .string()
-    .min(8, "Kata sandi baru minimal 8 karakter.")
+    .min(12, "Kata sandi baru minimal 12 karakter.")
     .max(72, "Kata sandi maksimal 72 byte.")
     .regex(/[a-z]/, "Kata sandi harus memiliki huruf kecil.")
     .regex(/[A-Z]/, "Kata sandi harus memiliki huruf kapital.")

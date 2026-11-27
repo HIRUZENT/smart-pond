@@ -34,13 +34,13 @@ export function ChangePasswordForm() {
         <label htmlFor="newPassword" className="mb-1.5 block text-sm font-medium text-slate-700">
           Kata Sandi Baru
         </label>
-        <input id="newPassword" name="newPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={72} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
+        <input id="newPassword" name="newPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={72} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
       </div>
       <div>
         <label htmlFor="confirmPassword" className="mb-1.5 block text-sm font-medium text-slate-700">
           Konfirmasi Kata Sandi Baru
         </label>
-        <input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={72} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
+        <input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={72} className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
       </div>
       {state.error && (
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -48,7 +48,7 @@ export function ChangePasswordForm() {
         </p>
       )}
       <div className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-3 text-xs leading-5 text-slate-700">
-        Kata sandi baru minimal 8 karakter dan harus memuat huruf kecil, huruf kapital, angka, serta simbol.
+        Kata sandi baru minimal 12 karakter dan harus memuat huruf kecil, huruf kapital, angka, serta simbol.
       </div>
       <SubmitButton />
     </form>

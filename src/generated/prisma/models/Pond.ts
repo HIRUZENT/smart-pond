@@ -30,7 +30,9 @@ export type PondMinAggregateOutputType = {
   name: string | null
   type: $Enums.PondType | null
   fishSpecies: string | null
+  description: string | null
   isActive: boolean | null
+  isDraft: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,7 +43,9 @@ export type PondMaxAggregateOutputType = {
   name: string | null
   type: $Enums.PondType | null
   fishSpecies: string | null
+  description: string | null
   isActive: boolean | null
+  isDraft: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,7 +56,9 @@ export type PondCountAggregateOutputType = {
   name: number
   type: number
   fishSpecies: number
+  description: number
   isActive: number
+  isDraft: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -65,7 +71,9 @@ export type PondMinAggregateInputType = {
   name?: true
   type?: true
   fishSpecies?: true
+  description?: true
   isActive?: true
+  isDraft?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,7 +84,9 @@ export type PondMaxAggregateInputType = {
   name?: true
   type?: true
   fishSpecies?: true
+  description?: true
   isActive?: true
+  isDraft?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,7 +97,9 @@ export type PondCountAggregateInputType = {
   name?: true
   type?: true
   fishSpecies?: true
+  description?: true
   isActive?: true
+  isDraft?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -171,7 +183,9 @@ export type PondGroupByOutputType = {
   name: string
   type: $Enums.PondType
   fishSpecies: string | null
+  description: string | null
   isActive: boolean
+  isDraft: boolean
   createdAt: Date
   updatedAt: Date
   _count: PondCountAggregateOutputType | null
@@ -203,7 +217,9 @@ export type PondWhereInput = {
   name?: Prisma.StringFilter<"Pond"> | string
   type?: Prisma.EnumPondTypeFilter<"Pond"> | $Enums.PondType
   fishSpecies?: Prisma.StringNullableFilter<"Pond"> | string | null
+  description?: Prisma.StringNullableFilter<"Pond"> | string | null
   isActive?: Prisma.BoolFilter<"Pond"> | boolean
+  isDraft?: Prisma.BoolFilter<"Pond"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Pond"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pond"> | Date | string
   members?: Prisma.PondMemberListRelationFilter
@@ -223,7 +239,9 @@ export type PondOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   fishSpecies?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDraft?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   members?: Prisma.PondMemberOrderByRelationAggregateInput
@@ -247,7 +265,9 @@ export type PondWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Pond"> | string
   type?: Prisma.EnumPondTypeFilter<"Pond"> | $Enums.PondType
   fishSpecies?: Prisma.StringNullableFilter<"Pond"> | string | null
+  description?: Prisma.StringNullableFilter<"Pond"> | string | null
   isActive?: Prisma.BoolFilter<"Pond"> | boolean
+  isDraft?: Prisma.BoolFilter<"Pond"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Pond"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pond"> | Date | string
   members?: Prisma.PondMemberListRelationFilter
@@ -267,7 +287,9 @@ export type PondOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   fishSpecies?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDraft?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PondCountOrderByAggregateInput
@@ -284,7 +306,9 @@ export type PondScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Pond"> | string
   type?: Prisma.EnumPondTypeWithAggregatesFilter<"Pond"> | $Enums.PondType
   fishSpecies?: Prisma.StringNullableWithAggregatesFilter<"Pond"> | string | null
+  description?: Prisma.StringNullableWithAggregatesFilter<"Pond"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Pond"> | boolean
+  isDraft?: Prisma.BoolWithAggregatesFilter<"Pond"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Pond"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Pond"> | Date | string
 }
@@ -295,7 +319,9 @@ export type PondCreateInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -315,7 +341,9 @@ export type PondUncheckedCreateInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -335,7 +363,9 @@ export type PondUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -355,7 +385,9 @@ export type PondUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -375,7 +407,9 @@ export type PondCreateManyInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -386,7 +420,9 @@ export type PondUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -397,7 +433,9 @@ export type PondUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -414,7 +452,9 @@ export type PondCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   fishSpecies?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDraft?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -425,7 +465,9 @@ export type PondMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   fishSpecies?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDraft?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -436,7 +478,9 @@ export type PondMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   fishSpecies?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDraft?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -589,7 +633,9 @@ export type PondCreateWithoutMembersInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   devices?: Prisma.SensorDeviceCreateNestedManyWithoutPondInput
@@ -608,7 +654,9 @@ export type PondUncheckedCreateWithoutMembersInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   devices?: Prisma.SensorDeviceUncheckedCreateNestedManyWithoutPondInput
@@ -643,7 +691,9 @@ export type PondUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   devices?: Prisma.SensorDeviceUpdateManyWithoutPondNestedInput
@@ -662,7 +712,9 @@ export type PondUncheckedUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   devices?: Prisma.SensorDeviceUncheckedUpdateManyWithoutPondNestedInput
@@ -681,7 +733,9 @@ export type PondCreateWithoutDevicesInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -700,7 +754,9 @@ export type PondUncheckedCreateWithoutDevicesInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -735,7 +791,9 @@ export type PondUpdateWithoutDevicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -754,7 +812,9 @@ export type PondUncheckedUpdateWithoutDevicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -773,7 +833,9 @@ export type PondCreateWithoutReadingsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -792,7 +854,9 @@ export type PondUncheckedCreateWithoutReadingsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -827,7 +891,9 @@ export type PondUpdateWithoutReadingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -846,7 +912,9 @@ export type PondUncheckedUpdateWithoutReadingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -865,7 +933,9 @@ export type PondCreateWithoutThresholdsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -884,7 +954,9 @@ export type PondUncheckedCreateWithoutThresholdsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -919,7 +991,9 @@ export type PondUpdateWithoutThresholdsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -938,7 +1012,9 @@ export type PondUncheckedUpdateWithoutThresholdsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -957,7 +1033,9 @@ export type PondCreateWithoutSchedulesInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -976,7 +1054,9 @@ export type PondUncheckedCreateWithoutSchedulesInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -1011,7 +1091,9 @@ export type PondUpdateWithoutSchedulesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -1030,7 +1112,9 @@ export type PondUncheckedUpdateWithoutSchedulesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -1049,7 +1133,9 @@ export type PondCreateWithoutAlertsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -1068,7 +1154,9 @@ export type PondUncheckedCreateWithoutAlertsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -1103,7 +1191,9 @@ export type PondUpdateWithoutAlertsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -1122,7 +1212,9 @@ export type PondUncheckedUpdateWithoutAlertsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -1141,7 +1233,9 @@ export type PondCreateWithoutActivitiesInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -1160,7 +1254,9 @@ export type PondUncheckedCreateWithoutActivitiesInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -1195,7 +1291,9 @@ export type PondUpdateWithoutActivitiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -1214,7 +1312,9 @@ export type PondUncheckedUpdateWithoutActivitiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -1233,7 +1333,9 @@ export type PondCreateWithoutInventoryMovementsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -1252,7 +1354,9 @@ export type PondUncheckedCreateWithoutInventoryMovementsInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -1287,7 +1391,9 @@ export type PondUpdateWithoutInventoryMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -1306,7 +1412,9 @@ export type PondUncheckedUpdateWithoutInventoryMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -1325,7 +1433,9 @@ export type PondCreateWithoutOperationalEquipmentInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberCreateNestedManyWithoutPondInput
@@ -1344,7 +1454,9 @@ export type PondUncheckedCreateWithoutOperationalEquipmentInput = {
   name: string
   type: $Enums.PondType
   fishSpecies?: string | null
+  description?: string | null
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.PondMemberUncheckedCreateNestedManyWithoutPondInput
@@ -1379,7 +1491,9 @@ export type PondUpdateWithoutOperationalEquipmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUpdateManyWithoutPondNestedInput
@@ -1398,7 +1512,9 @@ export type PondUncheckedUpdateWithoutOperationalEquipmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumPondTypeFieldUpdateOperationsInput | $Enums.PondType
   fishSpecies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDraft?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.PondMemberUncheckedUpdateManyWithoutPondNestedInput
@@ -1520,7 +1636,9 @@ export type PondSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   type?: boolean
   fishSpecies?: boolean
+  description?: boolean
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   members?: boolean | Prisma.Pond$membersArgs<ExtArgs>
@@ -1543,12 +1661,14 @@ export type PondSelectScalar = {
   name?: boolean
   type?: boolean
   fishSpecies?: boolean
+  description?: boolean
   isActive?: boolean
+  isDraft?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PondOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "type" | "fishSpecies" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["pond"]>
+export type PondOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "type" | "fishSpecies" | "description" | "isActive" | "isDraft" | "createdAt" | "updatedAt", ExtArgs["result"]["pond"]>
 export type PondInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.Pond$membersArgs<ExtArgs>
   devices?: boolean | Prisma.Pond$devicesArgs<ExtArgs>
@@ -1581,7 +1701,9 @@ export type $PondPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string
     type: $Enums.PondType
     fishSpecies: string | null
+    description: string | null
     isActive: boolean
+    isDraft: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["pond"]>
@@ -1967,7 +2089,9 @@ export interface PondFieldRefs {
   readonly name: Prisma.FieldRef<"Pond", 'String'>
   readonly type: Prisma.FieldRef<"Pond", 'PondType'>
   readonly fishSpecies: Prisma.FieldRef<"Pond", 'String'>
+  readonly description: Prisma.FieldRef<"Pond", 'String'>
   readonly isActive: Prisma.FieldRef<"Pond", 'Boolean'>
+  readonly isDraft: Prisma.FieldRef<"Pond", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Pond", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Pond", 'DateTime'>
 }

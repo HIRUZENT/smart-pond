@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -198,7 +199,14 @@ export function WaterQualityOverview({
   ponds,
   canCreatePond,
 }: Props) {
+  const router = useRouter();
   const [filter, setFilter] = useState<FilterType>("ALL");
+
+  // FR-1.7: refresh pembacaan terbaru secara berkala saat halaman terbuka.
+  useEffect(() => {
+    const timer = window.setInterval(() => router.refresh(), 30_000);
+    return () => window.clearInterval(timer);
+  }, [router]);
   const [search, setSearch] = useState("");
 
   const statistics = useMemo(() => {

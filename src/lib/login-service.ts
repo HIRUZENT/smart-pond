@@ -24,7 +24,7 @@ type LoginResult =
     user: {
       id: string;
       name: string;
-      role: "ADMIN" | "MANAGER";
+      role: "ADMIN" | "PENGELOLA";
       mustChangePassword: boolean;
     };
   }

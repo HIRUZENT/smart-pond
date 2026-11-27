@@ -413,7 +413,8 @@ export const ModelName = {
   Expense: 'Expense',
   InventoryItem: 'InventoryItem',
   InventoryMovement: 'InventoryMovement',
-  OperationalEquipment: 'OperationalEquipment'
+  OperationalEquipment: 'OperationalEquipment',
+  ScheduleInventoryAllocation: 'ScheduleInventoryAllocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -429,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "loginThrottle" | "pond" | "pondMember" | "sensorDevice" | "waterReading" | "waterThreshold" | "maintenanceSchedule" | "alert" | "notification" | "pushDevice" | "operationalActivity" | "expense" | "inventoryItem" | "inventoryMovement" | "operationalEquipment"
+    modelProps: "user" | "session" | "loginThrottle" | "pond" | "pondMember" | "sensorDevice" | "waterReading" | "waterThreshold" | "maintenanceSchedule" | "alert" | "notification" | "pushDevice" | "operationalActivity" | "expense" | "inventoryItem" | "inventoryMovement" | "operationalEquipment" | "scheduleInventoryAllocation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1555,6 +1556,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ScheduleInventoryAllocation: {
+      payload: Prisma.$ScheduleInventoryAllocationPayload<ExtArgs>
+      fields: Prisma.ScheduleInventoryAllocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ScheduleInventoryAllocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ScheduleInventoryAllocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>
+        }
+        findFirst: {
+          args: Prisma.ScheduleInventoryAllocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ScheduleInventoryAllocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>
+        }
+        findMany: {
+          args: Prisma.ScheduleInventoryAllocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>[]
+        }
+        create: {
+          args: Prisma.ScheduleInventoryAllocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>
+        }
+        createMany: {
+          args: Prisma.ScheduleInventoryAllocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ScheduleInventoryAllocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>
+        }
+        update: {
+          args: Prisma.ScheduleInventoryAllocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.ScheduleInventoryAllocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ScheduleInventoryAllocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ScheduleInventoryAllocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduleInventoryAllocationPayload>
+        }
+        aggregate: {
+          args: Prisma.ScheduleInventoryAllocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateScheduleInventoryAllocation>
+        }
+        groupBy: {
+          args: Prisma.ScheduleInventoryAllocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ScheduleInventoryAllocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ScheduleInventoryAllocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ScheduleInventoryAllocationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1640,7 +1707,9 @@ export const PondScalarFieldEnum = {
   name: 'name',
   type: 'type',
   fishSpecies: 'fishSpecies',
+  description: 'description',
   isActive: 'isActive',
+  isDraft: 'isDraft',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1668,6 +1737,7 @@ export const SensorDeviceScalarFieldEnum = {
   mqttEndpoint: 'mqttEndpoint',
   tokenCiphertext: 'tokenCiphertext',
   isActive: 'isActive',
+  isDraft: 'isDraft',
   lastSeenAt: 'lastSeenAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1712,6 +1782,11 @@ export const MaintenanceScheduleScalarFieldEnum = {
   nextRunAt: 'nextRunAt',
   intervalMinutes: 'intervalMinutes',
   isEnabled: 'isEnabled',
+  triggerMode: 'triggerMode',
+  triggerConfig: 'triggerConfig',
+  procedureNote: 'procedureNote',
+  performerName: 'performerName',
+  iterationCount: 'iterationCount',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1860,6 +1935,19 @@ export const OperationalEquipmentScalarFieldEnum = {
 export type OperationalEquipmentScalarFieldEnum = (typeof OperationalEquipmentScalarFieldEnum)[keyof typeof OperationalEquipmentScalarFieldEnum]
 
 
+export const ScheduleInventoryAllocationScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  itemId: 'itemId',
+  type: 'type',
+  quantity: 'quantity',
+  unitSnapshot: 'unitSnapshot',
+  createdAt: 'createdAt'
+} as const
+
+export type ScheduleInventoryAllocationScalarFieldEnum = (typeof ScheduleInventoryAllocationScalarFieldEnum)[keyof typeof ScheduleInventoryAllocationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1917,7 +2005,8 @@ export const PondOrderByRelevanceFieldEnum = {
   id: 'id',
   code: 'code',
   name: 'name',
-  fishSpecies: 'fishSpecies'
+  fishSpecies: 'fishSpecies',
+  description: 'description'
 } as const
 
 export type PondOrderByRelevanceFieldEnum = (typeof PondOrderByRelevanceFieldEnum)[keyof typeof PondOrderByRelevanceFieldEnum]
@@ -1965,10 +2054,30 @@ export const WaterThresholdOrderByRelevanceFieldEnum = {
 export type WaterThresholdOrderByRelevanceFieldEnum = (typeof WaterThresholdOrderByRelevanceFieldEnum)[keyof typeof WaterThresholdOrderByRelevanceFieldEnum]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const MaintenanceScheduleOrderByRelevanceFieldEnum = {
   id: 'id',
   pondId: 'pondId',
   title: 'title',
+  triggerMode: 'triggerMode',
+  procedureNote: 'procedureNote',
+  performerName: 'performerName',
   createdById: 'createdById'
 } as const
 
@@ -2004,23 +2113,6 @@ export const PushDeviceOrderByRelevanceFieldEnum = {
 } as const
 
 export type PushDeviceOrderByRelevanceFieldEnum = (typeof PushDeviceOrderByRelevanceFieldEnum)[keyof typeof PushDeviceOrderByRelevanceFieldEnum]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const OperationalActivityOrderByRelevanceFieldEnum = {
@@ -2088,6 +2180,16 @@ export const OperationalEquipmentOrderByRelevanceFieldEnum = {
 export type OperationalEquipmentOrderByRelevanceFieldEnum = (typeof OperationalEquipmentOrderByRelevanceFieldEnum)[keyof typeof OperationalEquipmentOrderByRelevanceFieldEnum]
 
 
+export const ScheduleInventoryAllocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  itemId: 'itemId',
+  unitSnapshot: 'unitSnapshot'
+} as const
+
+export type ScheduleInventoryAllocationOrderByRelevanceFieldEnum = (typeof ScheduleInventoryAllocationOrderByRelevanceFieldEnum)[keyof typeof ScheduleInventoryAllocationOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -2151,6 +2253,20 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'AlertTrigger'
  */
 export type EnumAlertTriggerFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertTrigger'>
@@ -2175,20 +2291,6 @@ export type EnumFollowUpStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'ActivityRecordState'
  */
 export type EnumActivityRecordStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityRecordState'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2387,6 +2489,7 @@ export type GlobalOmitConfig = {
   inventoryItem?: Prisma.InventoryItemOmit
   inventoryMovement?: Prisma.InventoryMovementOmit
   operationalEquipment?: Prisma.OperationalEquipmentOmit
+  scheduleInventoryAllocation?: Prisma.ScheduleInventoryAllocationOmit
 }
 
 /* Types for Logging */

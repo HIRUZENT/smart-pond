@@ -60,7 +60,7 @@ export type OperationRow = {
   } | null;
   expenses: { id: string; category: string; amount: number; occurredAt: string; description: string | null }[];
   expenseTotal: number;
-  inventoryMovements: { id: string; type: "IN" | "OUT"; quantity: number; unitSnapshot: string; receiptName: string | null; itemName: string }[];
+  inventoryMovements: { id: string; type: "IN" | "OUT"; source: "MANUAL" | "FEEDER"; quantity: number; unitSnapshot: string; receiptName: string | null; itemName: string }[];
   createdAt: string;
   updatedAt: string;
 };
@@ -160,11 +160,20 @@ function DetailPanel({ activity }: { activity: OperationRow }) {
       <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Nama Aktivitas</p><p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">{activity.description || "-"}</p></div>
       {activity.instruction && <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Arahan / Instruksi SOP</p><p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">{activity.instruction}</p></div>}
       {activity.result && <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Hasil Pelaksanaan</p><p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">{activity.result}</p></div>}
+      {activity.alert && <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-amber-800">Konteks Pengingat</p>
+        <p className="mt-1 text-sm text-amber-900">{activity.alert.message}</p>
+        <p className="mt-1 text-[11px] text-amber-800">Waktu kejadian: {formatDate(activity.alert.occurredAt)} · {formatTime(activity.alert.occurredAt)}</p>
+        {activity.alert.reading && <p className="mt-1 text-xs text-amber-900">Pembacaan: {activity.alert.reading.parameter} {activity.alert.reading.value} {activity.alert.reading.unit}</p>}
+        {activity.alert.minValueSnapshot !== null && <p className="mt-1 text-xs text-amber-900">Batas minimum: {activity.alert.minValueSnapshot}</p>}
+        {activity.alert.maxValueSnapshot !== null && <p className="mt-1 text-xs text-amber-900">Batas maksimum: {activity.alert.maxValueSnapshot}</p>}
+        {activity.alert.schedule && <p className="mt-1 text-xs text-amber-900">Jadwal: {activity.alert.schedule.title}</p>}
+      </div>}
     </div>
     <div className="space-y-3">
-      <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Informasi Petugas</p>
+      <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Informasi Pelaksana</p>
         <div className="mt-2 space-y-1.5 text-xs text-slate-700">
-          <p>Petugas: <strong>{operator?.name ?? "Belum ada petugas"}</strong></p>
+          <p>Pengelola: <strong>{operator?.name ?? "Belum ada Pengelola"}</strong></p>
           <p>Dicatat oleh: <strong>{activity.recordedBy.name}</strong></p>
           <p>Mulai: <strong>{formatDate(activity.activityAt)} · {formatTime(activity.activityAt)}</strong></p>
           <p>Selesai: <strong>{activity.performedAt ? `${formatDate(activity.performedAt)} · ${formatTime(activity.performedAt)}` : "Belum selesai"}</strong></p>
@@ -178,10 +187,17 @@ function DetailPanel({ activity }: { activity: OperationRow }) {
       </div>
       <div><p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Mutasi Barang Operasional</p>
         {activity.inventoryMovements.length === 0 ? <p className="mt-1 text-xs text-slate-400">Tidak ada barang masuk atau keluar.</p> : <div className="mt-2 space-y-2">
-          {activity.inventoryMovements.map((movement) => <div key={movement.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 bg-white p-2.5 text-xs"><span>{movement.itemName}</span><span className={movement.type === "IN" ? "font-semibold text-emerald-700" : "font-semibold text-red-600"}>{movement.type === "IN" ? "+" : "-"}{movement.quantity} {movement.unitSnapshot}</span>{movement.receiptName && <a href={`/api/inventory-movements/${movement.id}/receipt`} className="text-[11px] font-semibold text-blue-600 hover:underline">Lihat bukti: {movement.receiptName}</a>}</div>)}
+          {activity.inventoryMovements.map((movement) => <div key={movement.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 bg-white p-2.5 text-xs"><span>{movement.itemName} <span className="text-[10px] text-slate-400">({movement.source === "FEEDER" ? "Otomatis / Feeder" : "Manual"})</span></span><span className={movement.type === "IN" ? "font-semibold text-emerald-700" : "font-semibold text-red-600"}>{movement.type === "IN" ? "+" : "-"}{movement.quantity} {movement.unitSnapshot}</span>{movement.receiptName && <a href={`/api/inventory-movements/${movement.id}/receipt`} className="text-[11px] font-semibold text-blue-600 hover:underline">Lihat bukti: {movement.receiptName}</a>}</div>)}
         </div>}
       </div>
     </div>
+    {activity.type === "FOLLOW_UP" && activity.recordState === "SUBMITTED" && (
+      <div className="md:col-span-2 flex justify-end border-t border-slate-200 pt-3">
+        <Link href={`/operations/${activity.id}/edit`} className="inline-flex h-9 items-center rounded-lg border border-blue-200 bg-white px-3 text-xs font-semibold text-blue-700 hover:bg-blue-50">
+          Perbarui Tindak Lanjut
+        </Link>
+      </div>
+    )}
   </div>;
 }
 
@@ -189,20 +205,22 @@ export function OperationsOverview({ activities, ponds, canCreateActivity }: Pro
   const [search, setSearch] = useState("");
   const [pondFilter, setPondFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
-  const [staffFilter, setStaffFilter] = useState("ALL");
+  const [managerFilter, setStaffFilter] = useState("ALL");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
   const [sortNewest, setSortNewest] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const pageSize = 6;
 
-  const staffOptions = useMemo(() => {
+  const managerOptions = useMemo(() => {
     const map = new Map<string, string>();
     for (const item of activities) {
       const person = operatorFor(item);
       if (person) map.set(person.id, person.name);
     }
     const options = [...map.entries()].map(([value, label]) => ({ value, label }));
-    if (activities.some((item) => !operatorFor(item))) options.push({ value: "NONE", label: "Belum ada petugas" });
+    if (activities.some((item) => !operatorFor(item))) options.push({ value: "NONE", label: "Belum ada pengelola" });
     return options.sort((a, b) => a.label.localeCompare(b.label, "id"));
   }, [activities]);
 
@@ -213,20 +231,26 @@ export function OperationsOverview({ activities, ponds, canCreateActivity }: Pro
       const matchesSearch = !query || [
         item.pond.name, item.pond.code, item.pond.fishSpecies ?? "",
         item.description, activityLabels[item.type], item.instruction ?? "",
-        person?.name ?? "Belum ada petugas", item.alert?.message ?? "",
+        person?.name ?? "Belum ada pengelola", item.alert?.message ?? "",
       ].join(" ").toLocaleLowerCase("id-ID").includes(query);
       const matchesPond = pondFilter === "ALL" || item.pond.id === pondFilter;
       const matchesStatus = statusFilter === "ALL" || (statusFilter === "NONE" ? item.status === null : item.status === statusFilter);
-      const matchesStaff = staffFilter === "ALL" || (staffFilter === "NONE" ? !person : person?.id === staffFilter);
-      return matchesSearch && matchesPond && matchesStatus && matchesStaff;
+      const matchesStaff = managerFilter === "ALL" || (managerFilter === "NONE" ? !person : person?.id === managerFilter);
+      const wibDate = new Date(new Date(item.activityAt).getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const matchesFrom = !fromDate || wibDate >= fromDate;
+      const matchesTo = !toDate || wibDate <= toDate;
+      return matchesSearch && matchesPond && matchesStatus && matchesStaff && matchesFrom && matchesTo;
     });
     rows.sort((a, b) => {
       const diff = new Date(a.activityAt).getTime() - new Date(b.activityAt).getTime();
       return sortNewest ? -diff : diff;
     });
     return rows;
-  }, [activities, search, pondFilter, statusFilter, staffFilter, sortNewest]);
+  }, [activities, search, pondFilter, statusFilter, managerFilter, fromDate, toDate, sortNewest]);
 
+  const totalExpense = filtered.reduce((sum, item) => sum + item.expenseTotal, 0);
+  const pendingFollowUps = filtered.filter((item) => item.type === "FOLLOW_UP" && (item.status === "PENDING" || item.status === "IN_PROGRESS")).length;
+  const completedFollowUps = filtered.filter((item) => item.type === "FOLLOW_UP" && item.status === "COMPLETED").length;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const page = Math.min(currentPage, totalPages);
   const start = (page - 1) * pageSize;
@@ -235,10 +259,10 @@ export function OperationsOverview({ activities, ponds, canCreateActivity }: Pro
   const last = Math.min(start + pageSize, filtered.length);
 
   function exportCsv() {
-    const headers = ["Kolam", "Kode Kolam", "Aktivitas", "Waktu", "Pengingat", "Petugas", "Status"];
+    const headers = ["Kolam", "Kode Kolam", "Aktivitas", "Waktu", "Pengingat", "Pengelola", "Status"];
     const rows = filtered.map((item) => {
       const person = operatorFor(item);
-      return [item.pond.name, item.pond.code, item.description, new Date(item.activityAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }), item.alert?.message ?? item.alert?.schedule?.title ?? "-", person?.name ?? "Belum ada petugas", item.status ? statusLabels[item.status] : "Tercatat"];
+      return [item.pond.name, item.pond.code, item.description, new Date(item.activityAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }), item.alert?.message ?? item.alert?.schedule?.title ?? "-", person?.name ?? "Belum ada pengelola", item.status ? statusLabels[item.status] : "Tercatat"];
     });
     const quote = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
     const csv = [headers, ...rows].map((row) => row.map(quote).join(",")).join("\r\n");
@@ -266,17 +290,26 @@ export function OperationsOverview({ activities, ponds, canCreateActivity }: Pro
     </section>
 
     <section className="rounded-xl border border-[#dce5f3] bg-white p-4 shadow-sm">
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1.7fr)_repeat(3,minmax(150px,1fr))_auto]">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(135px,1fr))_repeat(2,minmax(130px,1fr))_auto]">
         <div className="relative">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={search} onChange={(event) => { setSearch(event.target.value); setCurrentPage(1); }} placeholder="Cari aktivitas, catatan, atau ID..." className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
         </div>
-        <FilterSelect value={pondFilter} onChange={(value) => { setPondFilter(value); setCurrentPage(1); }} placeholder="Semua Kolam" options={[{ value: "ALL", label: "Semua Kolam" }, ...ponds.map((pond) => ({ value: pond.id, label: pond.name }))]} />
+        <FilterSelect value={pondFilter} onChange={(value) => { setPondFilter(value); setCurrentPage(1); }} placeholder="Semua Kolam" options={[{ value: "ALL", label: "Semua Kolam" }, ...ponds.map((pond) => ({ value: pond.id, label: `${pond.name}${pond.isActive ? "" : " (Nonaktif)"}` }))]} />
         <FilterSelect value={statusFilter} onChange={(value) => { setStatusFilter(value); setCurrentPage(1); }} placeholder="Semua Status" options={[{ value: "ALL", label: "Semua Status" }, { value: "PENDING", label: "ToDo" }, { value: "IN_PROGRESS", label: "Sedang Ditangani" }, { value: "COMPLETED", label: "Selesai" }, { value: "NONE", label: "Tanpa Status" }]} />
-        <FilterSelect value={staffFilter} onChange={(value) => { setStaffFilter(value); setCurrentPage(1); }} placeholder="Semua Petugas" options={[{ value: "ALL", label: "Semua Petugas" }, ...staffOptions]} />
+        <FilterSelect value={managerFilter} onChange={(value) => { setStaffFilter(value); setCurrentPage(1); }} placeholder="Semua Pengelola" options={[{ value: "ALL", label: "Semua Pengelola" }, ...managerOptions]} />
+        <label className="text-[10px] font-semibold text-slate-500">Dari tanggal<input type="date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setCurrentPage(1); }} className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700" /></label>
+        <label className="text-[10px] font-semibold text-slate-500">Sampai tanggal<input type="date" value={toDate} onChange={(event) => { setToDate(event.target.value); setCurrentPage(1); }} className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700" /></label>
         <button type="button" onClick={() => setSortNewest((value) => !value)} title={sortNewest ? "Urutkan terlama" : "Urutkan terbaru"} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 hover:bg-slate-50"><ArrowDownUp size={15} />Urutkan</button>
       </div>
-      {(search || pondFilter !== "ALL" || statusFilter !== "ALL" || staffFilter !== "ALL") && <button type="button" onClick={() => { setSearch(""); setPondFilter("ALL"); setStatusFilter("ALL"); setStaffFilter("ALL"); setCurrentPage(1); }} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"><X size={13} />Reset filter</button>}
+      {(search || pondFilter !== "ALL" || statusFilter !== "ALL" || managerFilter !== "ALL" || fromDate || toDate) && <button type="button" onClick={() => { setSearch(""); setPondFilter("ALL"); setStatusFilter("ALL"); setStaffFilter("ALL"); setFromDate(""); setToDate(""); setCurrentPage(1); }} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"><X size={13} />Reset filter</button>}
+    </section>
+
+    <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Aktivitas pada cakupan</p><p className="mt-1 text-2xl font-bold text-slate-900">{filtered.length}</p></div>
+      <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Tindak lanjut belum selesai</p><p className="mt-1 text-2xl font-bold text-amber-700">{pendingFollowUps}</p></div>
+      <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Tindak lanjut selesai</p><p className="mt-1 text-2xl font-bold text-emerald-700">{completedFollowUps}</p></div>
+      <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Total pengeluaran pada cakupan</p><p className="mt-1 text-lg font-bold text-slate-900">{formatCurrency(totalExpense)}</p></div>
     </section>
 
     <section className="overflow-hidden rounded-xl border border-[#dce5f3] bg-white shadow-sm">
@@ -288,7 +321,7 @@ export function OperationsOverview({ activities, ponds, canCreateActivity }: Pro
               <th className="border-r border-blue-100 px-4 py-3">Aktivitas</th>
               <th className="border-r border-blue-100 px-4 py-3 text-center">Waktu</th>
               <th className="border-r border-blue-100 px-4 py-3">Pengingat</th>
-              <th className="border-r border-blue-100 px-4 py-3">Petugas</th>
+              <th className="border-r border-blue-100 px-4 py-3">Pengelola</th>
               <th className="border-r border-blue-100 px-4 py-3 text-center">Status</th>
               <th className="px-4 py-3 text-center">Aksi</th>
             </tr>
@@ -303,7 +336,7 @@ export function OperationsOverview({ activities, ponds, canCreateActivity }: Pro
                   <td className="border-r border-slate-100 px-4 py-4 align-middle"><p className="max-w-[230px] text-xs font-medium leading-5 text-slate-800">{activity.description}</p><p className="mt-1 text-[10px] text-slate-500">{activityLabels[activity.type]}</p></td>
                   <td className="border-r border-slate-100 px-4 py-4 text-center align-middle"><p className="text-xs font-medium text-slate-800">{formatTime(activity.activityAt)}</p><p className="mt-1 text-[10px] text-slate-500">{formatDate(activity.activityAt)}</p></td>
                   <td className="border-r border-slate-100 px-4 py-4 align-middle"><ReminderCell activity={activity} /></td>
-                  <td className="border-r border-slate-100 px-4 py-4 align-middle"><div className="flex items-center gap-2"><UserRound size={14} className="shrink-0 text-slate-400" /><span className={`text-xs ${person ? "text-slate-800" : "font-medium text-slate-400"}`}>{person?.name ?? "Belum ada petugas"}</span></div></td>
+                  <td className="border-r border-slate-100 px-4 py-4 align-middle"><div className="flex items-center gap-2"><UserRound size={14} className="shrink-0 text-slate-400" /><span className={`text-xs ${person ? "text-slate-800" : "font-medium text-slate-400"}`}>{person?.name ?? "Belum ada pengelola"}</span></div></td>
                   <td className="border-r border-slate-100 px-3 py-4 text-center align-middle"><StatusBadge activity={activity} /></td>
                   <td className="px-3 py-4 text-center align-middle"><button type="button" onClick={() => setExpandedId(expanded ? null : activity.id)} className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-blue-600 hover:text-blue-800">Lihat Detail <ArrowRight size={14} className={`transition-transform ${expanded ? "rotate-90" : ""}`} /></button></td>
                 </tr>

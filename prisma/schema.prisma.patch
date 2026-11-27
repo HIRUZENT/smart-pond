@@ -1,0 +1,19 @@
+# Pada model User, pertahankan `schedulesCreated MaintenanceSchedule[]`
+# dan tambahkan:
+schedulesAssigned MaintenanceSchedule[] @relation("ScheduleAssignee")
+
+# Pada model MaintenanceSchedule, tambahkan field berikut.
+# Model existing tetap mempertahankan id, pondId, pond, title, nextRunAt,
+# intervalMinutes, isEnabled, createdById, createdBy, alerts, createdAt, updatedAt.
+scheduleMode    String   @default("SCHEDULE") @db.VarChar(20)
+conditionGroups Json?
+groupOperator   String   @default("AND") @db.VarChar(3)
+instruction     String?  @db.Text
+assignedToId    String?  @db.VarChar(30)
+assignedTo      User?    @relation("ScheduleAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+iterationCount  Int      @default(1)
+inventoryPlan   Json?
+
+# scheduleMode: SCHEDULE | SENSOR | STOCK | COMBINED
+# conditionGroups menyimpan konfigurasi trigger dalam JSON.
+# inventoryPlan menyimpan rencana barang, bukan transaksi stok aktual.

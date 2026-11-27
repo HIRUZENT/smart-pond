@@ -2,7 +2,7 @@ import { prisma } from "@/src/lib/prisma";
 
 type PondAccessUser = {
   id: string;
-  role: "ADMIN" | "MANAGER";
+  role: "ADMIN" | "PENGELOLA";
 };
 
 /**
@@ -23,14 +23,12 @@ export async function getAccessiblePondIds(user: PondAccessUser): Promise<string
  * kolam aktif dapat dipilih sesuai permintaan alur FR-3.
  */
 export async function canAccessPond(user: PondAccessUser, pondId: string): Promise<boolean> {
-  if (user.role === "ADMIN") {
-    const pond = await prisma.pond.findUnique({ where: { id: pondId }, select: { id: true } });
-    return Boolean(pond);
-  }
-
-  const membership = await prisma.pondMember.findUnique({
-    where: { pondId_userId: { pondId, userId: user.id } },
-    select: { pondId: true },
+  // PENGELOLA mengelola operasional seluruh tambak sesuai persona gabungan U-1/U-2.
+  // ADMIN tetap dapat membuka data kolam untuk administrasi.
+  const pond = await prisma.pond.findUnique({
+    where: { id: pondId },
+    select: { id: true, isActive: true },
   });
-  return Boolean(membership);
+
+  return Boolean(pond);
 }

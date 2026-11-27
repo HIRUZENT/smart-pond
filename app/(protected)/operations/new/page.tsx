@@ -1,7 +1,7 @@
 
 import { connection } from "next/server";
 
-import { requireUser } from "@/src/lib/auth";
+import { requireRole } from "@/src/lib/auth";
 import { prisma } from "@/src/lib/prisma";
 
 import { ActivityEntryForm } from "@/components/operations/activity-entry-form";
@@ -46,7 +46,7 @@ export default async function NewOperationPage({
 
   await connection();
 
-  const user = await requireUser();
+  const user = await requireRole("PENGELOLA");
 
   const params = await searchParams;
 
@@ -55,7 +55,7 @@ export default async function NewOperationPage({
   // ===========================================
 
   // FR-3: form operasional menampilkan semua kolam aktif.
-  // Petugas tetap difilter berdasarkan keanggotaan pada kolam terpilih.
+  // Akun Pengelola aktif dapat dipilih pada seluruh kolam aktif.
   const ponds = await prisma.pond.findMany({
     where: {
       isActive: true,
@@ -84,47 +84,33 @@ export default async function NewOperationPage({
   // 2. GET STAFF / PENGELOLA
   // ===========================================
 
-  // Petugas lapangan adalah pengguna dengan role MANAGER.
-  // Pengelola harus memiliki akun aktif dan keanggotaan
-  // aktif pada kolam yang tersedia.
+  // Semua akun dengan role PENGELOLA dapat dipilih sebagai pihak terkait.
+  // Ambil seluruh akun Pengelola aktif; persona operasional telah digabung.
 
 
   // ===========================================
   // 2. GET STAFF / PENGELOLA
   // ===========================================
 
-  // Petugas lapangan adalah pengguna dengan role MANAGER.
-  // Pengelola harus memiliki akun aktif dan terdaftar
-  // sebagai anggota pada kolam yang tersedia.
+  // Semua akun dengan role PENGELOLA dapat dipilih sebagai pihak terkait.
+  // Tidak ada lagi role Petugas yang terpisah.
 
-  const staff = pondIds.length
-    ? await prisma.user.findMany({
-      where: {
-        isActive: true,
-        role: "MANAGER",
-        pondMemberships: {
-          some: {
-            pondId: {
-              in: pondIds,
-            },
-          },
-        },
-      },
-      select: {
-        id: true,
-        name: true,
-        role: true,
-        pondMemberships: {
-          select: {
-            pondId: true,
-          },
-        },
-      },
-      orderBy: {
-        name: "asc",
-      },
-    })
-    : [];
+  const staffRecords = await prisma.user.findMany({
+    where: {
+      isActive: true,
+      role: "PENGELOLA",
+    },
+    select: {
+      id: true,
+      name: true,
+      role: true,
+    },
+    orderBy: { name: "asc" },
+  });
+  const staff = staffRecords.map((member) => ({
+    ...member,
+    pondIds,
+  }));
 
 
   // ===========================================
@@ -364,11 +350,8 @@ export default async function NewOperationPage({
   const staffOptions = staff.map((member) => ({
     id: member.id,
     name: member.name,
-    role: member.role,
-
-    pondIds: member.pondMemberships.map(
-      (membership) => membership.pondId
-    ),
+    role: "PENGELOLA" as const,
+    pondIds: member.pondIds,
   }));
 
   // ===========================================
@@ -387,7 +370,7 @@ export default async function NewOperationPage({
         ponds[0]?.id ??
         ""
       }
-      role={user.role}
+      role="PENGELOLA"
       currentUserId={user.id}
       alert={
         alert

@@ -23,6 +23,9 @@ export async function GET(
       { status: 401 }
     );
   }
+  if (user.role !== "PENGELOLA") {
+    return Response.json({ error: "Akses ditolak." }, { status: 403 });
+  }
 
   const { id } = await context.params;
 

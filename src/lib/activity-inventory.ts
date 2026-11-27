@@ -207,7 +207,7 @@ export async function applyActivityInventoryAllocations(
         note: allocation.note || null,
         receiptName: allocation.receiptName ?? null,
         receiptMime: allocation.receiptMime ?? null,
-        receiptData: allocation.receiptData ?? null,
+        receiptData: allocation.receiptData ? Uint8Array.from(allocation.receiptData) : null,
 
         occurredAt: args.activityAt,
       },

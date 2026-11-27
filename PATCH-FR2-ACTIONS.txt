@@ -1,0 +1,9 @@
+Di file app/(protected)/schedules/fr2-actions.ts, cari object Prisma create yang berisi:
+
+createdById: user.id, scheduleMode: mode,
+
+Ganti `scheduleMode: mode` menjadi:
+
+triggerMode: mode,
+
+Pastikan tidak mengirim `scheduleMode` karena field tersebut tidak ada pada model MaintenanceSchedule di schema yang digunakan paket ini. Jika kode membuat triggerConfig terpisah, simpan juga field `triggerConfig` sesuai schema.

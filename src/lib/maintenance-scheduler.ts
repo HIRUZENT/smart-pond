@@ -9,7 +9,7 @@ import { prisma } from "@/src/lib/prisma";
  */
 export async function processDueMaintenanceSchedules(now = new Date()) {
   const dueSchedules = await prisma.maintenanceSchedule.findMany({
-    where: { isEnabled: true, nextRunAt: { lte: now } },
+    where: { isEnabled: true, nextRunAt: { lte: now }, pond: { isActive: true } },
     select: {
       id: true,
       pondId: true,
@@ -20,10 +20,6 @@ export async function processDueMaintenanceSchedules(now = new Date()) {
         select: {
           code: true,
           name: true,
-          members: {
-            where: { user: { isActive: true, role: "MANAGER" } },
-            select: { userId: true },
-          },
         },
       },
     },
@@ -73,10 +69,16 @@ export async function processDueMaintenanceSchedules(now = new Date()) {
           select: { id: true },
         });
 
-        const recipientIds = [...new Set(schedule.pond.members.map((member) => member.userId))];
-        if (recipientIds.length) {
+        // Persona operasional kini satu role PENGELOLA.
+        // Kirim notifikasi ke seluruh akun Pengelola aktif, tanpa bergantung
+        // pada relasi penugasan kolam yang tidak diwajibkan requirements.
+        const recipients = await tx.user.findMany({
+          where: { role: "PENGELOLA", isActive: true },
+          select: { id: true },
+        });
+        if (recipients.length) {
           await tx.notification.createMany({
-            data: recipientIds.map((userId) => ({ alertId: alert.id, userId })),
+            data: recipients.map(({ id }) => ({ alertId: alert.id, userId: id })),
             skipDuplicates: true,
           });
         }

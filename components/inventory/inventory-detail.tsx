@@ -167,7 +167,7 @@ function getRoleLabel(role: string) {
     return "Admin";
   }
 
-  if (role === "MANAGER") {
+  if (role === "PENGELOLA") {
     return "Pengelola Tambak";
   }
 
@@ -642,7 +642,7 @@ export function InventoryDetail({
       "Barang",
       "Kolam",
       "Aktivitas",
-      "Petugas",
+      "Pengelola",
       "Sumber",
       "Catatan",
     ];
@@ -1083,7 +1083,7 @@ export function InventoryDetail({
                       </th>
 
                       <th className="px-4 py-4">
-                        Petugas
+                        Pengelola
                       </th>
                     </tr>
                   </thead>

@@ -28,10 +28,12 @@ export type AggregateMaintenanceSchedule = {
 
 export type MaintenanceScheduleAvgAggregateOutputType = {
   intervalMinutes: number | null
+  iterationCount: number | null
 }
 
 export type MaintenanceScheduleSumAggregateOutputType = {
   intervalMinutes: number | null
+  iterationCount: number | null
 }
 
 export type MaintenanceScheduleMinAggregateOutputType = {
@@ -41,6 +43,10 @@ export type MaintenanceScheduleMinAggregateOutputType = {
   nextRunAt: Date | null
   intervalMinutes: number | null
   isEnabled: boolean | null
+  triggerMode: string | null
+  procedureNote: string | null
+  performerName: string | null
+  iterationCount: number | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +59,10 @@ export type MaintenanceScheduleMaxAggregateOutputType = {
   nextRunAt: Date | null
   intervalMinutes: number | null
   isEnabled: boolean | null
+  triggerMode: string | null
+  procedureNote: string | null
+  performerName: string | null
+  iterationCount: number | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +75,11 @@ export type MaintenanceScheduleCountAggregateOutputType = {
   nextRunAt: number
   intervalMinutes: number
   isEnabled: number
+  triggerMode: number
+  triggerConfig: number
+  procedureNote: number
+  performerName: number
+  iterationCount: number
   createdById: number
   createdAt: number
   updatedAt: number
@@ -74,10 +89,12 @@ export type MaintenanceScheduleCountAggregateOutputType = {
 
 export type MaintenanceScheduleAvgAggregateInputType = {
   intervalMinutes?: true
+  iterationCount?: true
 }
 
 export type MaintenanceScheduleSumAggregateInputType = {
   intervalMinutes?: true
+  iterationCount?: true
 }
 
 export type MaintenanceScheduleMinAggregateInputType = {
@@ -87,6 +104,10 @@ export type MaintenanceScheduleMinAggregateInputType = {
   nextRunAt?: true
   intervalMinutes?: true
   isEnabled?: true
+  triggerMode?: true
+  procedureNote?: true
+  performerName?: true
+  iterationCount?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +120,10 @@ export type MaintenanceScheduleMaxAggregateInputType = {
   nextRunAt?: true
   intervalMinutes?: true
   isEnabled?: true
+  triggerMode?: true
+  procedureNote?: true
+  performerName?: true
+  iterationCount?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -111,6 +136,11 @@ export type MaintenanceScheduleCountAggregateInputType = {
   nextRunAt?: true
   intervalMinutes?: true
   isEnabled?: true
+  triggerMode?: true
+  triggerConfig?: true
+  procedureNote?: true
+  performerName?: true
+  iterationCount?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -210,6 +240,11 @@ export type MaintenanceScheduleGroupByOutputType = {
   nextRunAt: Date
   intervalMinutes: number | null
   isEnabled: boolean
+  triggerMode: string
+  triggerConfig: runtime.JsonValue | null
+  procedureNote: string | null
+  performerName: string
+  iterationCount: number
   createdById: string
   createdAt: Date
   updatedAt: Date
@@ -245,12 +280,18 @@ export type MaintenanceScheduleWhereInput = {
   nextRunAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   intervalMinutes?: Prisma.IntNullableFilter<"MaintenanceSchedule"> | number | null
   isEnabled?: Prisma.BoolFilter<"MaintenanceSchedule"> | boolean
+  triggerMode?: Prisma.StringFilter<"MaintenanceSchedule"> | string
+  triggerConfig?: Prisma.JsonNullableFilter<"MaintenanceSchedule">
+  procedureNote?: Prisma.StringNullableFilter<"MaintenanceSchedule"> | string | null
+  performerName?: Prisma.StringFilter<"MaintenanceSchedule"> | string
+  iterationCount?: Prisma.IntFilter<"MaintenanceSchedule"> | number
   createdById?: Prisma.StringFilter<"MaintenanceSchedule"> | string
   createdAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   pond?: Prisma.XOR<Prisma.PondScalarRelationFilter, Prisma.PondWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   alerts?: Prisma.AlertListRelationFilter
+  allocations?: Prisma.ScheduleInventoryAllocationListRelationFilter
 }
 
 export type MaintenanceScheduleOrderByWithRelationInput = {
@@ -260,12 +301,18 @@ export type MaintenanceScheduleOrderByWithRelationInput = {
   nextRunAt?: Prisma.SortOrder
   intervalMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   isEnabled?: Prisma.SortOrder
+  triggerMode?: Prisma.SortOrder
+  triggerConfig?: Prisma.SortOrderInput | Prisma.SortOrder
+  procedureNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  performerName?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pond?: Prisma.PondOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   alerts?: Prisma.AlertOrderByRelationAggregateInput
+  allocations?: Prisma.ScheduleInventoryAllocationOrderByRelationAggregateInput
   _relevance?: Prisma.MaintenanceScheduleOrderByRelevanceInput
 }
 
@@ -279,12 +326,18 @@ export type MaintenanceScheduleWhereUniqueInput = Prisma.AtLeast<{
   nextRunAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   intervalMinutes?: Prisma.IntNullableFilter<"MaintenanceSchedule"> | number | null
   isEnabled?: Prisma.BoolFilter<"MaintenanceSchedule"> | boolean
+  triggerMode?: Prisma.StringFilter<"MaintenanceSchedule"> | string
+  triggerConfig?: Prisma.JsonNullableFilter<"MaintenanceSchedule">
+  procedureNote?: Prisma.StringNullableFilter<"MaintenanceSchedule"> | string | null
+  performerName?: Prisma.StringFilter<"MaintenanceSchedule"> | string
+  iterationCount?: Prisma.IntFilter<"MaintenanceSchedule"> | number
   createdById?: Prisma.StringFilter<"MaintenanceSchedule"> | string
   createdAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   pond?: Prisma.XOR<Prisma.PondScalarRelationFilter, Prisma.PondWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   alerts?: Prisma.AlertListRelationFilter
+  allocations?: Prisma.ScheduleInventoryAllocationListRelationFilter
 }, "id">
 
 export type MaintenanceScheduleOrderByWithAggregationInput = {
@@ -294,6 +347,11 @@ export type MaintenanceScheduleOrderByWithAggregationInput = {
   nextRunAt?: Prisma.SortOrder
   intervalMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   isEnabled?: Prisma.SortOrder
+  triggerMode?: Prisma.SortOrder
+  triggerConfig?: Prisma.SortOrderInput | Prisma.SortOrder
+  procedureNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  performerName?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -314,6 +372,11 @@ export type MaintenanceScheduleScalarWhereWithAggregatesInput = {
   nextRunAt?: Prisma.DateTimeWithAggregatesFilter<"MaintenanceSchedule"> | Date | string
   intervalMinutes?: Prisma.IntNullableWithAggregatesFilter<"MaintenanceSchedule"> | number | null
   isEnabled?: Prisma.BoolWithAggregatesFilter<"MaintenanceSchedule"> | boolean
+  triggerMode?: Prisma.StringWithAggregatesFilter<"MaintenanceSchedule"> | string
+  triggerConfig?: Prisma.JsonNullableWithAggregatesFilter<"MaintenanceSchedule">
+  procedureNote?: Prisma.StringNullableWithAggregatesFilter<"MaintenanceSchedule"> | string | null
+  performerName?: Prisma.StringWithAggregatesFilter<"MaintenanceSchedule"> | string
+  iterationCount?: Prisma.IntWithAggregatesFilter<"MaintenanceSchedule"> | number
   createdById?: Prisma.StringWithAggregatesFilter<"MaintenanceSchedule"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MaintenanceSchedule"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MaintenanceSchedule"> | Date | string
@@ -325,11 +388,17 @@ export type MaintenanceScheduleCreateInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   pond: Prisma.PondCreateNestedOneWithoutSchedulesInput
   createdBy: Prisma.UserCreateNestedOneWithoutSchedulesCreatedInput
   alerts?: Prisma.AlertCreateNestedManyWithoutScheduleInput
+  allocations?: Prisma.ScheduleInventoryAllocationCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleUncheckedCreateInput = {
@@ -339,10 +408,16 @@ export type MaintenanceScheduleUncheckedCreateInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutScheduleInput
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleUpdateInput = {
@@ -351,11 +426,17 @@ export type MaintenanceScheduleUpdateInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pond?: Prisma.PondUpdateOneRequiredWithoutSchedulesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSchedulesCreatedNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutScheduleNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleUncheckedUpdateInput = {
@@ -365,10 +446,16 @@ export type MaintenanceScheduleUncheckedUpdateInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutScheduleNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleCreateManyInput = {
@@ -378,6 +465,11 @@ export type MaintenanceScheduleCreateManyInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -389,6 +481,11 @@ export type MaintenanceScheduleUpdateManyMutationInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -400,6 +497,11 @@ export type MaintenanceScheduleUncheckedUpdateManyInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -428,6 +530,11 @@ export type MaintenanceScheduleCountOrderByAggregateInput = {
   nextRunAt?: Prisma.SortOrder
   intervalMinutes?: Prisma.SortOrder
   isEnabled?: Prisma.SortOrder
+  triggerMode?: Prisma.SortOrder
+  triggerConfig?: Prisma.SortOrder
+  procedureNote?: Prisma.SortOrder
+  performerName?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -435,6 +542,7 @@ export type MaintenanceScheduleCountOrderByAggregateInput = {
 
 export type MaintenanceScheduleAvgOrderByAggregateInput = {
   intervalMinutes?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
 }
 
 export type MaintenanceScheduleMaxOrderByAggregateInput = {
@@ -444,6 +552,10 @@ export type MaintenanceScheduleMaxOrderByAggregateInput = {
   nextRunAt?: Prisma.SortOrder
   intervalMinutes?: Prisma.SortOrder
   isEnabled?: Prisma.SortOrder
+  triggerMode?: Prisma.SortOrder
+  procedureNote?: Prisma.SortOrder
+  performerName?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -456,6 +568,10 @@ export type MaintenanceScheduleMinOrderByAggregateInput = {
   nextRunAt?: Prisma.SortOrder
   intervalMinutes?: Prisma.SortOrder
   isEnabled?: Prisma.SortOrder
+  triggerMode?: Prisma.SortOrder
+  procedureNote?: Prisma.SortOrder
+  performerName?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -463,11 +579,17 @@ export type MaintenanceScheduleMinOrderByAggregateInput = {
 
 export type MaintenanceScheduleSumOrderByAggregateInput = {
   intervalMinutes?: Prisma.SortOrder
+  iterationCount?: Prisma.SortOrder
 }
 
 export type MaintenanceScheduleNullableScalarRelationFilter = {
   is?: Prisma.MaintenanceScheduleWhereInput | null
   isNot?: Prisma.MaintenanceScheduleWhereInput | null
+}
+
+export type MaintenanceScheduleScalarRelationFilter = {
+  is?: Prisma.MaintenanceScheduleWhereInput
+  isNot?: Prisma.MaintenanceScheduleWhereInput
 }
 
 export type MaintenanceScheduleCreateNestedManyWithoutCreatedByInput = {
@@ -578,16 +700,36 @@ export type MaintenanceScheduleUpdateOneWithoutAlertsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MaintenanceScheduleUpdateToOneWithWhereWithoutAlertsInput, Prisma.MaintenanceScheduleUpdateWithoutAlertsInput>, Prisma.MaintenanceScheduleUncheckedUpdateWithoutAlertsInput>
 }
 
+export type MaintenanceScheduleCreateNestedOneWithoutAllocationsInput = {
+  create?: Prisma.XOR<Prisma.MaintenanceScheduleCreateWithoutAllocationsInput, Prisma.MaintenanceScheduleUncheckedCreateWithoutAllocationsInput>
+  connectOrCreate?: Prisma.MaintenanceScheduleCreateOrConnectWithoutAllocationsInput
+  connect?: Prisma.MaintenanceScheduleWhereUniqueInput
+}
+
+export type MaintenanceScheduleUpdateOneRequiredWithoutAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.MaintenanceScheduleCreateWithoutAllocationsInput, Prisma.MaintenanceScheduleUncheckedCreateWithoutAllocationsInput>
+  connectOrCreate?: Prisma.MaintenanceScheduleCreateOrConnectWithoutAllocationsInput
+  upsert?: Prisma.MaintenanceScheduleUpsertWithoutAllocationsInput
+  connect?: Prisma.MaintenanceScheduleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MaintenanceScheduleUpdateToOneWithWhereWithoutAllocationsInput, Prisma.MaintenanceScheduleUpdateWithoutAllocationsInput>, Prisma.MaintenanceScheduleUncheckedUpdateWithoutAllocationsInput>
+}
+
 export type MaintenanceScheduleCreateWithoutCreatedByInput = {
   id?: string
   title: string
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   pond: Prisma.PondCreateNestedOneWithoutSchedulesInput
   alerts?: Prisma.AlertCreateNestedManyWithoutScheduleInput
+  allocations?: Prisma.ScheduleInventoryAllocationCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleUncheckedCreateWithoutCreatedByInput = {
@@ -597,9 +739,15 @@ export type MaintenanceScheduleUncheckedCreateWithoutCreatedByInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutScheduleInput
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleCreateOrConnectWithoutCreatedByInput = {
@@ -638,6 +786,11 @@ export type MaintenanceScheduleScalarWhereInput = {
   nextRunAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   intervalMinutes?: Prisma.IntNullableFilter<"MaintenanceSchedule"> | number | null
   isEnabled?: Prisma.BoolFilter<"MaintenanceSchedule"> | boolean
+  triggerMode?: Prisma.StringFilter<"MaintenanceSchedule"> | string
+  triggerConfig?: Prisma.JsonNullableFilter<"MaintenanceSchedule">
+  procedureNote?: Prisma.StringNullableFilter<"MaintenanceSchedule"> | string | null
+  performerName?: Prisma.StringFilter<"MaintenanceSchedule"> | string
+  iterationCount?: Prisma.IntFilter<"MaintenanceSchedule"> | number
   createdById?: Prisma.StringFilter<"MaintenanceSchedule"> | string
   createdAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MaintenanceSchedule"> | Date | string
@@ -649,10 +802,16 @@ export type MaintenanceScheduleCreateWithoutPondInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutSchedulesCreatedInput
   alerts?: Prisma.AlertCreateNestedManyWithoutScheduleInput
+  allocations?: Prisma.ScheduleInventoryAllocationCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleUncheckedCreateWithoutPondInput = {
@@ -661,10 +820,16 @@ export type MaintenanceScheduleUncheckedCreateWithoutPondInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutScheduleInput
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleCreateOrConnectWithoutPondInput = {
@@ -699,10 +864,16 @@ export type MaintenanceScheduleCreateWithoutAlertsInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   pond: Prisma.PondCreateNestedOneWithoutSchedulesInput
   createdBy: Prisma.UserCreateNestedOneWithoutSchedulesCreatedInput
+  allocations?: Prisma.ScheduleInventoryAllocationCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleUncheckedCreateWithoutAlertsInput = {
@@ -712,9 +883,15 @@ export type MaintenanceScheduleUncheckedCreateWithoutAlertsInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedCreateNestedManyWithoutScheduleInput
 }
 
 export type MaintenanceScheduleCreateOrConnectWithoutAlertsInput = {
@@ -739,10 +916,16 @@ export type MaintenanceScheduleUpdateWithoutAlertsInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pond?: Prisma.PondUpdateOneRequiredWithoutSchedulesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSchedulesCreatedNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleUncheckedUpdateWithoutAlertsInput = {
@@ -752,9 +935,103 @@ export type MaintenanceScheduleUncheckedUpdateWithoutAlertsInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedUpdateManyWithoutScheduleNestedInput
+}
+
+export type MaintenanceScheduleCreateWithoutAllocationsInput = {
+  id?: string
+  title: string
+  nextRunAt: Date | string
+  intervalMinutes?: number | null
+  isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pond: Prisma.PondCreateNestedOneWithoutSchedulesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutSchedulesCreatedInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutScheduleInput
+}
+
+export type MaintenanceScheduleUncheckedCreateWithoutAllocationsInput = {
+  id?: string
+  pondId: string
+  title: string
+  nextRunAt: Date | string
+  intervalMinutes?: number | null
+  isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutScheduleInput
+}
+
+export type MaintenanceScheduleCreateOrConnectWithoutAllocationsInput = {
+  where: Prisma.MaintenanceScheduleWhereUniqueInput
+  create: Prisma.XOR<Prisma.MaintenanceScheduleCreateWithoutAllocationsInput, Prisma.MaintenanceScheduleUncheckedCreateWithoutAllocationsInput>
+}
+
+export type MaintenanceScheduleUpsertWithoutAllocationsInput = {
+  update: Prisma.XOR<Prisma.MaintenanceScheduleUpdateWithoutAllocationsInput, Prisma.MaintenanceScheduleUncheckedUpdateWithoutAllocationsInput>
+  create: Prisma.XOR<Prisma.MaintenanceScheduleCreateWithoutAllocationsInput, Prisma.MaintenanceScheduleUncheckedCreateWithoutAllocationsInput>
+  where?: Prisma.MaintenanceScheduleWhereInput
+}
+
+export type MaintenanceScheduleUpdateToOneWithWhereWithoutAllocationsInput = {
+  where?: Prisma.MaintenanceScheduleWhereInput
+  data: Prisma.XOR<Prisma.MaintenanceScheduleUpdateWithoutAllocationsInput, Prisma.MaintenanceScheduleUncheckedUpdateWithoutAllocationsInput>
+}
+
+export type MaintenanceScheduleUpdateWithoutAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pond?: Prisma.PondUpdateOneRequiredWithoutSchedulesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutSchedulesCreatedNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutScheduleNestedInput
+}
+
+export type MaintenanceScheduleUncheckedUpdateWithoutAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pondId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleCreateManyCreatedByInput = {
@@ -764,6 +1041,11 @@ export type MaintenanceScheduleCreateManyCreatedByInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -774,10 +1056,16 @@ export type MaintenanceScheduleUpdateWithoutCreatedByInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pond?: Prisma.PondUpdateOneRequiredWithoutSchedulesNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutScheduleNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleUncheckedUpdateWithoutCreatedByInput = {
@@ -787,9 +1075,15 @@ export type MaintenanceScheduleUncheckedUpdateWithoutCreatedByInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutScheduleNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleUncheckedUpdateManyWithoutCreatedByInput = {
@@ -799,6 +1093,11 @@ export type MaintenanceScheduleUncheckedUpdateManyWithoutCreatedByInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -809,6 +1108,11 @@ export type MaintenanceScheduleCreateManyPondInput = {
   nextRunAt: Date | string
   intervalMinutes?: number | null
   isEnabled?: boolean
+  triggerMode?: string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: string | null
+  performerName?: string
+  iterationCount?: number
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -820,10 +1124,16 @@ export type MaintenanceScheduleUpdateWithoutPondInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSchedulesCreatedNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutScheduleNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleUncheckedUpdateWithoutPondInput = {
@@ -832,10 +1142,16 @@ export type MaintenanceScheduleUncheckedUpdateWithoutPondInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutScheduleNestedInput
+  allocations?: Prisma.ScheduleInventoryAllocationUncheckedUpdateManyWithoutScheduleNestedInput
 }
 
 export type MaintenanceScheduleUncheckedUpdateManyWithoutPondInput = {
@@ -844,6 +1160,11 @@ export type MaintenanceScheduleUncheckedUpdateManyWithoutPondInput = {
   nextRunAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   intervalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggerMode?: Prisma.StringFieldUpdateOperationsInput | string
+  triggerConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  procedureNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  performerName?: Prisma.StringFieldUpdateOperationsInput | string
+  iterationCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -856,10 +1177,12 @@ export type MaintenanceScheduleUncheckedUpdateManyWithoutPondInput = {
 
 export type MaintenanceScheduleCountOutputType = {
   alerts: number
+  allocations: number
 }
 
 export type MaintenanceScheduleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   alerts?: boolean | MaintenanceScheduleCountOutputTypeCountAlertsArgs
+  allocations?: boolean | MaintenanceScheduleCountOutputTypeCountAllocationsArgs
 }
 
 /**
@@ -879,6 +1202,13 @@ export type MaintenanceScheduleCountOutputTypeCountAlertsArgs<ExtArgs extends ru
   where?: Prisma.AlertWhereInput
 }
 
+/**
+ * MaintenanceScheduleCountOutputType without action
+ */
+export type MaintenanceScheduleCountOutputTypeCountAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduleInventoryAllocationWhereInput
+}
+
 
 export type MaintenanceScheduleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -887,12 +1217,18 @@ export type MaintenanceScheduleSelect<ExtArgs extends runtime.Types.Extensions.I
   nextRunAt?: boolean
   intervalMinutes?: boolean
   isEnabled?: boolean
+  triggerMode?: boolean
+  triggerConfig?: boolean
+  procedureNote?: boolean
+  performerName?: boolean
+  iterationCount?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pond?: boolean | Prisma.PondDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   alerts?: boolean | Prisma.MaintenanceSchedule$alertsArgs<ExtArgs>
+  allocations?: boolean | Prisma.MaintenanceSchedule$allocationsArgs<ExtArgs>
   _count?: boolean | Prisma.MaintenanceScheduleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["maintenanceSchedule"]>
 
@@ -905,16 +1241,22 @@ export type MaintenanceScheduleSelectScalar = {
   nextRunAt?: boolean
   intervalMinutes?: boolean
   isEnabled?: boolean
+  triggerMode?: boolean
+  triggerConfig?: boolean
+  procedureNote?: boolean
+  performerName?: boolean
+  iterationCount?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MaintenanceScheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pondId" | "title" | "nextRunAt" | "intervalMinutes" | "isEnabled" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["maintenanceSchedule"]>
+export type MaintenanceScheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pondId" | "title" | "nextRunAt" | "intervalMinutes" | "isEnabled" | "triggerMode" | "triggerConfig" | "procedureNote" | "performerName" | "iterationCount" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["maintenanceSchedule"]>
 export type MaintenanceScheduleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pond?: boolean | Prisma.PondDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   alerts?: boolean | Prisma.MaintenanceSchedule$alertsArgs<ExtArgs>
+  allocations?: boolean | Prisma.MaintenanceSchedule$allocationsArgs<ExtArgs>
   _count?: boolean | Prisma.MaintenanceScheduleCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -924,6 +1266,7 @@ export type $MaintenanceSchedulePayload<ExtArgs extends runtime.Types.Extensions
     pond: Prisma.$PondPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
     alerts: Prisma.$AlertPayload<ExtArgs>[]
+    allocations: Prisma.$ScheduleInventoryAllocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -932,6 +1275,11 @@ export type $MaintenanceSchedulePayload<ExtArgs extends runtime.Types.Extensions
     nextRunAt: Date
     intervalMinutes: number | null
     isEnabled: boolean
+    triggerMode: string
+    triggerConfig: runtime.JsonValue | null
+    procedureNote: string | null
+    performerName: string
+    iterationCount: number
     createdById: string
     createdAt: Date
     updatedAt: Date
@@ -1278,6 +1626,7 @@ export interface Prisma__MaintenanceScheduleClient<T, Null = never, ExtArgs exte
   pond<T extends Prisma.PondDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PondDefaultArgs<ExtArgs>>): Prisma.Prisma__PondClient<runtime.Types.Result.GetResult<Prisma.$PondPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   alerts<T extends Prisma.MaintenanceSchedule$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MaintenanceSchedule$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  allocations<T extends Prisma.MaintenanceSchedule$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MaintenanceSchedule$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduleInventoryAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1313,6 +1662,11 @@ export interface MaintenanceScheduleFieldRefs {
   readonly nextRunAt: Prisma.FieldRef<"MaintenanceSchedule", 'DateTime'>
   readonly intervalMinutes: Prisma.FieldRef<"MaintenanceSchedule", 'Int'>
   readonly isEnabled: Prisma.FieldRef<"MaintenanceSchedule", 'Boolean'>
+  readonly triggerMode: Prisma.FieldRef<"MaintenanceSchedule", 'String'>
+  readonly triggerConfig: Prisma.FieldRef<"MaintenanceSchedule", 'Json'>
+  readonly procedureNote: Prisma.FieldRef<"MaintenanceSchedule", 'String'>
+  readonly performerName: Prisma.FieldRef<"MaintenanceSchedule", 'String'>
+  readonly iterationCount: Prisma.FieldRef<"MaintenanceSchedule", 'Int'>
   readonly createdById: Prisma.FieldRef<"MaintenanceSchedule", 'String'>
   readonly createdAt: Prisma.FieldRef<"MaintenanceSchedule", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MaintenanceSchedule", 'DateTime'>
@@ -1685,6 +2039,30 @@ export type MaintenanceSchedule$alertsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.AlertScalarFieldEnum | Prisma.AlertScalarFieldEnum[]
+}
+
+/**
+ * MaintenanceSchedule.allocations
+ */
+export type MaintenanceSchedule$allocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduleInventoryAllocation
+   */
+  select?: Prisma.ScheduleInventoryAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduleInventoryAllocation
+   */
+  omit?: Prisma.ScheduleInventoryAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduleInventoryAllocationInclude<ExtArgs> | null
+  where?: Prisma.ScheduleInventoryAllocationWhereInput
+  orderBy?: Prisma.ScheduleInventoryAllocationOrderByWithRelationInput | Prisma.ScheduleInventoryAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduleInventoryAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduleInventoryAllocationScalarFieldEnum | Prisma.ScheduleInventoryAllocationScalarFieldEnum[]
 }
 
 /**

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 type Parameter = "PH" | "TEMPERATURE" | "TDS";
@@ -46,7 +47,14 @@ function valueLabel(value: number | null, parameter: Parameter) {
 }
 
 export function PondMonitoringDetail({ pondName, readings, thresholds, devices }: Props) {
+  const router = useRouter();
   const [parameter, setParameter] = useState<Parameter>("PH");
+
+  // FR-1.7: detail ikut memperbarui nilai dan tren saat pembacaan baru masuk.
+  useEffect(() => {
+    const timer = window.setInterval(() => router.refresh(), 30_000);
+    return () => window.clearInterval(timer);
+  }, [router]);
   const [page, setPage] = useState(0);
   const spec = specs[parameter];
 

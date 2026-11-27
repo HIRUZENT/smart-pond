@@ -274,10 +274,7 @@ export async function saveActivityAction(
     redirect("/login");
   }
 
-  if (
-    user.role !== "ADMIN" &&
-    user.role !== "MANAGER"
-  ) {
+  if (user.role !== "PENGELOLA") {
     return {
       error: "Akun ini tidak diizinkan mencatat aktivitas.",
       success: null,
@@ -441,19 +438,19 @@ export async function saveActivityAction(
 
   if (data.assignedToId && data.assignedEquipmentId) {
     return {
-      error: "Pilih petugas atau alat saja, tidak boleh keduanya.",
+      error: "Pilih pengelola atau alat saja, tidak boleh keduanya.",
       success: null,
     };
   }
 
   if (data.saveMode === "SUBMITTED" && !data.assignedToId && !data.assignedEquipmentId) {
     return {
-      error: "Pilih satu petugas atau alat operasional sebelum menyimpan aktivitas.",
+      error: "Pilih satu Pengelola atau alat operasional sebelum menyimpan aktivitas.",
       success: null,
     };
   }
 
-  if (isFollowUp && data.assignedEquipmentId) {
+  if (data.assignedEquipmentId) {
     const equipment = await prisma.operationalEquipment.findFirst({
       where: {
         id: data.assignedEquipmentId,
@@ -473,26 +470,25 @@ export async function saveActivityAction(
     assignedEquipmentId = equipment.id;
   }
 
-  if (isFollowUp && data.assignedToId) {
-    // Petugas yang dipilih harus merupakan pengelola aktif
-    // yang memang terdaftar pada kolam terkait.
-    const manager = await prisma.pondMember.findFirst({
+  if (data.assignedToId) {
+    // Akun yang ditugaskan adalah akun Pengelola aktif.
+    const manager = await prisma.user.findFirst({
       where: {
-        pondId: data.pondId,
-        userId: data.assignedToId,
-        user: { role: "MANAGER", isActive: true },
+        id: data.assignedToId,
+        role: "PENGELOLA",
+        isActive: true,
       },
-      select: { userId: true },
+      select: { id: true },
     });
 
     if (!manager) {
       return {
-        error: "Petugas tidak terdaftar pada kolam tersebut.",
+        error: "Akun Pengelola tidak ditemukan atau nonaktif.",
         success: null,
       };
     }
 
-    assignedToId = manager.userId;
+    assignedToId = manager.id;
   }
 
   // Untuk SUBMITTED, tepat satu penugasan wajib dipilih.
@@ -538,34 +534,25 @@ export async function saveActivityAction(
     !assignedEquipmentId
   ) {
     return {
-      error: "Petugas pelaksana wajib ditentukan.",
+      error: "Pengelola pelaksana wajib ditentukan.",
       success: null,
     };
   }
 
   if (performedById) {
 
-    const performer = await prisma.pondMember.findFirst({
+    const performer = await prisma.user.findFirst({
       where: {
-        pondId: data.pondId,
-
-        userId: performedById,
-
-        user: {
-          role: "MANAGER",
-          isActive: true,
-        },
+        id: performedById,
+        role: "PENGELOLA",
+        isActive: true,
       },
-
-      select: {
-        userId: true,
-      },
+      select: { id: true },
     });
 
     if (!performer) {
       return {
-        error:
-          "Pengelola pelaksana tidak terdaftar pada kolam tersebut.",
+        error: "Akun Pengelola pelaksana tidak ditemukan atau nonaktif.",
         success: null,
       };
     }
@@ -983,3 +970,139 @@ export async function saveActivityAction(
     };
   }
 }
+
+// =============================================
+// UPDATE FOLLOW-UP (FR-3.11 s.d. FR-3.13 / FR-4.9)
+// =============================================
+
+export async function updateFollowUpAction(
+  activityId: string,
+  formData: FormData
+): Promise<void> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (user.role !== "PENGELOLA") redirect("/users");
+
+  const statusRaw = readText(formData, "status");
+  const parsedStatus = z.enum(["PENDING", "IN_PROGRESS", "COMPLETED"]).safeParse(statusRaw);
+  if (!parsedStatus.success) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Status tindak lanjut tidak valid.")}`);
+  }
+
+  const instruction = readText(formData, "instruction");
+  const result = readText(formData, "result");
+  const assignedToId = readText(formData, "assignedToId");
+  const performedDate = readText(formData, "performedDate");
+  const performedTime = readText(formData, "performedTime");
+
+  if (instruction.length < 2 || instruction.length > 10000) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Arahan tindakan minimal 2 karakter.")}`);
+  }
+  if (result.length > 10000) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Hasil tindakan maksimal 10.000 karakter.")}`);
+  }
+  if (parsedStatus.data === "COMPLETED" && result.length < 2) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Hasil tindakan wajib diisi sebelum status selesai.")}`);
+  }
+
+  const existingActivity = await prisma.operationalActivity.findUnique({
+    where: { id: activityId },
+    select: { id: true, type: true, recordState: true, pondId: true },
+  });
+  if (!existingActivity || existingActivity.type !== "FOLLOW_UP" || existingActivity.recordState !== "SUBMITTED") {
+    redirect("/operations");
+  }
+
+  const performedAt = parsedStatus.data === "PENDING"
+    ? null
+    : combineDateTime(performedDate, performedTime);
+  if (parsedStatus.data !== "PENDING" && !performedAt) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Tanggal dan waktu pelaksanaan wajib valid.")}`);
+  }
+
+  const assignee = await prisma.user.findFirst({
+    where: { id: assignedToId, role: "PENGELOLA", isActive: true },
+    select: { id: true },
+  });
+  if (!assignee) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Pilih akun Pengelola aktif sebagai pihak terkait.")}`);
+  }
+  const performerId = parsedStatus.data === "PENDING" ? null : assignee.id;
+
+  const expenseCategory = readText(formData, "expenseCategory");
+  const expenseDescription = readText(formData, "expenseDescription");
+  const expenseAmountRaw = readText(formData, "expenseAmount") || "0";
+  if (expenseCategory.length > 100 || expenseDescription.length > 5000) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Kategori atau keterangan pengeluaran terlalu panjang.")}`);
+  }
+  const expenseAmount = Number(expenseAmountRaw);
+  if (!Number.isFinite(expenseAmount) || expenseAmount < 0 || expenseAmount > 999_999_999_999.99) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Nominal pengeluaran tidak valid.")}`);
+  }
+  if (expenseAmount > 0 && !expenseCategory) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Kategori pengeluaran wajib diisi.")}`);
+  }
+
+  const expenseAt = expenseAmount > 0
+    ? combineDateTime(
+        readText(formData, "expenseDate"),
+        readText(formData, "expenseTime")
+      )
+    : null;
+  if (expenseAmount > 0 && !expenseAt) {
+    redirect(`/operations/${encodeURIComponent(activityId)}/edit?error=${encodeURIComponent("Tanggal dan waktu pengeluaran wajib valid.")}`);
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.operationalActivity.update({
+      where: { id: activityId },
+      data: {
+        instruction,
+        status: parsedStatus.data,
+        performedAt,
+        performedById: performerId,
+        assignedToId: assignee.id,
+        result: parsedStatus.data === "COMPLETED" ? result : null,
+      },
+    });
+
+    const existingExpense = await tx.expense.findFirst({
+      where: { activityId },
+      orderBy: { createdAt: "asc" },
+      select: { id: true },
+    });
+
+    if (expenseAmount > 0 && expenseAt) {
+      if (existingExpense) {
+        await tx.expense.update({
+          where: { id: existingExpense.id },
+          data: {
+            category: expenseCategory,
+            amount: expenseAmount.toFixed(2),
+            occurredAt: expenseAt,
+            description: expenseDescription || null,
+          },
+        });
+      } else {
+        await tx.expense.create({
+          data: {
+            activityId,
+            category: expenseCategory,
+            amount: expenseAmount.toFixed(2),
+            occurredAt: expenseAt,
+            description: expenseDescription || null,
+          },
+        });
+      }
+    } else if (existingExpense) {
+      await tx.expense.delete({ where: { id: existingExpense.id } });
+    }
+  });
+
+  revalidatePath("/operations");
+  revalidatePath("/operations/history");
+  revalidatePath("/expenses");
+  revalidatePath("/dashboard");
+  redirect(`/operations?updated=${encodeURIComponent(activityId)}`);
+}
+

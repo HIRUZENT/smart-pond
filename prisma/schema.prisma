@@ -13,7 +13,7 @@ datasource db {
 
 enum UserRole {
   ADMIN
-  MANAGER
+  PENGELOLA
 }
 
 enum PondType {
@@ -148,7 +148,9 @@ model Pond {
   name        String   @db.VarChar(120)
   type        PondType
   fishSpecies String?  @db.VarChar(100)
+  description String?  @db.Text
   isActive    Boolean  @default(true)
+  isDraft     Boolean  @default(false)
 
   // Penugasan pengguna
   members PondMember[]
@@ -210,6 +212,7 @@ model SensorDevice {
   tokenCiphertext String? @db.Text
 
   isActive   Boolean        @default(true)
+  isDraft    Boolean        @default(false)
   lastSeenAt DateTime?
   readings   WaterReading[]
   createdAt  DateTime       @default(now())
@@ -280,10 +283,18 @@ model MaintenanceSchedule {
   intervalMinutes Int?
   isEnabled       Boolean  @default(true)
 
+  // FR-2 IF-3: konfigurasi trigger, prosedur, pelaksana, dan iterasi.
+  triggerMode    String  @default("SENSOR") @db.VarChar(20)
+  triggerConfig  Json?
+  procedureNote  String? @db.Text
+  performerName  String  @default("Pengelola Tambak") @db.VarChar(120)
+  iterationCount Int     @default(1)
+
   createdById String @db.VarChar(30)
   createdBy   User   @relation(fields: [createdById], references: [id])
 
-  alerts Alert[]
+  alerts      Alert[]
+  allocations  ScheduleInventoryAllocation[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -474,7 +485,8 @@ model InventoryItem {
 
   isActive Boolean @default(true)
 
-  movements InventoryMovement[]
+  movements           InventoryMovement[]
+  scheduleAllocations  ScheduleInventoryAllocation[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -546,4 +558,27 @@ model OperationalEquipment {
   @@unique([pondId, code])
   @@index([pondId, isActive])
   @@index([name])
+}
+
+// =============================================
+// SCHEDULE INVENTORY ALLOCATION (FR-2)
+// Rencana alokasi; tidak mengubah stok aktual.
+// =============================================
+
+model ScheduleInventoryAllocation {
+  id         String @id @default(cuid()) @db.VarChar(30)
+  scheduleId String @db.VarChar(30)
+  schedule   MaintenanceSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  itemId String @db.VarChar(30)
+  item   InventoryItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  type         StockMovementType
+  quantity     Decimal @db.Decimal(14, 3)
+  unitSnapshot String  @db.VarChar(30)
+
+  createdAt DateTime @default(now())
+
+  @@index([scheduleId])
+  @@index([itemId])
 }
